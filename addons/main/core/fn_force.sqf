@@ -14,7 +14,5 @@
 params [["_on", true, [true]]];
 
 RTI_forced = _on;
-private _active = call RTI_fnc_inThermal;
-[_active] call RTI_fnc_tiClutter;
-[_active] call RTI_fnc_tiLook;
+// Efektler bir sonraki karede RTI_fnc_corePostInit döngüsünde açılır / kapanır.
 systemChat (["[RTI] Termal zorlama kapali.", "[RTI] Termal ZORLA aktif (Shift+Ctrl+T ile birak)."] select _on);

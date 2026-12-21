@@ -16,9 +16,9 @@ class CfgPatches
         weapons[] = {};
         requiredVersion = 2.08;
         requiredAddons[] = {"A3_Data_F", "cba_main"};
-        version = 1.03;
-        versionStr = "1.0.3";
-        versionAr[] = {1,0,3};
+        version = 1.04;
+        versionStr = "1.0.4";
+        versionAr[] = {1,0,4};
     };
 };
 

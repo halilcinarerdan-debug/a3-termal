@@ -1,4 +1,4 @@
-# RTI - Gerçekçi Termal (1.0.3)
+# RTI - Gerçekçi Termal (1.0.4)
 
 Arma 3 için küçük bir termal eklentisi. Oyunun kendi termal görüntüsü yakın mesafede zaten çok iyi; bu mod onu
 değiştirmeye çalışmaz. Yalnızca oyunda **çalıştığı doğrulanan** küçük dokunuşları ekler:

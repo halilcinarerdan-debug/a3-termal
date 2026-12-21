@@ -2,7 +2,7 @@
     Fonksiyon: RTI_fnc_corePostInit
     Çalışma yeri: İstemci (XEH_postInit.sqf çağırır)
 
-    - CBA "visionMode" oyuncu olayı: termal nişangaha girince / çıkınca gürültü + bulanıklığı ve çimen (arazi ızgarası) ayarını açar / geri alır.
+    - Her kare: termal nişangaha girince / çıkınca gürültü + bulanıklığı ve çimen (arazi ızgarası) ayarını açar / geri alır.
     - Zorlama tuşu (Zeus): varsayılan Shift + Ctrl + T. Zeus kamerasında "N" ile açılan termal, oyuncu biriminin
       görüş modunu değiştirmez; bu tuşla RTI termali aktif sayar (namlu alevi, çimen ayarı).
 
@@ -10,18 +10,26 @@
     Dönüş: yok
 */
 
-// Görüş modu ya da kamera görünümü (nişangaha girme / çıkma) değişince termal durumu yeniden değerlendirilir.
-// Not: görüş modu nişangahtan çıkınca da 2 kalıyor; asıl karar RTI_fnc_inThermal'da (cameraView "GUNNER" şartı).
-private _update = {
+// Termal nişangah durumu HER KARE denetlenir, yalnızca değişince iş yapılır (çok ucuz: iki komut).
+// Olay tabanlı yöntem (visionMode / cameraView) güvenilmezdi: nişangaha girerken kamera görünümü ile görüş modu
+// farklı karelerde değişiyor; olay yanlış anda yakalanınca efekt açılmıyordu (1.0.3).
+RTI_thermalState = false;
+RTI_lookNext = 0;
+[{
     private _on = call RTI_fnc_inThermal;
+    if (_on isEqualTo RTI_thermalState) exitWith {
+        // Nişangah içindeyken yarım saniyede bir efektleri yeniden açık tut: oyun optik / görüş modu değişiminde
+        // efekti kapatırsa geri gelsin.
+        if (_on && {diag_tickTime > RTI_lookNext}) then {
+            RTI_lookNext = diag_tickTime + 0.5;
+            [true] call RTI_fnc_tiLook;
+        };
+    };
+    RTI_thermalState = _on;
+    RTI_lookNext = diag_tickTime + 0.5;
     [_on] call RTI_fnc_tiClutter;
     [_on] call RTI_fnc_tiLook;
-};
-["visionMode", _update, true] call CBA_fnc_addPlayerEventHandler;
-["cameraView", _update] call CBA_fnc_addPlayerEventHandler;
-["vehicle", _update] call CBA_fnc_addPlayerEventHandler;
-["turret", _update] call CBA_fnc_addPlayerEventHandler;
-["featureCamera", _update] call CBA_fnc_addPlayerEventHandler;
+}, 0] call CBA_fnc_addPerFrameHandler;
 
 [
     "RTI - Gerçekçi Termal",
