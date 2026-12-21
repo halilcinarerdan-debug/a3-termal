@@ -17,6 +17,19 @@ A3TI yüklüyse RTI'nin **ekran işlemesi (sensör) varsayılan KAPALI** (ayar: 
 A3TI'nin CfgPatches adı bilinmediğinden tespit "a3ti" içeren herhangi bir sınıfa bakar (`call RTI_fnc_diag` eşleşenleri yazar).
 A3TI yüklüyken diğer RTI modüllerinin (araç ısısı, flaş) nasıl davrandığı henüz **test edilmedi**.
 
+## 0.7.0: gerçek veriye göre kalibrasyon
+
+- **Güneş yüklemesi (gerçek ölçüm):** çölde öğleden sonra yüzey havadan ~13-28 °C sıcak (kaya 77, asfalt 74, kum 62 °C;
+  hava 49 °C), tepe 14-16 arası, sabah erken yüzey hava sıcaklığına yakın. Oyun güneş doğar doğmaz tam ısıtıyor.
+  `RTI_fnc_envSolar` gecikmeli gerçek yükü hesaplar; `RTI_fnc_tiAuto` aradaki sabah fazlalığı kadar ılık tonları siyaha
+  kırpar (insan / motor beyaz kalır). Öğleden sonra ve gece etkisizdir.
+- **Araç bölgesel ısı:** oyunun araç termal parametresi "motor + gövde" tektir; motor ısısı tam yazılınca bütün gövde beyaz
+  olur. Artık gövdeye yalnız "gövde payı" (0.3) yazılır; motor / egzoz / namlu bölgesi çekirdek + hale lekesiyle parlar ve
+  uzaklaştıkça söner.
+- **Namlu alevi:** parçacıklar emissive renkle (BI wiki: ~100 kat) üretilir; kendi atışında da namlu önünde kısa sıcak bulut.
+  Parçacıkların termalde sıcak çizildiği hâlâ `call RTI_fnc_testHeatSpot;` ile doğrulanmalı.
+- Zeus'ta tüm bunlar için Shift+Ctrl+T gerekir.
+
 ## İstenenler ve gerçek durum
 
 | İstek | Durum | Nasıl / sınır |

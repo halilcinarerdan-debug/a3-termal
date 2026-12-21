@@ -17,11 +17,12 @@
 
 if (!RTI_veh_enabled) exitWith {};
 
-if (isNull player || {currentVisionMode player != 2}) exitWith {
+if !(call RTI_fnc_inThermal) exitWith {
     call RTI_fnc_spotClearAll;
 };
 
-// Ortam modeli (20 sn'de bir yenilenir) -> güneşte duran araç gövdesi motor kapalıyken de bir miktar ısınmış sayılır.
+// Ortam modeli (20 sn'de bir yenilenir) -> güneşte duran araç gövdesi motor kapalıyken de ısınmış sayılır
+// (gerçek güneş yükü: gecikmeli, öğleden sonra tepe; RTI_fnc_envSolar).
 [] call RTI_fnc_envUpdate;
 
 private _solarFloor = if (RTI_env_enabled) then {(RTI_env_k select 3) * RTI_env_vehSolar} else {0};
@@ -62,8 +63,9 @@ private _seen = [];
 
         if (RTI_cap_setVehicleTIPars) then {
             private _pars = [0, 0, 0];
-            // Güneş tabanı yalnızca oyunun termal parametresine yazılır; sıcak nokta (spot) gerçek motor ısısını kullanır.
-            _pars set [_map select 0, _eng max _solarFloor];
+            // Gövde: motor ısısının yalnızca "gövde payı" kadarı (bölgesel ısı sıcak nokta lekesiyle verilir) + güneş tabanı.
+            // Sıcak nokta (spot) gerçek motor ısısını kullanır.
+            _pars set [_map select 0, (_eng * RTI_veh_bodyShare) max _solarFloor];
             _pars set [_map select 1, _whl];
             _pars set [_map select 2, _wpn];
 

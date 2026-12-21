@@ -16,6 +16,7 @@ params ["_veh"];
 if (!isNull _veh) then {
     {
         deleteVehicle (_x select 0);
+        deleteVehicle (_x param [2, objNull]);
     } forEach (_veh getVariable ["RTI_spot_slots", []]);
 
     _veh setVariable ["RTI_spot_slots", []];

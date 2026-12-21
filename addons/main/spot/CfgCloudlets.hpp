@@ -7,6 +7,10 @@
 //  boyut S / M / L (arac uzaklastikca buyuk sinif secilir).
 //  Sinif adi: RTI_Glow_<boyut><seviye>   ornek: RTI_Glow_M3
 //  Renk dizisi 0 -> A -> A -> 0: dogum / olumde ani belirme olmasin diye.
+//  RTI_Halo_*: ayni noktada 2.4 kat buyuk, 0.35 kat soluk ikinci katman -> isi kaynaktan
+//  uzaklastikca yumusak sonumlenir (cekirdek + hale).
+//  emissiveColor: parcacigin isik yaymasi (BI wiki: ~100 kat deger gerekir); termalde sicak
+//  cizilmenin en guclu adayi (RTI_fnc_testHeatSpot ile dogrulanacak).
 //  NOT: Bu parcaciklarin TI'de sicak cizilip cizilmedigi OYUNDA DOGRULANMADI.
 // ----------------------------------------------------------------------------
 
@@ -33,6 +37,7 @@ class RTI_Glow_S1
     rubbing = 0;
     size[] = {0.6,0.6};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.10},{1,0.95,0.85,0.10},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{10,9,7.5,0},{10,9,7.5,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -71,6 +76,7 @@ class RTI_Glow_S2
     rubbing = 0;
     size[] = {0.6,0.6};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.22},{1,0.95,0.85,0.22},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{22,19.8,16.5,0},{22,19.8,16.5,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -109,6 +115,7 @@ class RTI_Glow_S3
     rubbing = 0;
     size[] = {0.6,0.6};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.40},{1,0.95,0.85,0.40},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{40,36,30,0},{40,36,30,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -147,6 +154,7 @@ class RTI_Glow_S4
     rubbing = 0;
     size[] = {0.6,0.6};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.65},{1,0.95,0.85,0.65},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{65,58.5,48.75,0},{65,58.5,48.75,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -185,6 +193,7 @@ class RTI_Glow_M1
     rubbing = 0;
     size[] = {1.3,1.3};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.10},{1,0.95,0.85,0.10},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{10,9,7.5,0},{10,9,7.5,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -223,6 +232,7 @@ class RTI_Glow_M2
     rubbing = 0;
     size[] = {1.3,1.3};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.22},{1,0.95,0.85,0.22},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{22,19.8,16.5,0},{22,19.8,16.5,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -261,6 +271,7 @@ class RTI_Glow_M3
     rubbing = 0;
     size[] = {1.3,1.3};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.40},{1,0.95,0.85,0.40},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{40,36,30,0},{40,36,30,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -299,6 +310,7 @@ class RTI_Glow_M4
     rubbing = 0;
     size[] = {1.3,1.3};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.65},{1,0.95,0.85,0.65},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{65,58.5,48.75,0},{65,58.5,48.75,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -337,6 +349,7 @@ class RTI_Glow_L1
     rubbing = 0;
     size[] = {2.6,2.6};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.10},{1,0.95,0.85,0.10},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{10,9,7.5,0},{10,9,7.5,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -375,6 +388,7 @@ class RTI_Glow_L2
     rubbing = 0;
     size[] = {2.6,2.6};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.22},{1,0.95,0.85,0.22},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{22,19.8,16.5,0},{22,19.8,16.5,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -413,6 +427,7 @@ class RTI_Glow_L3
     rubbing = 0;
     size[] = {2.6,2.6};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.40},{1,0.95,0.85,0.40},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{40,36,30,0},{40,36,30,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -451,6 +466,475 @@ class RTI_Glow_L4
     rubbing = 0;
     size[] = {2.6,2.6};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.65},{1,0.95,0.85,0.65},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{65,58.5,48.75,0},{65,58.5,48.75,0},{0,0,0,0}};
+    animationSpeed[] = {1};
+    randomDirectionPeriod = 0;
+    randomDirectionIntensity = 0;
+    onTimerScript = "";
+    beforeDestroyScript = "";
+    lifeTimeVar = 0;
+    positionVar[] = {0,0,0};
+    moveVelocityVar[] = {0,0,0};
+    rotationVelocityVar = 0;
+    sizeVar = 0;
+    colorVar[] = {0,0,0,0};
+    randomDirectionPeriodVar = 0;
+    randomDirectionIntensityVar = 0;
+};
+
+class RTI_Halo_S1
+{
+    interval = 0.2;
+    circleRadius = 0;
+    circleVelocity[] = {0,0,0};
+    particleShape = "\A3\data_f\kouleSvetlo";
+    particleFSNtieth = 1;
+    particleFSIndex = 0;
+    particleFSFrameCount = 1;
+    particleFSLoop = 0;
+    angle = 0;
+    angleVar = 0;
+    animationName = "";
+    particleType = "Billboard";
+    timerPeriod = 1;
+    lifeTime = 0.4;
+    moveVelocity[] = {0,0,0};
+    rotationVelocity = 0;
+    weight = 0;
+    volume = 0;
+    rubbing = 0;
+    size[] = {1.44,1.44};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.035},{1,0.95,0.85,0.035},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{3.5,3.15,2.625,0},{3.5,3.15,2.625,0},{0,0,0,0}};
+    animationSpeed[] = {1};
+    randomDirectionPeriod = 0;
+    randomDirectionIntensity = 0;
+    onTimerScript = "";
+    beforeDestroyScript = "";
+    lifeTimeVar = 0;
+    positionVar[] = {0,0,0};
+    moveVelocityVar[] = {0,0,0};
+    rotationVelocityVar = 0;
+    sizeVar = 0;
+    colorVar[] = {0,0,0,0};
+    randomDirectionPeriodVar = 0;
+    randomDirectionIntensityVar = 0;
+};
+
+class RTI_Halo_S2
+{
+    interval = 0.2;
+    circleRadius = 0;
+    circleVelocity[] = {0,0,0};
+    particleShape = "\A3\data_f\kouleSvetlo";
+    particleFSNtieth = 1;
+    particleFSIndex = 0;
+    particleFSFrameCount = 1;
+    particleFSLoop = 0;
+    angle = 0;
+    angleVar = 0;
+    animationName = "";
+    particleType = "Billboard";
+    timerPeriod = 1;
+    lifeTime = 0.4;
+    moveVelocity[] = {0,0,0};
+    rotationVelocity = 0;
+    weight = 0;
+    volume = 0;
+    rubbing = 0;
+    size[] = {1.44,1.44};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.077},{1,0.95,0.85,0.077},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{7.7,6.93,5.775,0},{7.7,6.93,5.775,0},{0,0,0,0}};
+    animationSpeed[] = {1};
+    randomDirectionPeriod = 0;
+    randomDirectionIntensity = 0;
+    onTimerScript = "";
+    beforeDestroyScript = "";
+    lifeTimeVar = 0;
+    positionVar[] = {0,0,0};
+    moveVelocityVar[] = {0,0,0};
+    rotationVelocityVar = 0;
+    sizeVar = 0;
+    colorVar[] = {0,0,0,0};
+    randomDirectionPeriodVar = 0;
+    randomDirectionIntensityVar = 0;
+};
+
+class RTI_Halo_S3
+{
+    interval = 0.2;
+    circleRadius = 0;
+    circleVelocity[] = {0,0,0};
+    particleShape = "\A3\data_f\kouleSvetlo";
+    particleFSNtieth = 1;
+    particleFSIndex = 0;
+    particleFSFrameCount = 1;
+    particleFSLoop = 0;
+    angle = 0;
+    angleVar = 0;
+    animationName = "";
+    particleType = "Billboard";
+    timerPeriod = 1;
+    lifeTime = 0.4;
+    moveVelocity[] = {0,0,0};
+    rotationVelocity = 0;
+    weight = 0;
+    volume = 0;
+    rubbing = 0;
+    size[] = {1.44,1.44};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.140},{1,0.95,0.85,0.140},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{14,12.6,10.5,0},{14,12.6,10.5,0},{0,0,0,0}};
+    animationSpeed[] = {1};
+    randomDirectionPeriod = 0;
+    randomDirectionIntensity = 0;
+    onTimerScript = "";
+    beforeDestroyScript = "";
+    lifeTimeVar = 0;
+    positionVar[] = {0,0,0};
+    moveVelocityVar[] = {0,0,0};
+    rotationVelocityVar = 0;
+    sizeVar = 0;
+    colorVar[] = {0,0,0,0};
+    randomDirectionPeriodVar = 0;
+    randomDirectionIntensityVar = 0;
+};
+
+class RTI_Halo_S4
+{
+    interval = 0.2;
+    circleRadius = 0;
+    circleVelocity[] = {0,0,0};
+    particleShape = "\A3\data_f\kouleSvetlo";
+    particleFSNtieth = 1;
+    particleFSIndex = 0;
+    particleFSFrameCount = 1;
+    particleFSLoop = 0;
+    angle = 0;
+    angleVar = 0;
+    animationName = "";
+    particleType = "Billboard";
+    timerPeriod = 1;
+    lifeTime = 0.4;
+    moveVelocity[] = {0,0,0};
+    rotationVelocity = 0;
+    weight = 0;
+    volume = 0;
+    rubbing = 0;
+    size[] = {1.44,1.44};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.227},{1,0.95,0.85,0.227},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{22.7,20.43,17.025,0},{22.7,20.43,17.025,0},{0,0,0,0}};
+    animationSpeed[] = {1};
+    randomDirectionPeriod = 0;
+    randomDirectionIntensity = 0;
+    onTimerScript = "";
+    beforeDestroyScript = "";
+    lifeTimeVar = 0;
+    positionVar[] = {0,0,0};
+    moveVelocityVar[] = {0,0,0};
+    rotationVelocityVar = 0;
+    sizeVar = 0;
+    colorVar[] = {0,0,0,0};
+    randomDirectionPeriodVar = 0;
+    randomDirectionIntensityVar = 0;
+};
+
+class RTI_Halo_M1
+{
+    interval = 0.2;
+    circleRadius = 0;
+    circleVelocity[] = {0,0,0};
+    particleShape = "\A3\data_f\kouleSvetlo";
+    particleFSNtieth = 1;
+    particleFSIndex = 0;
+    particleFSFrameCount = 1;
+    particleFSLoop = 0;
+    angle = 0;
+    angleVar = 0;
+    animationName = "";
+    particleType = "Billboard";
+    timerPeriod = 1;
+    lifeTime = 0.4;
+    moveVelocity[] = {0,0,0};
+    rotationVelocity = 0;
+    weight = 0;
+    volume = 0;
+    rubbing = 0;
+    size[] = {3.12,3.12};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.035},{1,0.95,0.85,0.035},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{3.5,3.15,2.625,0},{3.5,3.15,2.625,0},{0,0,0,0}};
+    animationSpeed[] = {1};
+    randomDirectionPeriod = 0;
+    randomDirectionIntensity = 0;
+    onTimerScript = "";
+    beforeDestroyScript = "";
+    lifeTimeVar = 0;
+    positionVar[] = {0,0,0};
+    moveVelocityVar[] = {0,0,0};
+    rotationVelocityVar = 0;
+    sizeVar = 0;
+    colorVar[] = {0,0,0,0};
+    randomDirectionPeriodVar = 0;
+    randomDirectionIntensityVar = 0;
+};
+
+class RTI_Halo_M2
+{
+    interval = 0.2;
+    circleRadius = 0;
+    circleVelocity[] = {0,0,0};
+    particleShape = "\A3\data_f\kouleSvetlo";
+    particleFSNtieth = 1;
+    particleFSIndex = 0;
+    particleFSFrameCount = 1;
+    particleFSLoop = 0;
+    angle = 0;
+    angleVar = 0;
+    animationName = "";
+    particleType = "Billboard";
+    timerPeriod = 1;
+    lifeTime = 0.4;
+    moveVelocity[] = {0,0,0};
+    rotationVelocity = 0;
+    weight = 0;
+    volume = 0;
+    rubbing = 0;
+    size[] = {3.12,3.12};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.077},{1,0.95,0.85,0.077},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{7.7,6.93,5.775,0},{7.7,6.93,5.775,0},{0,0,0,0}};
+    animationSpeed[] = {1};
+    randomDirectionPeriod = 0;
+    randomDirectionIntensity = 0;
+    onTimerScript = "";
+    beforeDestroyScript = "";
+    lifeTimeVar = 0;
+    positionVar[] = {0,0,0};
+    moveVelocityVar[] = {0,0,0};
+    rotationVelocityVar = 0;
+    sizeVar = 0;
+    colorVar[] = {0,0,0,0};
+    randomDirectionPeriodVar = 0;
+    randomDirectionIntensityVar = 0;
+};
+
+class RTI_Halo_M3
+{
+    interval = 0.2;
+    circleRadius = 0;
+    circleVelocity[] = {0,0,0};
+    particleShape = "\A3\data_f\kouleSvetlo";
+    particleFSNtieth = 1;
+    particleFSIndex = 0;
+    particleFSFrameCount = 1;
+    particleFSLoop = 0;
+    angle = 0;
+    angleVar = 0;
+    animationName = "";
+    particleType = "Billboard";
+    timerPeriod = 1;
+    lifeTime = 0.4;
+    moveVelocity[] = {0,0,0};
+    rotationVelocity = 0;
+    weight = 0;
+    volume = 0;
+    rubbing = 0;
+    size[] = {3.12,3.12};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.140},{1,0.95,0.85,0.140},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{14,12.6,10.5,0},{14,12.6,10.5,0},{0,0,0,0}};
+    animationSpeed[] = {1};
+    randomDirectionPeriod = 0;
+    randomDirectionIntensity = 0;
+    onTimerScript = "";
+    beforeDestroyScript = "";
+    lifeTimeVar = 0;
+    positionVar[] = {0,0,0};
+    moveVelocityVar[] = {0,0,0};
+    rotationVelocityVar = 0;
+    sizeVar = 0;
+    colorVar[] = {0,0,0,0};
+    randomDirectionPeriodVar = 0;
+    randomDirectionIntensityVar = 0;
+};
+
+class RTI_Halo_M4
+{
+    interval = 0.2;
+    circleRadius = 0;
+    circleVelocity[] = {0,0,0};
+    particleShape = "\A3\data_f\kouleSvetlo";
+    particleFSNtieth = 1;
+    particleFSIndex = 0;
+    particleFSFrameCount = 1;
+    particleFSLoop = 0;
+    angle = 0;
+    angleVar = 0;
+    animationName = "";
+    particleType = "Billboard";
+    timerPeriod = 1;
+    lifeTime = 0.4;
+    moveVelocity[] = {0,0,0};
+    rotationVelocity = 0;
+    weight = 0;
+    volume = 0;
+    rubbing = 0;
+    size[] = {3.12,3.12};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.227},{1,0.95,0.85,0.227},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{22.7,20.43,17.025,0},{22.7,20.43,17.025,0},{0,0,0,0}};
+    animationSpeed[] = {1};
+    randomDirectionPeriod = 0;
+    randomDirectionIntensity = 0;
+    onTimerScript = "";
+    beforeDestroyScript = "";
+    lifeTimeVar = 0;
+    positionVar[] = {0,0,0};
+    moveVelocityVar[] = {0,0,0};
+    rotationVelocityVar = 0;
+    sizeVar = 0;
+    colorVar[] = {0,0,0,0};
+    randomDirectionPeriodVar = 0;
+    randomDirectionIntensityVar = 0;
+};
+
+class RTI_Halo_L1
+{
+    interval = 0.2;
+    circleRadius = 0;
+    circleVelocity[] = {0,0,0};
+    particleShape = "\A3\data_f\kouleSvetlo";
+    particleFSNtieth = 1;
+    particleFSIndex = 0;
+    particleFSFrameCount = 1;
+    particleFSLoop = 0;
+    angle = 0;
+    angleVar = 0;
+    animationName = "";
+    particleType = "Billboard";
+    timerPeriod = 1;
+    lifeTime = 0.4;
+    moveVelocity[] = {0,0,0};
+    rotationVelocity = 0;
+    weight = 0;
+    volume = 0;
+    rubbing = 0;
+    size[] = {6.24,6.24};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.035},{1,0.95,0.85,0.035},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{3.5,3.15,2.625,0},{3.5,3.15,2.625,0},{0,0,0,0}};
+    animationSpeed[] = {1};
+    randomDirectionPeriod = 0;
+    randomDirectionIntensity = 0;
+    onTimerScript = "";
+    beforeDestroyScript = "";
+    lifeTimeVar = 0;
+    positionVar[] = {0,0,0};
+    moveVelocityVar[] = {0,0,0};
+    rotationVelocityVar = 0;
+    sizeVar = 0;
+    colorVar[] = {0,0,0,0};
+    randomDirectionPeriodVar = 0;
+    randomDirectionIntensityVar = 0;
+};
+
+class RTI_Halo_L2
+{
+    interval = 0.2;
+    circleRadius = 0;
+    circleVelocity[] = {0,0,0};
+    particleShape = "\A3\data_f\kouleSvetlo";
+    particleFSNtieth = 1;
+    particleFSIndex = 0;
+    particleFSFrameCount = 1;
+    particleFSLoop = 0;
+    angle = 0;
+    angleVar = 0;
+    animationName = "";
+    particleType = "Billboard";
+    timerPeriod = 1;
+    lifeTime = 0.4;
+    moveVelocity[] = {0,0,0};
+    rotationVelocity = 0;
+    weight = 0;
+    volume = 0;
+    rubbing = 0;
+    size[] = {6.24,6.24};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.077},{1,0.95,0.85,0.077},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{7.7,6.93,5.775,0},{7.7,6.93,5.775,0},{0,0,0,0}};
+    animationSpeed[] = {1};
+    randomDirectionPeriod = 0;
+    randomDirectionIntensity = 0;
+    onTimerScript = "";
+    beforeDestroyScript = "";
+    lifeTimeVar = 0;
+    positionVar[] = {0,0,0};
+    moveVelocityVar[] = {0,0,0};
+    rotationVelocityVar = 0;
+    sizeVar = 0;
+    colorVar[] = {0,0,0,0};
+    randomDirectionPeriodVar = 0;
+    randomDirectionIntensityVar = 0;
+};
+
+class RTI_Halo_L3
+{
+    interval = 0.2;
+    circleRadius = 0;
+    circleVelocity[] = {0,0,0};
+    particleShape = "\A3\data_f\kouleSvetlo";
+    particleFSNtieth = 1;
+    particleFSIndex = 0;
+    particleFSFrameCount = 1;
+    particleFSLoop = 0;
+    angle = 0;
+    angleVar = 0;
+    animationName = "";
+    particleType = "Billboard";
+    timerPeriod = 1;
+    lifeTime = 0.4;
+    moveVelocity[] = {0,0,0};
+    rotationVelocity = 0;
+    weight = 0;
+    volume = 0;
+    rubbing = 0;
+    size[] = {6.24,6.24};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.140},{1,0.95,0.85,0.140},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{14,12.6,10.5,0},{14,12.6,10.5,0},{0,0,0,0}};
+    animationSpeed[] = {1};
+    randomDirectionPeriod = 0;
+    randomDirectionIntensity = 0;
+    onTimerScript = "";
+    beforeDestroyScript = "";
+    lifeTimeVar = 0;
+    positionVar[] = {0,0,0};
+    moveVelocityVar[] = {0,0,0};
+    rotationVelocityVar = 0;
+    sizeVar = 0;
+    colorVar[] = {0,0,0,0};
+    randomDirectionPeriodVar = 0;
+    randomDirectionIntensityVar = 0;
+};
+
+class RTI_Halo_L4
+{
+    interval = 0.2;
+    circleRadius = 0;
+    circleVelocity[] = {0,0,0};
+    particleShape = "\A3\data_f\kouleSvetlo";
+    particleFSNtieth = 1;
+    particleFSIndex = 0;
+    particleFSFrameCount = 1;
+    particleFSLoop = 0;
+    angle = 0;
+    angleVar = 0;
+    animationName = "";
+    particleType = "Billboard";
+    timerPeriod = 1;
+    lifeTime = 0.4;
+    moveVelocity[] = {0,0,0};
+    rotationVelocity = 0;
+    weight = 0;
+    volume = 0;
+    rubbing = 0;
+    size[] = {6.24,6.24};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.227},{1,0.95,0.85,0.227},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{22.7,20.43,17.025,0},{22.7,20.43,17.025,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;

@@ -270,6 +270,20 @@ sür (20 sn) → dur → ateş et (varsa silah) → motoru kapat**. Satırlardak
 
 Komut yoksa (`yetenek | setVehicleTIPars=false`) bu bölüm atlanır.
 
+## 0.7.0 HIZLI TEST (gerçek veri kalibrasyonu, namlu, araç)
+
+Zeus'taysan ÖNCE **Shift+Ctrl+T** (Zeus'un "N" termali oyuncunun görüş modunu değiştirmez; bu tuş olmadan
+araç ısı modeli, namlu parçacıkları ve otomatik kalibrasyon devreye GİRMEZ).
+
+1. **Parçacık termalde sıcak mı (karar verici):** termalde `call RTI_fnc_testHeatSpot;`
+   Önde iki nokta çıkar: SOL = emissive yok, SAĞ = emissive var. Hangisi parlak? (sol / sağ / ikisi / hiçbiri)
+2. **Sabah kalibrasyonu:** `setDate [2035, 6, 24, 7, 30];` termale bak. `call RTI_fnc_diag;` -> "gunes (gercek veri)" satırı
+   (fazlalık ~0.6 beklenir). Ağaç/kaya önceki sürüme göre koyulaştı mı, asker beyaz mı? Saat 15:00'te fark olmamalı.
+   Ayar: Eklenti Ayarları > Termal motor > "Sabah kırpma şiddeti".
+3. **Araç gövdesi:** motoru çalışan tank artık tamamen beyaz olmamalı; motor/egzoz bölgesi parlak, gövde hafif ılık.
+   Ayar: Araç ısı modeli > "Gövde payı" (1 = eski davranış).
+4. **Namlu:** termalde ateş et: ekran kısa parlaması + namlunun önünde kısa sıcak bulut (1. testte parçacık görünüyorsa).
+
 ## 5b. Araç sıcak noktaları (motor / egzoz / namlu lekesi)
 
 **Önce normal görüşte noktalar doğru yerde mi:** bir tank veya zırhlıya 10-30 m yaklaş, imleçle araca bak:

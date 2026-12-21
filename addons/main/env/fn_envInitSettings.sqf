@@ -14,6 +14,7 @@
 private _category = ["RTI - Gerçekçi Termal", "Ortam (hava / mevsim)"];
 
 RTI_env_k = [1, 1, 1, 0, 15];
+RTI_env_solar = [0, 0, 0, 0, 0];
 
 private _apply = {
     RTI_env_lastT = -999;
@@ -77,8 +78,8 @@ private _apply = {
 [
     "RTI_env_vehSolar",
     "SLIDER",
-    ["Güneş yüklemesi (araç)", "Gündüz güneşte duran araçların gövdesi motor kapalıyken de bu oranda ısınmış görünür; böylece araç zeminle eşitlenir (düşük kontrast). 0 = kapalı."],
+    ["Güneş yüklemesi (araç)", "Gündüz güneşte duran araçların gövdesi motor kapalıyken de ısınmış görünür. Gerçek güneş yükünü (gecikmeli, öğleden sonra tepe) izler: koyu boyalı metal güneşte zeminden bile sıcak olabilir. 0 = kapalı."],
     _category,
-    [0, 1, 0.3, 2],
+    [0, 1, 0.45, 2],
     false
 ] call CBA_settings_fnc_init;

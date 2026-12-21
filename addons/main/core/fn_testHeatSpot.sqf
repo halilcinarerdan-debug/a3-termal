@@ -2,27 +2,33 @@
     Fonksiyon: RTI_fnc_testHeatSpot
     Çalışma yeri: İstemci (debug konsolu:  call RTI_fnc_testHeatSpot;)
 
-    Kameranın 25 m önüne 10 sn boyunca yerel bir parçacık "sıcak nokta" bırakır.
-    TEST: bunu termal optikten bak. Nokta parlak görünüyorsa dünya-uzayı flaş yöntemi
-    (flash modülü, başkalarının namlu ateşi) bu oyun sürümünde çalışıyor demektir.
-    Görünmüyorsa o yöntem bırakılmalı (README > Bilinen sınırlar).
+    Kameranın 25 m önüne 10 sn boyunca İKİ yerel parçacık "sıcak nokta" bırakır:
+      SOL  = emissive YOK (yalnız renk)
+      SAĞ  = emissive VAR (emissiveColor ~100x; namlu ve araç lekeleri artık bununla)
+    TEST: termal optikten bak. Hangisi parlak görünüyor? Bana "sol / sağ / ikisi / hiçbiri" yaz.
 
     Parametreler:
         0: NUMBER - mesafe, metre (varsayılan 25)
 
-    Dönüş: OBJECT - parçacık kaynağı
+    Dönüş: ARRAY - iki parçacık kaynağı
 */
 
 params [["_dist", 25, [0]]];
 
-private _pos = positionCameraToWorld [0, 0, _dist];
+private _side = _dist * 0.08;
+private _srcs = [];
 
-private _src = "#particlesource" createVehicleLocal _pos;
-_src setParticleClass "RTI_HeatSpotTest";
-_src setDropInterval 0.03;
+{
+    _x params ["_class", "_dx"];
+    private _src = "#particlesource" createVehicleLocal (positionCameraToWorld [_dx, 0, _dist]);
+    _src setPosATL (positionCameraToWorld [_dx, 0, _dist]);
+    _src setParticleClass _class;
+    _src setDropInterval 0.03;
+    _srcs pushBack _src;
+} forEach [["RTI_HeatSpotTest", -_side], ["RTI_HeatSpotTestE", _side]];
 
-[{deleteVehicle _this}, _src, 10] call CBA_fnc_waitAndExecute;
+[{{deleteVehicle _x} forEach _this}, _srcs, 10] call CBA_fnc_waitAndExecute;
 
-systemChat format ["[RTI] Test sicak noktasi %1 m onde, 10 sn. Termalden bak; normal gorusle de gorunmeli.", _dist];
+systemChat format ["[RTI] Test: %1 m onde 10 sn. SOL = emissive yok, SAG = emissive var. Termalde hangisi parlak?", _dist];
 
-_src
+_srcs

@@ -3,7 +3,7 @@
     Çalışma yeri: İstemci (XEH_postInit.sqf çağırır)
 
     Oturum başında oyunun termal parametrelerini okur (geri dönüş için RTI_ti_defaults), RPT'ye yazar, ayarlar açıksa uygular
-    ve canlı ayar tuşlarını kaydeder (Ctrl + Shift ile: Yukarı/Aşağı, Sağ/Sol, H, End).
+    ve canlı ayar tuşlarını kaydeder (Ctrl + Shift ile: Yukarı/Aşağı, Sağ/Sol, H, End, Delete) ve otomatik kalibrasyon döngüsünü başlatır.
 
     Parametreler: yok
     Dönüş: yok
@@ -31,5 +31,9 @@ call RTI_fnc_tiApply;
     ["RTI_tiWidthUp",   "Termal: aralık genişliği +0.05",  205, "w", 1],
     ["RTI_tiWidthDown", "Termal: aralık genişliği -0.05",  203, "w", -1],
     ["RTI_tiHistogram", "Termal: otomatik histogram aç/kapat", 35, "h", 0],
-    ["RTI_tiReport",    "Termal: değerleri yaz / panoya kopyala", 207, "report", 0]
+    ["RTI_tiReport",    "Termal: değerleri yaz / panoya kopyala", 207, "report", 0],
+    ["RTI_tiResume",    "Termal: canlı ayarı bırak, otomatiğe dön", 211, "resume", 0]
 ];
+
+// Otomatik sabah / akşam kalibrasyonu (gerçek güneş verisi).
+[{call RTI_fnc_tiAuto}, 2] call CBA_fnc_addPerFrameHandler;

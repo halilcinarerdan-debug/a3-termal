@@ -32,6 +32,26 @@ private _apply = {
 ] call CBA_settings_fnc_init;
 
 [
+    "RTI_ti_auto",
+    "CHECKBOX",
+    ["Otomatik sabah / akşam kalibrasyonu (gerçek güneş verisi)", "Oyun güneş doğar doğmaz kaya / ağaç / zemini tam ısıtıyor; gerçekte yüzey güneşi ~2 saat gecikmeyle izler (çölde tepe 14-16 arası, sabah erken yüzey hava sıcaklığına yakın). Açıkken aradaki fark kadar ılık tonlar siyaha kırpılır, insan ve motor beyaz kalır. Öğleden sonra ve gece etkisizdir. 'Termal motor ayarlarını uygula' açıkken çalışmaz."],
+    _category,
+    true,
+    false,
+    {RTI_ti_autoLast = -1}
+] call CBA_settings_fnc_init;
+
+[
+    "RTI_ti_autoClip",
+    "SLIDER",
+    ["Sabah kırpma şiddeti", "Sabah fazlalığının ne kadarı kırpılsın. 0.5 = varsayılan; ağaç/kaya hâlâ parlaksa artır, insan da kararıyorsa azalt."],
+    _category,
+    [0, 1, 0.5, 2],
+    false,
+    {RTI_ti_autoLast = -1}
+] call CBA_settings_fnc_init;
+
+[
     "RTI_ti_start",
     "SLIDER",
     ["Aralık başlangıcı (OutputRangeStart)", "Sıcaklık -> gri eşlemesinin alt ucu. Yükseltmek ılık nesneleri (ağaç, bina, zemin) siyaha iter; yalnız sıcaklar parlak kalır. -1 = dokunma."],

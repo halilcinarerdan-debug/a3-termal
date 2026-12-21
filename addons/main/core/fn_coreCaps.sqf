@@ -73,6 +73,16 @@ RTI_setAperture = if (RTI_cap_setAperture) then {
     {}
 };
 
+// Motorun kendi ortam / yuzey sicakligi: ambientTemperature -> [hava, siyah yuzey, beyaz yuzey] (°C).
+// Imzalar oyundan okunur; bir "set" surumu varsa (belgede yok) diag'da gorunur.
+RTI_ambientSig = _info select {(_x find "ambienttemperature") >= 0};
+RTI_cap_ambientTemperature = (RTI_ambientSig findIf {(_x find "set") < 0}) >= 0;
+RTI_getAmbientTemp = if (RTI_cap_ambientTemperature) then {
+    compile "private _r = ambientTemperature; if (_r isEqualType []) then {_r} else {[_r]}"
+} else {
+    {[]}
+};
+
 RTI_cap_ready = true;
 
 diag_log format [

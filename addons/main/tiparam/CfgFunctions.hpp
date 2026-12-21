@@ -10,4 +10,8 @@ class tiparam
     class tiGet {};
     class tiAdjust {};
     class tiLadder {};
+
+    // Gercek gunes verisine gore otomatik sabah / aksam kirpmasi
+    class tiAuto {};
+    class tiGetDefault {};
 };

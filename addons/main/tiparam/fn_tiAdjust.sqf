@@ -10,7 +10,7 @@
     "Termal motor ayarlarını uygula"yı aç.
 
     Parametreler:
-        0: STRING - "s" (başlangıç), "w" (genişlik), "h" (histogram), "report"
+        0: STRING - "s" (başlangıç), "w" (genişlik), "h" (histogram), "report", "resume" (otomatiğe dön)
         1: NUMBER - yön 1 / -1 (h ve report için yok sayılır)
 
     Dönüş: yok
@@ -21,6 +21,15 @@ params [["_which", "", [""]], ["_dir", 0, [0]]];
 if !(missionNamespace getVariable ["RTI_cap_setTIParameter", false]) exitWith {
     systemChat "[RTI] setTIParameter bu oyun surumunde yok.";
 };
+
+if (_which isEqualTo "resume") exitWith {
+    RTI_ti_hold = false;
+    call RTI_fnc_tiApply;
+    systemChat "[RTI] termal: canli ayar birakildi, otomatik sabah/aksam kalibrasyonu devrede.";
+};
+
+// Canlı ayar kullanılırken otomatik kalibrasyon değerleri ezmesin.
+if (_which in ["s", "w", "h"]) then {RTI_ti_hold = true};
 
 switch (_which) do {
     case "s": {

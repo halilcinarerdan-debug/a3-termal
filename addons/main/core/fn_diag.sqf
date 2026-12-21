@@ -110,6 +110,26 @@ format [
     missionNamespace getVariable ["RTI_ti_defaults", "?"]
 ] call _log;
 
+// Gerçek güneş modeli ve otomatik kalibrasyon
+[true] call RTI_fnc_envUpdate;
+format [
+    "gunes (gercek veri) | saat %1 | anlik %2 gercek yuk %3 (zemin +%4 C) oyun %5 fazlalik %6 | otomatik=%7 kirpma siddeti=%8 elle tutma=%9",
+    dayTime toFixed 2,
+    (RTI_env_solar select 0) toFixed 2, (RTI_env_solar select 1) toFixed 2, (RTI_env_solar select 3) toFixed 1,
+    (RTI_env_solar select 4) toFixed 2, (RTI_env_solar select 2) toFixed 2,
+    missionNamespace getVariable ["RTI_ti_auto", "?"],
+    missionNamespace getVariable ["RTI_ti_autoClip", "?"],
+    missionNamespace getVariable ["RTI_ti_hold", false]
+] call _log;
+
+format [
+    "oyunun ortam sicakligi | ambientTemperature imza=%1 | [hava, siyah yuzey, beyaz yuzey]=%2 | termal aktif (inThermal)=%3 | arac govde payi=%4",
+    missionNamespace getVariable ["RTI_ambientSig", "?"],
+    call RTI_getAmbientTemp,
+    call RTI_fnc_inThermal,
+    missionNamespace getVariable ["RTI_veh_bodyShare", "?"]
+] call _log;
+
 // A3TI uyumluluğu
 format [
     "A3TI tespiti=%1 | eslesen CfgPatches=%2 | 'A3TI yukluyken sensor efektleri'=%3",

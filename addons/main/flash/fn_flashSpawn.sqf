@@ -17,7 +17,7 @@
 
 params ["_posASL", "_intensity"];
 
-if (isNull player || {currentVisionMode player != 2}) exitWith {};
+if !(call RTI_fnc_inThermal) exitWith {};
 
 private _dist = (getPosASL player) distance _posASL;
 if (_dist > RTI_flash_maxDist) exitWith {};

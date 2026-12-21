@@ -11,6 +11,8 @@
 
 if (!hasInterface || {!(missionNamespace getVariable ["RTI_cap_setTIParameter", false])}) exitWith {};
 
+RTI_ti_autoLast = -1;
+
 if !(missionNamespace getVariable ["RTI_ti_enabled", false]) exitWith {
     {
         if (_x isEqualType [] && {(count _x) >= 2}) then {[_x select 0, _x select 1] call RTI_setTIParam};

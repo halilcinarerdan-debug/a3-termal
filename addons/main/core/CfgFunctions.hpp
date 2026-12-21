@@ -7,6 +7,9 @@ class core
     class corePostInit {};
     class coreScanScopes {};
 
+    // Termal goruntu su an aktif mi (oyuncu termalde YA DA sensor zorlamasi / Zeus)
+    class inThermal {};
+
     // Teshis (debug konsolu): call RTI_fnc_diag; [arac, sn] call RTI_fnc_diagTrace; call RTI_fnc_testHeatSpot;
     class diag {};
     class diagTrace {};

@@ -19,9 +19,9 @@ class CfgPatches
         weapons[] = {};
         requiredVersion = 2.08;
         requiredAddons[] = {"cba_main"};
-        version = 0.6;
-        versionStr = "0.6.0";
-        versionAr[] = {0,6,0};
+        version = 0.7;
+        versionStr = "0.7.0";
+        versionAr[] = {0,7,0};
     };
 };
 

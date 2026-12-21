@@ -48,6 +48,15 @@ private _category = ["RTI - Gerçekçi Termal", "Namlu flaşı"];
 ] call CBA_settings_fnc_init;
 
 [
+    "RTI_flash_ownParticle",
+    "CHECKBOX",
+    ["Kendi silahım: namlu ucunda sıcak gaz bulutu", "Gerçek termalde namlu alevi, namlunun önünde ~0.05-0.1 sn süren parlak bir sıcak gaz bulutu olarak görünür. Açıkken kendi atışında da namlu ucuna kısa ömürlü sıcak parçacık bırakılır (ekran flaşından ayrı)."],
+    _category,
+    true,
+    false
+] call CBA_settings_fnc_init;
+
+[
     "RTI_flash_others",
     "CHECKBOX",
     ["Başkalarının namlu ateşi termalde parlasın (deneysel)", "Diğer oyuncu / YZ atışlarında namlu ucuna kısa ömürlü sıcak parçacık bırakır. Yalnızca termaldeki oyunculara ağ olayı gider. Parçacığın TI'de parlak çizilip çizilmediği oyunda doğrulanmalı (debug konsolu: call RTI_fnc_testHeatSpot)."],

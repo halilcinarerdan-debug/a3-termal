@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-addons/main/spot/CfgCloudlets.hpp dosyasini uretir (12 sinif: RTI_Glow_<S|M|L><1..4>).
+addons/main/spot/CfgCloudlets.hpp dosyasini uretir (24 sinif: RTI_Glow_<S|M|L><1..4> cekirdek +
+RTI_Halo_<S|M|L><1..4> hale). Cekirdek + hale ust uste: merkezde parlak, uzaklastikca yumusak sonen leke.
 
 Neden ayri uretici: Mikero rapify'i cok satirli #define makrolarinda HEMTT kadar hosgorulu degil;
 bu yuzden config'e DUZ siniflar yazilir. Boyut / alfa degerlerini degistirmek icin bu dosyadaki
@@ -25,6 +26,10 @@ HEADER = """\
 //  boyut S / M / L (arac uzaklastikca buyuk sinif secilir).
 //  Sinif adi: RTI_Glow_<boyut><seviye>   ornek: RTI_Glow_M3
 //  Renk dizisi 0 -> A -> A -> 0: dogum / olumde ani belirme olmasin diye.
+//  RTI_Halo_*: ayni noktada 2.4 kat buyuk, 0.35 kat soluk ikinci katman -> isi kaynaktan
+//  uzaklastikca yumusak sonumlenir (cekirdek + hale).
+//  emissiveColor: parcacigin isik yaymasi (BI wiki: ~100 kat deger gerekir); termalde sicak
+//  cizilmenin en guclu adayi (RTI_fnc_testHeatSpot ile dogrulanacak).
 //  NOT: Bu parcaciklarin TI'de sicak cizilip cizilmedigi OYUNDA DOGRULANMADI.
 // ----------------------------------------------------------------------------
 """
@@ -54,6 +59,7 @@ class {name}
     rubbing = 0;
     size[] = {{{sz},{sz}}};
     color[] = {{{{1,0.95,0.85,0}},{{1,0.95,0.85,{a}}},{{1,0.95,0.85,{a}}},{{1,0.95,0.85,0}}}};
+    emissiveColor[] = {{{{0,0,0,0}},{{{e},{e2},{e3},0}},{{{e},{e2},{e3},0}},{{0,0,0,0}}}};
     animationSpeed[] = {{1}};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -70,10 +76,18 @@ class {name}
 }};
 """
 
+def emis(a):
+    e = 100 * a
+    return dict(e=f"{e:g}", e2=f"{e*0.9:g}", e3=f"{e*0.75:g}")
+
 out = HEADER
 for tag, sz in SIZES:
     for level, a in enumerate(ALPHAS, start=1):
-        out += CLASS.format(name=f"RTI_Glow_{tag}{level}", sz=f"{sz:g}", a=f"{a:.2f}")
+        out += CLASS.format(name=f"RTI_Glow_{tag}{level}", sz=f"{sz:g}", a=f"{a:.2f}", **emis(a))
+for tag, sz in SIZES:
+    for level, a in enumerate(ALPHAS, start=1):
+        ah = round(a * 0.35, 3)
+        out += CLASS.format(name=f"RTI_Halo_{tag}{level}", sz=f"{sz*2.4:g}", a=f"{ah:.3f}", **emis(ah))
 
 path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "addons", "main", "spot", "CfgCloudlets.hpp")
 with open(path, "w", newline="\n") as f:

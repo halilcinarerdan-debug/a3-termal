@@ -25,6 +25,15 @@ RTI_veh_parMapArr = [0, 1, 2];
 ] call CBA_settings_fnc_init;
 
 [
+    "RTI_veh_bodyShare",
+    "SLIDER",
+    ["Gövde payı (motor ısısının tüm gövdeye yansıyan kısmı)", "Oyunun araç termal parametresi 'motor + GÖVDE' tektir: motor ısısı oraya tam yazılınca bütün tank bembeyaz olur. Gerçekte rölantideki tankta motor güvertesi ve egzoz sıcak, zırhın geri kalanı hava + güneş sıcaklığına yakındır. Motor bölgesinin ısısı sıcak nokta lekesiyle (motor / egzoz, uzaklaştıkça sönen) verilir; gövdeye yalnızca bu oran yazılır. 1 = eski davranış (tüm gövde)."],
+    _category,
+    [0, 1, 0.3, 2],
+    false
+] call CBA_settings_fnc_init;
+
+[
     "RTI_veh_coolMult",
     "SLIDER",
     ["Soğuma süresi çarpanı", "1 = varsayılan yarı-ömürler (tank motoru ~25 dk, kamyon ~8 dk). Kısa görevlerde 0.3-0.5, gerçekçilik için 1+."],

@@ -4,7 +4,7 @@
 
     İki yol:
       A) Atıcı bu makinedeki oyuncuysa (yaya ya da araç silahı) ve termaldeyse:
-         ekran flaşı (PP). Dünya nesnesine bağlı olmadığı için kendi silahında güvenilirdir.
+         ekran flaşı (PP, sensörün kısa doygunluğu) + namlu ucunda kısa ömürlü sıcak parçacık (gaz bulutu).
       B) Termalde olan BAŞKA oyunculara CBA hedef olayı: namlu ucunda kısa ömürlü sıcak
          parçacık. Kimse termalde değilse hiçbir şey yapılmaz.
 
@@ -33,9 +33,15 @@ private _intensity = -1;
 // A) Kendi atışım -> ekran flaşı
 private _own = hasInterface && {!isNull player} && {(_unit isEqualTo player) || {_gunner isEqualTo player}};
 
-if (_own && {RTI_flash_own} && {currentVisionMode player == 2}) then {
+if (_own && {call RTI_fnc_inThermal}) then {
     _intensity = [_unit, _weapon, _ammo] call RTI_fnc_flashIntensity;
-    [_intensity] call RTI_fnc_flashScreen;
+
+    if (RTI_flash_own) then {[_intensity] call RTI_fnc_flashScreen};
+
+    // Namlu ucunda sıcak gaz bulutu (dünyada): kendi atışımda da namlunun önü parlasın.
+    if (RTI_flash_ownParticle && {!isNull _projectile}) then {
+        [getPosASL _projectile, _intensity] call RTI_fnc_flashSpawn;
+    };
 };
 
 // B) Başkalarının termalinde parçacık
