@@ -1,4 +1,4 @@
-# RTI - Gerçekçi Termal (1.1.0)
+# RTI - Gerçekçi Termal (1.1.1)
 
 Arma 3 için küçük bir termal eklentisi. Oyunun kendi termal görüntüsü yakın mesafede zaten çok iyi; bu mod onu
 değiştirmeye çalışmaz. Yalnızca oyunda **çalıştığı doğrulanan** küçük dokunuşları ekler:
@@ -74,7 +74,12 @@ netleşir).
 
 Optiklerin retikülü modelin parçası; rengi script ile değiştirilemiyor. Gösterge bu yüzden ayrı bir nokta.
 
-**Genel:** palet kutbu (beyaz / siyah sıcak, alevin yönü), PiP optik istisnası, ayrıntılı günlük.
+**Genel:** termal palet, PiP optik istisnası, ayrıntılı günlük.
+
+**Termal palet (varsayılan Otomatik):** namlu alevi paletin sıcak rengiyle çizilir: beyaz sıcakta beyaz, siyah
+sıcakta siyah, yeşil / kırmızı palette o rengin açığı. Oyunun bildirdiği FLIR indeksi bir palet numarası değil,
+optiğin `thermalMode[]` listesindeki sıradır; mod bu listeyi optiğin (yaya: optik eklentisi ya da silah; araç:
+koltuğun tareti) yapılandırmasından okur. Okuma yanlışsa "Hep beyaz sıcak" / "Hep siyah sıcak" seç.
 
 **Zeus:** Zeus kamerasında N ile açılan termal oyuncunun görüş modunu değiştirmez. Termali **Shift + Ctrl + T** ile
 aktif say (CBA > Tuş Atamaları'ndan değiştirilebilir).
@@ -121,4 +126,5 @@ addons/main/
 5. Nişan göstergesi: bir askere nişan al, nokta yeşile dönmeli; zemine al, kırmızı olmalı.
 6. Dinamik odak: yakın bir daldan uzak tarlaya çevir, görüntü bir an bulanıklaşıp netleşmeli.
 7. Bir aracın sınıf adını slot 2'ye yaz, araca bin: o slotun ayarları uygulanmalı (`call RTI_fnc_diag;` "slot" satırı).
-8. Sorun olursa `call RTI_fnc_diag;` çalıştır, panoya kopyalanan raporu gönder.
+8. Paleti siyah sıcağa çevir (optikte termal modunu değiştir) ve ateş et: alev siyah olmalı. Beyaz sıcakta beyaz.
+9. Sorun olursa `call RTI_fnc_diag;` çalıştır, panoya kopyalanan raporu gönder.

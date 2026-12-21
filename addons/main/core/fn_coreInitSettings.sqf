@@ -19,16 +19,15 @@ private _category = ["RTI - Gerçekçi Termal", "Genel"];
     false
 ] call CBA_settings_fnc_init;
 
-// Flaşın hangi yönde (parlak/koyu) çizileceği paletin kutbuna bağlı. Oyun FLIR indeksini bildiriyor
-// (currentVisionMode [birim], 2.08+); "Otomatik" bunu kullanır. Siyah sıcak paletlerin indeksleri (hafızadan; doğrulanmadı):
-RTI_blackHotIndices = [1, 3, 5];
+// Namlu alevinin rengi ve yönü paletin kutbuna bağlı. "Otomatik": optiğin thermalMode[] listesi + oyunun bildirdiği
+// FLIR indeksiyle o an görülen palet bulunur (RTI_fnc_palette): beyaz sıcakta beyaz, siyah sıcakta siyah alev.
 
 [
     "RTI_polarity",
     "LIST",
-    ["Termal palet kutbu", "Kullandığın paletle aynı olmalı. Beyaz sıcak: sıcak = parlak. Siyah sıcak: sıcak = koyu. Otomatik: oyunun bildirdiği FLIR indeksinden okur (deneysel). Namlu alevi bu yönde çizilir."],
+    ["Termal palet", "Namlu alevi ve kontrast noktası paletin sıcak rengiyle çizilir. Otomatik: optiğin o an kullandığı paletten okunur (beyaz sıcakta beyaz alev, siyah sıcakta siyah alev, yeşil / kırmızı palette o renk). Okuma yanlışsa elle seç."],
     _category,
-    [[0, 1, 2], ["Beyaz sıcak", "Siyah sıcak", "Otomatik (FLIR indeksi, deneysel)"], 0],
+    [[0, 1, 2], ["Hep beyaz sıcak", "Hep siyah sıcak", "Otomatik (optiğin paletinden)"], 2],
     false
 ] call CBA_settings_fnc_init;
 

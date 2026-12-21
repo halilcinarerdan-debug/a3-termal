@@ -14,6 +14,6 @@
 if (isNull player) exitWith {false};
 
 // Görüş modu nişangahtan çıkınca da 2 kalıyor (silahın modu); bu yüzden nişangah görünümü de şart.
-((currentVisionMode player == 2) && {cameraView == "GUNNER"})
+((((call RTI_fnc_visionMode) select 0) == 2) && {cameraView == "GUNNER"})
 || {missionNamespace getVariable ["RTI_forced", false]}
 || {!isNull curatorCamera && {(currentVisionMode curatorCamera) == 2}}

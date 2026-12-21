@@ -29,8 +29,8 @@ private _gain = RTI_flash_ownGain;
 private _peak = (((0.55 + (0.4 * _intensity)) * _gain) min 0.97) max 0;
 if (_peak <= 0.02) exitWith {};
 
-// Beyaz sıcak (0): beyaz bant. Siyah sıcak (1): siyah bant.
-private _tone = parseNumber ((call RTI_fnc_polarity) isNotEqualTo 1);
+// Paletin en sıcak rengi: beyaz sıcakta beyaz, siyah sıcakta siyah, yeşil / kırmızı palette o rengin açığı.
+(call RTI_fnc_hotColor) params ["_r", "_g", "_b"];
 
 private _top = (random 1) < 0.5;
 private _height = (safeZoneH * (0.35 + (random 0.2) + (0.2 * _intensity)) * RTI_flash_cover) min safeZoneH;
@@ -47,7 +47,7 @@ for "_i" from 0 to (_strips - 1) do {
 
     private _c = _disp ctrlCreate ["RscText", -1];
     _c ctrlSetPosition [safeZoneX + ((_shift - 0.03) * safeZoneW), _y, safeZoneW * 1.06, _stripH + 0.002];
-    _c ctrlSetBackgroundColor [_tone, _tone, _tone, _a];
+    _c ctrlSetBackgroundColor [_r, _g, _b, _a];
     _c ctrlSetText "";
     _c ctrlCommit 0;
     _ctrls pushBack _c;

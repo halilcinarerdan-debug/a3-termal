@@ -34,7 +34,7 @@ private _lines = [
         call RTI_getTerrainGrid, missionNamespace getVariable ["RTI_ti_gridSaved", -1]],
     format ["TI parametreleri | simdi: %1", call RTI_getTIParams],
     format ["TI parametreleri | oyunun baslangic: %1", missionNamespace getVariable ["RTI_ti_defaults", "?"]],
-    format ["gorus modu: %1", currentVisionMode [player]]
+    format ["gorus modu: %1 | palet: %2 | alev rengi: %3", call RTI_fnc_visionMode, call RTI_fnc_palette, call RTI_fnc_hotColor]
 ];
 
 private _text = _lines joinString endl;

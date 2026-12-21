@@ -28,7 +28,7 @@ RTI_aimTarget = false;
     if (_on) then {
         private _sig = [
             currentWeapon player, currentMuzzle player, currentWeaponMode player, currentMagazine player,
-            currentVisionMode [player], vehicle player, cameraView, visibleMap, !isNull (findDisplay 49), isGamePaused
+            call RTI_fnc_visionMode, vehicle player, cameraView, visibleMap, !isNull (findDisplay 49), isGamePaused
         ];
         if (_sig isNotEqualTo RTI_lookSig) then {
             private _first = RTI_lookSig isEqualTo [];
