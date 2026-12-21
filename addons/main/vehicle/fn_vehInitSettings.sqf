@@ -25,11 +25,23 @@ RTI_veh_parMapArr = [0, 1, 2];
 ] call CBA_settings_fnc_init;
 
 [
+    "RTI_veh_parScale",
+    "SLIDER",
+    ["Araç ısı ölçeği (oyun değeri)", "Modelin 0..1 ısısı oyuna bu çarpanla yazılır. ÖLÇÜLDÜ (0.10.1, tiParsLadder): setVehicleTIPars 0.1'de tank tamamen beyaz. 0.08 = tam sıcak (sürülen tankın motoru, ağır ateşlenmiş namlu) beyaza yakın, rölanti / güneş gri tonlarda. Araçlar hep çok parlaksa düşür, hiç ısınmıyorsa artır."],
+    _category,
+    [0.01, 1, 0.08, 3],
+    false,
+    {
+        {_x setVariable ["RTI_parsLast", nil]} forEach (missionNamespace getVariable ["RTI_spot_vehicles", []]);
+    }
+] call CBA_settings_fnc_init;
+
+[
     "RTI_veh_bodyShare",
     "SLIDER",
     ["Gövde payı (motor ısısının tüm gövdeye yansıyan kısmı)", "Oyunun araç termal parametresi 'motor + GÖVDE' tektir: motor ısısı oraya tam yazılınca bütün tank bembeyaz olur. Gerçekte rölantideki tankta motor güvertesi ve egzoz sıcak, zırhın geri kalanı hava + güneş sıcaklığına yakındır. Motor bölgesinin ısısı sıcak nokta lekesiyle (motor / egzoz, uzaklaştıkça sönen) verilir; gövdeye yalnızca bu oran yazılır. 1 = eski davranış (tüm gövde)."],
     _category,
-    [0, 1, 0.3, 2],
+    [0, 1, 0.5, 2],
     false
 ] call CBA_settings_fnc_init;
 

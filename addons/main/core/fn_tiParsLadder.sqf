@@ -3,7 +3,8 @@
     Çalışma yeri: İstemci (debug konsolu)
 
     ÖLÇÜM: seçili araca (Zeus'ta tıklayıp seç; nişangahta imleç) setVehicleTIPars ile adım adım değer yazar,
-    her adımı 4 sn tutar ve sohbete yazar. Amaç: hangi değerin tankı beyazlattığını görmek (0.15 bile beyaz mı?).
+    her adımı 4 sn tutar ve sohbete yazar. İlk ölçüm (0.10.1): 0.1'de tank tamamen beyaz. Adımlar artık 0..0.1 arası
+    ince: gri tonların hangi değerlere düştüğü görülür.
     Test süresince modun araç ısı yazımı durur (RTI_veh_enabled = false), sonunda eski haline döner.
 
     Kullanım (termalden araca bakarken):
@@ -42,11 +43,11 @@ diag_log format ["[RTI][PARS] %1 indeks %2 baslangic %3", typeOf _veh, _index, _
         diag_log format ["[RTI][PARS] %1 -> %2", _pars, getVehicleTIPars _veh];
 
         uiSleep 4;
-    } forEach [0, 0.02, 0.05, 0.1, 0.2, 0.5, 1];
+    } forEach [0, 0.01, 0.02, 0.03, 0.05, 0.07, 0.1];
 
     _veh setVehicleTIPars [0, 0, 0];
     _veh setVariable ["RTI_parsLast", nil];
     RTI_veh_enabled = _vehWas;
 
-    systemChat "[RTI] tiParsLadder bitti: hangi adimda arac beyazladi? (0 / 0.02 / 0.05 / 0.1 / 0.2 / 0.5 / 1)";
+    systemChat "[RTI] tiParsLadder bitti: hangi adimda arac beyazladi? (0 / 0.01 / 0.02 / 0.03 / 0.05 / 0.07 / 0.1)";
 };

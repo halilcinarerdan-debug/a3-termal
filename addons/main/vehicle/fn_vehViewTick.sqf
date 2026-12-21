@@ -71,9 +71,11 @@ private _seen = [];
             private _pars = [0, 0, 0];
             // Gövde: motor ısısının yalnızca "gövde payı" kadarı (bölgesel ısı sıcak nokta lekesiyle verilir) + güneş tabanı.
             // Sıcak nokta (spot) gerçek motor ısısını kullanır.
-            _pars set [_map select 0, ((round (((_eng * RTI_veh_bodyShare) max _solarFloor) * 50)) / 50)];
-            _pars set [_map select 1, (round (_whl * 50)) / 50];
-            _pars set [_map select 2, (round (_wpn * 50)) / 50];
+            // Ölçek: oyun değeri ~0.1'de tam beyaz (ölçüldü). Model 0..1 -> oyun 0..RTI_veh_parScale, 0.001 adım.
+            private _sc = RTI_veh_parScale;
+            _pars set [_map select 0, (round (((_eng * RTI_veh_bodyShare) max _solarFloor) * _sc * 1000)) / 1000];
+            _pars set [_map select 1, (round (_whl * _sc * 1000)) / 1000];
+            _pars set [_map select 2, (round (_wpn * _sc * 1000)) / 1000];
 
             // Aynı değeri her saniye yeniden yazma (oyun kendi değerini geri yazarsa diye 10 sn'de bir yine de yazılır).
             (_veh getVariable ["RTI_parsLast", [[], -99]]) params ["_lastPars", "_lastT"];
