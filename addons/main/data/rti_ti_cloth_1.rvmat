@@ -1,0 +1,15 @@
+// OTOMATIK URETILDI: tools/gen_ti_mats.py
+// RTI giysi termal malzemesi, seviye 1 (metabolizma 0.1). Yalnizca termaldeyken yerel uygulanir (RTI_fnc_matTick).
+// StageTI: R = gunes isinmasi, G = motor, B = hareketli parca, A = metabolizma (BI wiki: Thermal Imaging Maps).
+ambient[] = {1,1,1,1};
+diffuse[] = {1,1,1,1};
+forcedDiffuse[] = {0,0,0,0};
+emmisive[] = {0,0,0,1};
+specular[] = {0,0,0,1};
+specularPower = 1;
+PixelShaderID = "Normal";
+VertexShaderID = "Basic";
+class StageTI
+{
+    texture = "#(argb,8,8,3)color(0.25,0,0,0.1)";
+};

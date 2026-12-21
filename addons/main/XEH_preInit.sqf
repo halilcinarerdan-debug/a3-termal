@@ -33,3 +33,6 @@ call RTI_fnc_tiInitSettings;
 
 // 6. İnsan vücut ısısı
 call RTI_fnc_humanInitSettings;
+
+// 7. Giysi termal malzemesi
+call RTI_fnc_matInitSettings;

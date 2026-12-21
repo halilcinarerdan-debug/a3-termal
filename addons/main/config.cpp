@@ -19,9 +19,9 @@ class CfgPatches
         weapons[] = {};
         requiredVersion = 2.08;
         requiredAddons[] = {"A3_Data_F", "cba_main"};
-        version = 0.9;
-        versionStr = "0.9.0";
-        versionAr[] = {0,9,0};
+        version = 0.10;
+        versionStr = "0.10.0";
+        versionAr[] = {0,10,0};
     };
 };
 
@@ -52,6 +52,7 @@ class CfgFunctions
         // 6. Motorun termal parametreleri (setTIParameter): aralik / histogram / gurultu / bulaniklik
         #include "tiparam\CfgFunctions.hpp"
         #include "human\CfgFunctions.hpp"
+        #include "mat\CfgFunctions.hpp"
     };
 };
 

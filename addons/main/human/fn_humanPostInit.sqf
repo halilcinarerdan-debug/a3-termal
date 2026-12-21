@@ -14,7 +14,7 @@ if (!RTI_cap_setVehicleTIPars) exitWith {
 
 addMissionEventHandler ["EntityKilled", {
     params ["_unit"];
-    if (_unit isKindOf "CAManBase") then {_unit setVariable ["RTI_deathT", time]};
+    if (_unit isKindOf "CAManBase" && {isNil {_unit getVariable "RTI_deathT"}}) then {_unit setVariable ["RTI_deathT", time]};
 }];
 
 [{call RTI_fnc_humanTick}, 1] call CBA_fnc_addPerFrameHandler;

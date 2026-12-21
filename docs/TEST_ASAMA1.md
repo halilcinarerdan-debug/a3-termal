@@ -270,6 +270,16 @@ sür (20 sn) → dur → ateş et (varsa silah) → motoru kapat**. Satırlardak
 
 Komut yoksa (`yetenek | setVehicleTIPars=false`) bu bölüm atlanır.
 
+## 0.10.0 HIZLI TEST: giysi serin, yüz sıcak (otomatik)
+
+"Giysi termal malzemesi" varsayılan AÇIK. Termale gir (Zeus'ta Shift+Ctrl+T), 20-50 m'deki bir askere bak:
+1. Giysi yüzden koyu mu? (Ayarı kapat / aç karşılaştır: Eklenti Ayarları > Giysi ısısı.)
+2. Termalden çık: asker normal görüşte ÖZGÜN görünümüne döndü mü? (Dönmüyorsa hemen bildir; özgün malzeme geri yazımı
+   doğrulanmadı.)
+3. Asker 2-3 dk koşsun: giysi ısınıyor mu? Öldürülen asker dakikalar içinde sönüyor mu?
+4. `RTI_core_debug = true;` iken RPT'deki `[RTI][MAT]` satırları: üniforma seçimleri ve özgün malzemeler.
+Giysi hiç değişmiyorsa önce `["hot", 20] call RTI_fnc_tiMatTest;` sonucunu gönder (malzeme yolu termalde çalışıyor mu).
+
 ## 0.9.0 DENEY: giysi serin, yüz sıcak (malzeme değişimi)
 
 Amaç: askerin giysi malzemesini yalnızca termaldeyken kendi termal malzememizle değiştirmek (setObjectMaterial).
