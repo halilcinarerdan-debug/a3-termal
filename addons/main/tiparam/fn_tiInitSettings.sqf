@@ -5,11 +5,11 @@
     Termal görüntü ayarları (hepsi kişisel tercih):
       - Genel: ince doku, işleme çözünürlüğü (2K / 4K), termalde çimen, A3TI.
       - Nişan göstergesi: hedefin üstündeyken renk değiştiren küçük nokta.
-      - 4 SLOT: her slotun kendi doku ayarları (gürültü, bulanıklık, kenar, kontrast, pastel, dinamik odak).
-          Slot 1 Genel     : tanımsız her şey (slotu kapatırsan tanımsızlarda efekt yok)
-          Slot 2 Araç optik 1, Slot 3 Araç optik 2 : listelenen sınıf adları
-          Slot 4 Hava aracı : listelenen sınıf adları ya da (seçiliyse) tüm hava araçları
-        Sınıf adı listesi araç sınıfı (üst sınıflar dahil, isKindOf) ya da silah / optik / dürbün sınıfı olabilir.
+      - Genel + 3 PROFİL: her birinin kendi doku ayarları (gürültü, bulanıklık, kenar, kontrast, pastel, dinamik odak).
+          Genel     : hiçbir profile düşmeyen her şey (kapatırsan bunlarda efekt yok)
+          Profil 1-3: sınıf adı listesine yazılanlar: araç (üst sınıflar dahil, isKindOf), silah, optik, dürbün
+          Profil 3 ayrıca "Tüm hava araçları" seçeneğiyle listede olmayan hava araçlarını da alabilir.
+        Değişken adları geriye uyum için RTI_s1..RTI_s4 (s1 = Genel, s2-s4 = Profil 1-3).
 
     Parametreler: yok
     Dönüş: yok
@@ -108,7 +108,7 @@ private _catAim = ["RTI - Gerçekçi Termal", "Nişan göstergesi"];
 ] call CBA_settings_fnc_init;
 
 // ---------------------------------------------------------------------------------------------------------------
-// 4 slot: [no, başlık, sınıf listesi var mı, varsayılanlar [aktif, gürültü, tane, bulanıklık, kenar, kontrast, pastel, odak]]
+// Genel + 3 profil: [no, başlık, sınıf listesi var mı, varsayılanlar [aktif, gürültü, tane, bulanıklık, kenar, kontrast, pastel, odak]]
 // ---------------------------------------------------------------------------------------------------------------
 {
     _x params ["_n", "_title", "_hasList", "_def"];
@@ -116,12 +116,12 @@ private _catAim = ["RTI - Gerçekçi Termal", "Nişan göstergesi"];
     private _cat = ["RTI - Gerçekçi Termal", _title];
     private _p = format ["RTI_s%1_", _n];
 
-    [_p + "on", "CHECKBOX", ["Bu slot aktif", "Kapalıysa bu slota düşen optiklerde gürültü / bulanıklık / ton uygulanmaz (oyunun kendi termali)."], _cat, _dOn, false, _apply] call CBA_settings_fnc_init;
+    [_p + "on", "CHECKBOX", ["Aktif", "Kapalıysa buna düşen optiklerde gürültü / bulanıklık / ton uygulanmaz (oyunun kendi termali)."], _cat, _dOn, false, _apply] call CBA_settings_fnc_init;
     if (_hasList) then {
-        [_p + "classes", "EDITBOX", ["Sınıf adları", "Virgülle ayrılmış sınıf adları: araç (üst sınıf da olur, ör. Tank, APC_Tracked_02_base_F), silah, optik ya da dürbün. Boş = bu slota hiçbir şey düşmez."], _cat, "", false, _apply] call CBA_settings_fnc_init;
+        [_p + "classes", "EDITBOX", ["Sınıf adları", "Virgülle ayrılmış sınıf adları; araç, silah, optik ya da dürbün olabilir. Araçta üst sınıf da olur (ör. Tank, Wheeled_APC_F). Örnek: rhsusf_acc_anpas13gv1, optic_Nightstalker, B_MBT_01_cannon_F. Boş = bu profile hiçbir şey düşmez."], _cat, "", false, _apply] call CBA_settings_fnc_init;
     };
     if (_n == 4) then {
-        [_p + "allAir", "CHECKBOX", ["Tüm hava araçları", "Listede olmasa da her hava aracı (Air) bu slotu kullanır."], _cat, true, false, _apply] call CBA_settings_fnc_init;
+        [_p + "allAir", "CHECKBOX", ["Tüm hava araçları", "Hiçbir profilin listesinde olmayan her hava aracı (Air) da bu profili kullanır."], _cat, true, false, _apply] call CBA_settings_fnc_init;
     };
     [_p + "noise", "SLIDER", ["Sensör gürültüsü", "Tanecikli görüntü (FilmGrain). 0 = kapalı."], _cat, [0, 1, _dNoise, 2], false, _apply] call CBA_settings_fnc_init;
     [_p + "grain", "SLIDER", ["Gürültü tanesi", "1 = ince kum, 4 = iri benekli doku."], _cat, [1, 4, _dGrain, 1], false, _apply] call CBA_settings_fnc_init;
@@ -131,8 +131,8 @@ private _catAim = ["RTI - Gerçekçi Termal", "Nişan göstergesi"];
     [_p + "pastel", "SLIDER", ["Pastel (soluk görüntü)", "Açık griye karıştırır, siyahları kaldırır."], _cat, [0, 1, _dPastel, 2], false, _apply] call CBA_settings_fnc_init;
     [_p + "focus", "SLIDER", ["Dinamik odak", "Nişan alınan yerin mesafesi değişince (yakın daldan uzak tarlaya geçiş gibi) görüntü bir an bulanıklaşır, odak mesafeye yetişince netleşir. Mesafe ölçen optiklerin otomatik odağı gibi. 0 = kapalı."], _cat, [0, 1, _dFocus, 2], false, _apply] call CBA_settings_fnc_init;
 } forEach [
-    [1, "Slot 1: Genel (tanımsızlar)", false, [true, 1, 2.2, 0.6, 0.6, 1, 0.5, 0.5]],
-    [2, "Slot 2: Araç optik 1", true, [true, 1, 2.2, 0.6, 0.6, 1, 0.5, 0.7]],
-    [3, "Slot 3: Araç optik 2", true, [true, 1, 2.2, 0.6, 0.6, 1, 0.5, 0.7]],
-    [4, "Slot 4: Hava aracı", true, [true, 0.6, 2, 0.4, 0.4, 0.8, 0.3, 0.6]]
+    [1, "Doku: Genel (profilsizler)", false, [true, 1, 2.2, 0.6, 0.6, 1, 0.5, 0.5]],
+    [2, "Doku: Profil 1", true, [true, 1, 2.2, 0.6, 0.6, 1, 0.5, 0.7]],
+    [3, "Doku: Profil 2", true, [true, 1, 2.2, 0.6, 0.6, 1, 0.5, 0.7]],
+    [4, "Doku: Profil 3", true, [true, 0.6, 2, 0.4, 0.4, 0.8, 0.3, 0.6]]
 ];

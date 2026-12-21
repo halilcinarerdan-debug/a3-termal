@@ -27,7 +27,7 @@ private _lines = [
         missionNamespace getVariable ["RTI_pp_blur", -1],
         ((missionNamespace getVariable ["RTI_pp_blur", -1]) >= 0) && {ppEffectEnabled RTI_pp_blur},
         cameraView],
-    format ["slot | %1 (slot, aktif, gurultu, tane, bulaniklik, kenar, kontrast, pastel, odak)", if (call RTI_fnc_inThermal) then {call RTI_fnc_tiSlot} else {"termalde degil"}],
+    format ["profil | %1 (1 genel / 2-4 profil 1-3, aktif, gurultu, tane, bulaniklik, kenar, kontrast, pastel, odak)", if (call RTI_fnc_inThermal) then {call RTI_fnc_tiSlot} else {"termalde degil"}],
     format ["nisan | mesafe=%1 m hedef=%2 gosterge=%3 | odak=%4", round RTI_aimDist, RTI_aimTarget, RTI_aim_mode, missionNamespace getVariable ["RTI_focusL", "-"]],
     format ["genel | ince doku=%1 cozunurluk=%2 cimen=%3 (yedek %4, simdi %5, saklanan %6)",
         RTI_ti_fineDetail, RTI_ti_maxRes, RTI_ti_grass, RTI_ti_grassRestore,

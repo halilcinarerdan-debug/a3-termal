@@ -1,4 +1,4 @@
-# RTI - Gerçekçi Termal (1.1.1)
+# RTI - Gerçekçi Termal (1.1.2)
 
 Arma 3 için küçük bir termal eklentisi. Oyunun kendi termal görüntüsü yakın mesafede zaten çok iyi; bu mod onu
 değiştirmeye çalışmaz. Yalnızca oyunda **çalıştığı doğrulanan** küçük dokunuşları ekler:
@@ -7,7 +7,7 @@ değiştirmeye çalışmaz. Yalnızca oyunda **çalıştığı doğrulanan** kü
   rastgele bir bant beyaza taşar ve hemen kaybolur.
 - **Geri tepme bulanıklığı:** atışta çok kısa, dikey ağırlıklı bulanıklık.
 - **Termal nişangah dokusu:** gürültü, bulanıklık, kenar yumuşatma, kontrast, pastel ve dinamik odak; yalnızca nişangahın
-  içindeyken. 4 slot: genel, araç optik 1, araç optik 2, hava aracı (sınıf adıyla).
+  içindeyken. Genel + 3 profil (araç, silah, optik ya da dürbün sınıf adıyla).
 - **Nişan göstergesi:** retikülün altında hedefe göre renk değiştiren minicik nokta.
 - **İşleme çözünürlüğü:** isteğe bağlı 2K / 4K (MaxResolution).
 - **Termalde çimen ayrıntısı:** termale girince arazi ızgarası ayarlanır, çıkınca geri yüklenir.
@@ -49,21 +49,22 @@ Sürüm değiştirirken eski PBO'yu sil, oyunu kapatıp aç. Yüklü sürümü g
 | Termalden çıkınca arazi ızgarası (yedek) | 12.5 | Oyun mevcut değeri okutamazsa kullanılır |
 | A3TI yüklüyken de uygula | Kapalı | A3TI yüklüyse doku, çözünürlük ve ince doku uygulanmaz |
 
-**4 slot (her biri ayrı ayarlanır)**
+**Doku: Genel + Profil 1 / 2 / 3 (her biri ayrı ayarlanır)**
 
-Hangi slotun kullanılacağı sınıf adına göre seçilir (sıra: 4 > 2 > 3 > 1). Sınıf adı listesi araç sınıfı (üst
-sınıflar dahil, ör. `Tank`, `APC_Tracked_02_base_F`), silah, optik ya da dürbün sınıfı olabilir.
+Profiller yalnız araç için değil: sınıf adı listesine araç (üst sınıflar dahil, ör. `Tank`, `Wheeled_APC_F`),
+silah, optik ya da dürbün yazılabilir (ör. `rhsusf_acc_anpas13gv1`, `optic_Nightstalker`, `B_MBT_01_cannon_F`).
+Sıra: Profil 1 > Profil 2 > Profil 3 > (Profil 3 "Tüm hava araçları") > Genel.
 
-| Slot | Ne için | Varsayılan |
-|------|---------|-----------|
-| 1 Genel | Listede olmayan her şey. Kapatırsan tanımsızlarda efekt yok | gürültü 1, tane 2.2, bulanıklık 0.6, kenar 0.6, kontrast 1, pastel 0.5, odak 0.5 |
-| 2 Araç optik 1 | Listelenen sınıflar | slot 1 gibi, odak 0.7 |
-| 3 Araç optik 2 | Listelenen sınıflar | slot 1 gibi, odak 0.7 |
-| 4 Hava aracı | Listelenenler ya da "Tüm hava araçları" | gürültü 0.6, tane 2, bulanıklık 0.4, kenar 0.4, kontrast 0.8, pastel 0.3, odak 0.6 |
+| Ne | Ne için | Varsayılan |
+|----|---------|-----------|
+| Genel | Hiçbir profile düşmeyen her şey. Kapatırsan bunlarda efekt yok | gürültü 1, tane 2.2, bulanıklık 0.6, kenar 0.6, kontrast 1, pastel 0.5, odak 0.5 |
+| Profil 1 | Listesindeki sınıflar | Genel gibi, odak 0.7 |
+| Profil 2 | Listesindeki sınıflar | Genel gibi, odak 0.7 |
+| Profil 3 | Listesindeki sınıflar + "Tüm hava araçları" (varsayılan açık) | gürültü 0.6, tane 2, bulanıklık 0.4, kenar 0.4, kontrast 0.8, pastel 0.3, odak 0.6 |
 
-Her slotta: aktif, sınıf adları (2–4), sensör gürültüsü, gürültü tanesi, bulanıklık, kenar yumuşatma (dört kenar),
-kontrast, pastel, **dinamik odak** (nişan alınan mesafe değişince görüntü bir an bulanıklaşır, odak yetişince
-netleşir).
+Her birinde: aktif, sınıf adları (profiller), sensör gürültüsü, gürültü tanesi, bulanıklık, kenar yumuşatma (dört
+kenar), kontrast, pastel, **dinamik odak** (nişan alınan mesafe değişince görüntü bir an bulanıklaşır, odak
+yetişince netleşir).
 
 **Nişan göstergesi**
 | Ayar | Varsayılan | Not |
@@ -110,7 +111,7 @@ addons/main/
   config.cpp, XEH_preInit.sqf, XEH_postInit.sqf
   core/     yetenek tespiti, palet kutbu, Zeus zorlaması, PiP istisnası, teşhis
   flash/    kendi namlu alevim (bant / tüm görüntü), geri tepme bulanıklığı
-  tiparam/  4 slot doku efektleri, dinamik odak, nişan göstergesi, MaxResolution, termalde çimen
+  tiparam/  genel + 3 profil doku efektleri, dinamik odak, nişan göstergesi, MaxResolution, termalde çimen
 ```
 
 ## Test
@@ -125,6 +126,7 @@ addons/main/
 4. Termalde çimen ayrıntısı = 3.125: termale girince çimen yoğunlaşmalı, çıkınca eski hâline dönmeli.
 5. Nişan göstergesi: bir askere nişan al, nokta yeşile dönmeli; zemine al, kırmızı olmalı.
 6. Dinamik odak: yakın bir daldan uzak tarlaya çevir, görüntü bir an bulanıklaşıp netleşmeli.
-7. Bir aracın sınıf adını slot 2'ye yaz, araca bin: o slotun ayarları uygulanmalı (`call RTI_fnc_diag;` "slot" satırı).
+7. Bir optiğin ya da aracın sınıf adını Profil 1'e yaz: o profilin ayarları uygulanmalı (`call RTI_fnc_diag;` "profil"
+   satırında 2).
 8. Paleti siyah sıcağa çevir (optikte termal modunu değiştir) ve ateş et: alev siyah olmalı. Beyaz sıcakta beyaz.
 9. Sorun olursa `call RTI_fnc_diag;` çalıştır, panoya kopyalanan raporu gönder.
