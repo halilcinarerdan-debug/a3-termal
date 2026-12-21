@@ -13,9 +13,9 @@ private _category = ["RTI - Gerçekçi Termal", "Giysi ısısı (yüz sıcak, gi
 [
     "RTI_mat_enabled",
     "CHECKBOX",
-    ["Giysi termal malzemesi", "Termaldeyken yakındaki askerlerin üniforma malzemesi kendi termal malzememizle değişir: giysi serin (hava ile vücut arası), yüz / kafa oyunun kendi sıcaklığında kalır. Efor ile ısınır, ölünce soğur, kamuflaj / ghillie / Viper / CTRG gizli üniformaları soğuk kalır. Termalden çıkınca özgün malzemeler geri gelir. Yelek, kask, sırt çantası ayrı modeldir, değişmez."],
+    ["Giysi termal malzemesi", "Termaldeyken yakındaki askerlerin üniforma malzemesi kendi termal malzememizle değişir: giysi serin (hava ile vücut arası), yüz / kafa oyunun kendi sıcaklığında kalır. Efor ile ısınır, ölünce soğur, kamuflaj / ghillie / Viper / CTRG gizli üniformaları soğuk kalır. Termalden çıkınca özgün malzemeler geri gelir. Yelek, kask, sırt çantası ayrı modeldir, değişmez. DİKKAT: malzememiz düz renklidir; oyunun yakın plandaki ayrıntılı termal dokusunu (yüz, kırışık, gölgelenme) siler. Bu yüzden varsayılan KAPALI."],
     _category,
-    true,
+    false,
     false,
     {if (!_this && {!isNil "RTI_mat_units"}) then {call RTI_fnc_matRestoreAll}}
 ] call CBA_settings_fnc_init;
