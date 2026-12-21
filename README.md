@@ -17,6 +17,14 @@ A3TI yüklüyse RTI'nin **ekran işlemesi (sensör) varsayılan KAPALI** (ayar: 
 A3TI'nin CfgPatches adı bilinmediğinden tespit "a3ti" içeren herhangi bir sınıfa bakar (`call RTI_fnc_diag` eşleşenleri yazar).
 A3TI yüklüyken diğer RTI modüllerinin (araç ısısı, flaş) nasıl davrandığı henüz **test edilmedi**.
 
+## 0.8.0: araç tutarlılığı ve insan ısısı
+
+- **Araç:** termal parametresi artık görüş modundan bağımsız yazılır (nişangah ile Zeus aynı görünür). Güneş tabanı 0.15'e indi:
+  motoru hiç çalışmamış tank parlamaz. Zeus kamerasının termali kendiliğinden algılanmaya çalışılır.
+- **İnsan:** oyunun askere verdiği değer taban alınır; efor (koşu) ile birkaç dakikada ısınma, dinlenince yavaş soğuma,
+  ölünce yarı-ömürle soğuma eklenir. Isının vücuttaki dağılımı üniforma dokusundan gelir, değiştirilemez.
+- **Isı halesi:** sıcak cisimlerin etrafına taşan parlama motorun termal bulanıklığından (Blur 1); varsayılan artık yarım.
+
 ## 0.7.0: gerçek veriye göre kalibrasyon
 
 - **Güneş yüklemesi (gerçek ölçüm):** çölde öğleden sonra yüzey havadan ~13-28 °C sıcak (kaya 77, asfalt 74, kum 62 °C;
@@ -154,7 +162,7 @@ call RTI_fnc_diagOwner;                 // eldeki silah / baktığın birim hang
 | 4 | Araç ısınma/soğuma modeli | 🧪 deneysel (`setVehicleTIPars` doğrulanacak) |
 | 5 | Araç sıcak noktaları (motor/egzoz/namlu lekesi) | 🧪 deneysel (parçacık TI + `selectionPosition` doğrulanacak) |
 | 6 | Işık kaynakları: lamba, far, fişek | ⏳ #3 doğrulanınca |
-| 7 | İnsan vücut ısısı çarpanı (taban parlaklık, koşma/yatma/yaralanma ile metabolizma) | ⏳ `setVehicleTIPars` askerde çalışıyor mu testi gerekir (TEST §5b2) |
+| 7 | İnsan vücut ısısı (efor ile ısınma, dinlenince soğuma, ölünce zamanla soğuma; oyunun tabanına göre ölçekli) + ısı halesi (Blur) | ⏳ 0.8.0 yazıldı; `setVehicleTIPars` askerde etkili mi oyunda doğrulanacak (TEST 0.8.0) |
 | 8 | Kendi proxy modelimiz + kendi TI dokumuz (gerçek radyal gradyan, RHS/CUP dosyası gerekmez) | ⏳ kanal anlamları belli ✅; MLOD p3d + rvmat + PAA üretimi kalan iş |
 | 9 | Üniforma TI haritaları (anatomik bölge dağılımı, alfa kanalı) | ⏸ gerek görünmüyor: asker yüz/giysi dokusu zaten iyi (oyun içi gözlem) |
 | 10 | Ortam modeli (sıcaklık / mevsim / saat / hava -> kontrast), Agresif ton, siyah seviyesi, **zemin tabanı (yüzey sınıfına göre)** | 🧪 deneysel (0.4.0, test bekliyor) |

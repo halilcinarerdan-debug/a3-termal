@@ -149,6 +149,17 @@ format [
     if (cursorObject isKindOf "CAManBase") then {[cursorObject] call RTI_getTIPars} else {"imlec bir askerde degil"}
 ] call _log;
 
+format [
+    "insan modeli | aktif=%1 dinlenme metab=%2 | imlecteki: oyun tabani=%3 efor=%4 son yazilan=%5 olum zamani=%6 | isi halesi (Blur ayari)=%7",
+    missionNamespace getVariable ["RTI_human_enabled", "?"],
+    missionNamespace getVariable ["RTI_human_restMet", "?"],
+    cursorObject getVariable ["RTI_humBase", "-"],
+    cursorObject getVariable ["RTI_humE", "-"],
+    cursorObject getVariable ["RTI_humLast", "-"],
+    cursorObject getVariable ["RTI_deathT", "-"],
+    missionNamespace getVariable ["RTI_ti_halo", "?"]
+] call _log;
+
 // Araç
 private _veh =if ((vehicle player) isNotEqualTo player) then {vehicle player} else {cursorObject};
 if (!isNull _veh && {!(_veh isKindOf "CAManBase")}) then {

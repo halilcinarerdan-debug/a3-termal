@@ -52,6 +52,16 @@ private _apply = {
 ] call CBA_settings_fnc_init;
 
 [
+    "RTI_ti_halo",
+    "LIST",
+    ["Isı halesi (termalin kendi bulanıklığı)", "İnsan ve motor gibi sıcak cisimlerin çevresine taşan yayılmış parlama büyük ölçüde motorun termal bulanıklığından (Blur, oyun varsayılanı 1) gelir. Gerçek kamerada sıcak kenar keskindir, hale ince olur. 'Termal motor ayarlarını uygula' açıkken bunun yerine oradaki Blur sürgüsü geçerlidir."],
+    _category,
+    [[-1, 0, 0.5, 1], ["Dokunma (oyun)", "Kapalı (keskin)", "Yarım", "Tam (oyun varsayılanı)"], 2],
+    false,
+    {RTI_ti_haloLast = -2}
+] call CBA_settings_fnc_init;
+
+[
     "RTI_ti_start",
     "SLIDER",
     ["Aralık başlangıcı (OutputRangeStart)", "Sıcaklık -> gri eşlemesinin alt ucu. Yükseltmek ılık nesneleri (ağaç, bina, zemin) siyaha iter; yalnız sıcaklar parlak kalır. -1 = dokunma."],

@@ -270,6 +270,18 @@ sür (20 sn) → dur → ateş et (varsa silah) → motoru kapat**. Satırlardak
 
 Komut yoksa (`yetenek | setVehicleTIPars=false`) bu bölüm atlanır.
 
+## 0.8.0 HIZLI TEST (araç Zeus/nişangah tutarlılığı, insan ısısı)
+
+1. **Araç:** motoru hiç çalışmamış, hiç hareket etmemiş tank. Termal nişangahtan ve Zeus termalinden bak: ikisi AYNI olmalı
+   (hafif ılık ya da soğuk, parlak değil). Hâlâ parlıyorsa: Ortam > "Güneş yüklemesi (araç)" sürgüsünü 0'a çek, fark var mı?
+2. **Zeus kamerası:** Shift+Ctrl+T'ye basmadan Zeus'ta "N" termal aç, `call RTI_fnc_diag;` -> "termal aktif (inThermal)" true mu?
+   (true ise Zeus kamerası kendiliğinden algılanıyor; false ise Zeus'ta lekeler için Shift+Ctrl+T gerekir.)
+3. **İnsan:** bir askere termalden bak, `call RTI_fnc_diag;` -> "insan TI parametreleri" ve "insan modeli" satırlarını gönder.
+   - Isı halesi: Eklenti Ayarları > Termal motor > "Isı halesi": Kapalı / Yarım / Tam arasında geçiş yap. Askerin etrafındaki
+     yayılmış parlama değişiyor mu?
+   - Efor: asker 2-3 dk koşsun (ya da sen koş, başkası baksın): ısınıyor mu? Dinlenince yavaşça sönüyor mu?
+   - Ölü: öldürülen asker dakikalar içinde sönükleşiyor mu? (Hızlı görmek için "Ölü soğuma yarı-ömrü" = 5.)
+
 ## 0.7.0 HIZLI TEST (gerçek veri kalibrasyonu, namlu, araç)
 
 Zeus'taysan ÖNCE **Shift+Ctrl+T** (Zeus'un "N" termali oyuncunun görüş modunu değiştirmez; bu tuş olmadan

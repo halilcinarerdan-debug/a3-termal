@@ -2,14 +2,15 @@
     Fonksiyon: RTI_fnc_vehViewTick
     Çalışma yeri: İstemci (1 sn'lik CBA PFH)
 
-    Oyuncu termaldeyse yakındaki araçların güncel motor / tekerlek / namlu ısısını
+    Kameranın (oyuncu, Zeus, araç) yakınındaki araçların güncel motor / tekerlek / namlu ısısını
     yayınlanmış durumdan hesaplar ve iki yoldan uygular:
       1) setVehicleTIPars (komut varsa): oyunun kendi termal parametreleri
       2) Sıcak noktalar (spot modülü): motor / egzoz / namlu üstünde ısıya göre parlayan leke
          (yalnızca en yakın RTI_spot_maxVehicles araç)
     Yayınlanmış durumu olmayan araca dokunmaz (oyunun kendi değerleri kalır).
 
-    Termal kapalıyken sıcak noktalar silinir (normal görüşte leke görünmesin).
+    1) her zaman yazılır (görüş modundan bağımsız); 2) yalnızca termaldeyken. Termal kapalıyken sıcak noktalar
+    silinir (normal görüşte leke görünmesin).
 
     Parametreler: yok
     Dönüş: yok
@@ -17,7 +18,12 @@
 
 if (!RTI_veh_enabled) exitWith {};
 
-if !(call RTI_fnc_inThermal) exitWith {
+// Oyunun araç termal parametresi (setVehicleTIPars) görüş modundan BAĞIMSIZ yazılır: nesnede kalır, termal hangi
+// kameradan açılırsa açılsın (nişangah, Zeus, araç optiği) aynı araç aynı görünür. Sıcak nokta lekeleri ise normal
+// görüşte de göründüğü için yalnızca termaldeyken üretilir.
+private _thermal = call RTI_fnc_inThermal;
+
+if (!_thermal) then {
     call RTI_fnc_spotClearAll;
 };
 
@@ -65,14 +71,20 @@ private _seen = [];
             private _pars = [0, 0, 0];
             // Gövde: motor ısısının yalnızca "gövde payı" kadarı (bölgesel ısı sıcak nokta lekesiyle verilir) + güneş tabanı.
             // Sıcak nokta (spot) gerçek motor ısısını kullanır.
-            _pars set [_map select 0, (_eng * RTI_veh_bodyShare) max _solarFloor];
-            _pars set [_map select 1, _whl];
-            _pars set [_map select 2, _wpn];
+            _pars set [_map select 0, ((round (((_eng * RTI_veh_bodyShare) max _solarFloor) * 50)) / 50)];
+            _pars set [_map select 1, (round (_whl * 50)) / 50];
+            _pars set [_map select 2, (round (_wpn * 50)) / 50];
 
-            [_veh, _pars] call RTI_setTIPars;
+            // Aynı değeri her saniye yeniden yazma (oyun kendi değerini geri yazarsa diye 10 sn'de bir yine de yazılır).
+            (_veh getVariable ["RTI_parsLast", [[], -99]]) params ["_lastPars", "_lastT"];
+
+            if ((_lastPars isNotEqualTo _pars) || {(diag_tickTime - _lastT) > 10}) then {
+                [_veh, _pars] call RTI_setTIPars;
+                _veh setVariable ["RTI_parsLast", [_pars, diag_tickTime]];
+            };
         };
 
-        if (RTI_spot_enabled && {(count _seen) < RTI_spot_maxVehicles} && {alive _veh}) then {
+        if (_thermal && {RTI_spot_enabled} && {(count _seen) < RTI_spot_maxVehicles} && {alive _veh}) then {
             _seen pushBack _veh;
             [_veh, _eng, _wpn, _dist] call RTI_fnc_spotUpdate;
         };

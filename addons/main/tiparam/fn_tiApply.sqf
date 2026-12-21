@@ -12,6 +12,7 @@
 if (!hasInterface || {!(missionNamespace getVariable ["RTI_cap_setTIParameter", false])}) exitWith {};
 
 RTI_ti_autoLast = -1;
+RTI_ti_haloLast = -2;
 
 if !(missionNamespace getVariable ["RTI_ti_enabled", false]) exitWith {
     {

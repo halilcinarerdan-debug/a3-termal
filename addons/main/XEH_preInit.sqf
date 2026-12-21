@@ -30,3 +30,6 @@ call RTI_fnc_spotInitSettings;
 
 // 5. Motorun termal parametreleri (setTIParameter)
 call RTI_fnc_tiInitSettings;
+
+// 6. İnsan vücut ısısı
+call RTI_fnc_humanInitSettings;

@@ -14,3 +14,4 @@ call RTI_fnc_corePostInit;
 call RTI_fnc_sensorPostInit;
 call RTI_fnc_flashPostInit;
 call RTI_fnc_tiPostInit;
+call RTI_fnc_humanPostInit;

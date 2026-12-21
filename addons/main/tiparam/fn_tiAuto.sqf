@@ -23,6 +23,14 @@ if !(missionNamespace getVariable ["RTI_cap_setTIParameter", false]) exitWith {}
 if (missionNamespace getVariable ["RTI_ti_enabled", false]) exitWith {};
 if (missionNamespace getVariable ["RTI_ti_hold", false]) exitWith {};
 if (isNil "RTI_ti_defaults") exitWith {};
+// Isı halesi (Blur): termal açık olmasa da yazılabilir; yalnızca değişince.
+if ((missionNamespace getVariable ["RTI_ti_haloLast", -2]) isNotEqualTo RTI_ti_halo) then {
+    RTI_ti_haloLast = RTI_ti_halo;
+    private _blur = if (RTI_ti_halo < 0) then {["Blur", 1] call RTI_fnc_tiGetDefault} else {RTI_ti_halo};
+    ["Blur", _blur] call RTI_setTIParam;
+    diag_log format ["[RTI][TI] isi halesi (Blur) = %1", _blur];
+};
+
 // Termal dışında son uygulanan değer kalır (normal görüşe etkisi yok); girince en geç 2 sn'de güncellenir.
 if !(call RTI_fnc_inThermal) exitWith {};
 

@@ -78,8 +78,8 @@ private _apply = {
 [
     "RTI_env_vehSolar",
     "SLIDER",
-    ["Güneş yüklemesi (araç)", "Gündüz güneşte duran araçların gövdesi motor kapalıyken de ısınmış görünür. Gerçek güneş yükünü (gecikmeli, öğleden sonra tepe) izler: koyu boyalı metal güneşte zeminden bile sıcak olabilir. 0 = kapalı."],
+    ["Güneş yüklemesi (araç)", "Gündüz güneşte duran araçların gövdesi motor kapalıyken de hafif ısınmış görünür (gerçek güneş yükü: gecikmeli, öğleden sonra tepe). Ölçek motor ısısına göre: güneşteki zırh ~+15-20 °C, çalışan motor ~+60-80 °C -> 0.15 civarı. Motoru hiç çalışmamış tank parlamamalı; parlıyorsa düşür. 0 = kapalı."],
     _category,
-    [0, 1, 0.45, 2],
+    [0, 1, 0.15, 2],
     false
 ] call CBA_settings_fnc_init;
