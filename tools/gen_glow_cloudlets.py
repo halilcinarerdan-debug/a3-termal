@@ -20,7 +20,7 @@ HEADER = """\
 // ----------------------------------------------------------------------------
 //  OTOMATIK URETILDI: tools/gen_glow_cloudlets.py  (elle duzenleme, uretici ile degistir)
 //
-//  Arac "sicak nokta" (isi lekesi) parcaciklari.
+//  Arac "sicak nokta" (isi lekesi) parcaciklari. Vanilla Default'tan turer (eksik alanlar oradan).
 //  Yumusak kenarli yuvarlak sprite (kouleSvetlo): merkezde parlak, kenara dogru
 //  sonen radyal gradyan. Rengin alfa degeri 4 kademeden biri (isi seviyesi);
 //  boyut S / M / L (arac uzaklastikca buyuk sinif secilir).
@@ -36,9 +36,11 @@ HEADER = """\
 
 CLASS = """\
 
-class {name}
+class {name}: Default
 {{
     interval = 0.2;
+    position[] = {{0,0,0}};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {{0,0,0}};
     particleShape = "\\A3\\data_f\\kouleSvetlo";

@@ -1,6 +1,6 @@
 // ----------------------------------------------------------------------------
 //  Termalde "sicak nokta" olarak kullanilan parcacik siniflari.
-//  Hepsi bagimsizdir (vanilla CfgCloudlets >> Default'a bagimli degil).
+//  Hepsi vanilla CfgCloudlets >> Default'tan turer (eksik alanlar oradan gelir).
 //  S / M / L: namlu atesi boyutlari. Uzak atislarda daha buyuk sinif secilir
 //  (flash\fn_flashSpawn.sqf), cunku kucuk bir nokta uzakta piksel altina duser.
 //  RTI_HeatSpotTest: RTI_fnc_testHeatSpot ile TI'de gorunurluk testi.
@@ -10,9 +10,11 @@
 //  NOT: Bu siniflarin TI'de sicak cizilip cizilmedigi OYUNDA DOGRULANMADI.
 // ----------------------------------------------------------------------------
 
-class RTI_MuzzleHeat_S
+class RTI_MuzzleHeat_S: Default
 {
     interval = 0.01;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\ParticleEffects\Universal\Universal";
@@ -49,9 +51,11 @@ class RTI_MuzzleHeat_S
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_MuzzleHeat_M
+class RTI_MuzzleHeat_M: Default
 {
     interval = 0.01;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\ParticleEffects\Universal\Universal";
@@ -88,9 +92,11 @@ class RTI_MuzzleHeat_M
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_MuzzleHeat_L
+class RTI_MuzzleHeat_L: Default
 {
     interval = 0.01;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\ParticleEffects\Universal\Universal";
@@ -127,9 +133,11 @@ class RTI_MuzzleHeat_L
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_HeatSpotTest
+class RTI_HeatSpotTest: Default
 {
     interval = 0.03;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\ParticleEffects\Universal\Universal";
@@ -165,9 +173,11 @@ class RTI_HeatSpotTest
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_HeatSpotTestE
+class RTI_HeatSpotTestE: Default
 {
     interval = 0.03;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\ParticleEffects\Universal\Universal";

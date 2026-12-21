@@ -18,10 +18,10 @@ class CfgPatches
         units[] = {};
         weapons[] = {};
         requiredVersion = 2.08;
-        requiredAddons[] = {"cba_main"};
+        requiredAddons[] = {"A3_Data_F", "cba_main"};
         version = 0.7;
-        versionStr = "0.7.0";
-        versionAr[] = {0,7,0};
+        versionStr = "0.7.1";
+        versionAr[] = {0,7,1};
     };
 };
 
@@ -55,8 +55,11 @@ class CfgFunctions
 };
 
 // Termalde "sicak nokta" olarak kullanilan parcacik siniflari (flash modulu).
+// Siniflar vanilla Default'tan turer: motorun okudugu ama bizim yazmadigimiz alanlar (position, onSurface, ...)
+// oradan gelir. Bagimsiz sinif "No entry ...RTI_MuzzleHeat_S.position" hatasi veriyordu (0.7.0).
 class CfgCloudlets
 {
+    class Default;
     #include "flash\CfgCloudlets.hpp"
     #include "spot\CfgCloudlets.hpp"
 };

@@ -1,7 +1,7 @@
 // ----------------------------------------------------------------------------
 //  OTOMATIK URETILDI: tools/gen_glow_cloudlets.py  (elle duzenleme, uretici ile degistir)
 //
-//  Arac "sicak nokta" (isi lekesi) parcaciklari.
+//  Arac "sicak nokta" (isi lekesi) parcaciklari. Vanilla Default'tan turer (eksik alanlar oradan).
 //  Yumusak kenarli yuvarlak sprite (kouleSvetlo): merkezde parlak, kenara dogru
 //  sonen radyal gradyan. Rengin alfa degeri 4 kademeden biri (isi seviyesi);
 //  boyut S / M / L (arac uzaklastikca buyuk sinif secilir).
@@ -14,9 +14,11 @@
 //  NOT: Bu parcaciklarin TI'de sicak cizilip cizilmedigi OYUNDA DOGRULANMADI.
 // ----------------------------------------------------------------------------
 
-class RTI_Glow_S1
+class RTI_Glow_S1: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -53,9 +55,11 @@ class RTI_Glow_S1
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Glow_S2
+class RTI_Glow_S2: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -92,9 +96,11 @@ class RTI_Glow_S2
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Glow_S3
+class RTI_Glow_S3: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -131,9 +137,11 @@ class RTI_Glow_S3
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Glow_S4
+class RTI_Glow_S4: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -170,9 +178,11 @@ class RTI_Glow_S4
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Glow_M1
+class RTI_Glow_M1: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -209,9 +219,11 @@ class RTI_Glow_M1
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Glow_M2
+class RTI_Glow_M2: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -248,9 +260,11 @@ class RTI_Glow_M2
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Glow_M3
+class RTI_Glow_M3: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -287,9 +301,11 @@ class RTI_Glow_M3
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Glow_M4
+class RTI_Glow_M4: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -326,9 +342,11 @@ class RTI_Glow_M4
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Glow_L1
+class RTI_Glow_L1: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -365,9 +383,11 @@ class RTI_Glow_L1
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Glow_L2
+class RTI_Glow_L2: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -404,9 +424,11 @@ class RTI_Glow_L2
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Glow_L3
+class RTI_Glow_L3: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -443,9 +465,11 @@ class RTI_Glow_L3
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Glow_L4
+class RTI_Glow_L4: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -482,9 +506,11 @@ class RTI_Glow_L4
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Halo_S1
+class RTI_Halo_S1: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -521,9 +547,11 @@ class RTI_Halo_S1
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Halo_S2
+class RTI_Halo_S2: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -560,9 +588,11 @@ class RTI_Halo_S2
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Halo_S3
+class RTI_Halo_S3: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -599,9 +629,11 @@ class RTI_Halo_S3
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Halo_S4
+class RTI_Halo_S4: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -638,9 +670,11 @@ class RTI_Halo_S4
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Halo_M1
+class RTI_Halo_M1: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -677,9 +711,11 @@ class RTI_Halo_M1
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Halo_M2
+class RTI_Halo_M2: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -716,9 +752,11 @@ class RTI_Halo_M2
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Halo_M3
+class RTI_Halo_M3: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -755,9 +793,11 @@ class RTI_Halo_M3
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Halo_M4
+class RTI_Halo_M4: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -794,9 +834,11 @@ class RTI_Halo_M4
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Halo_L1
+class RTI_Halo_L1: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -833,9 +875,11 @@ class RTI_Halo_L1
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Halo_L2
+class RTI_Halo_L2: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -872,9 +916,11 @@ class RTI_Halo_L2
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Halo_L3
+class RTI_Halo_L3: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
@@ -911,9 +957,11 @@ class RTI_Halo_L3
     randomDirectionIntensityVar = 0;
 };
 
-class RTI_Halo_L4
+class RTI_Halo_L4: Default
 {
     interval = 0.2;
+    position[] = {0,0,0};
+    blockAIVisibility = 0;
     circleRadius = 0;
     circleVelocity[] = {0,0,0};
     particleShape = "\A3\data_f\kouleSvetlo";
