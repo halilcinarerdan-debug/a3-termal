@@ -21,7 +21,7 @@ private _apply = {
     "SLIDER",
     ["Sensör gürültüsü", "Gerçek termal nişangahlardaki tanecikli görüntü (FilmGrain). Yalnızca termal nişangahın içindeyken. 0 = kapalı."],
     _category,
-    [0, 1, 0.5, 2],
+    [0, 1, 1, 2],
     false,
     _apply
 ] call CBA_settings_fnc_init;
@@ -31,7 +31,7 @@ private _apply = {
     "SLIDER",
     ["Bulanıklık", "Gerçek termal sensörün yumuşak görüntüsü (DynamicBlur; 1 = 0.6). Yalnızca termal nişangahın içindeyken. Ekran kararırsa düşür. 0 = kapalı."],
     _category,
-    [0, 1, 0.5, 2],
+    [0, 1, 0.6, 2],
     false,
     _apply
 ] call CBA_settings_fnc_init;
@@ -41,7 +41,7 @@ private _apply = {
     "SLIDER",
     ["Kontrast", "Siyah ile beyaz arasındaki farkı artırır: koyu tonlar koyulaşır, sıcaklar açılır, orta gri aynı kalır. Yalnızca termal nişangahın içindeyken (çıkınca anında kapanır). 0 = oyunun kontrastı."],
     _category,
-    [0, 1, 0.4, 2],
+    [0, 1, 1, 2],
     false,
     _apply
 ] call CBA_settings_fnc_init;
@@ -51,7 +51,37 @@ private _apply = {
     "SLIDER",
     ["Pastel (soluk görüntü)", "Kameradan çekilmiş termal ekran gibi soluk, yumuşak görüntü: kontrast düşer, siyahlar griye kalkar, beyazlar yumuşar. Görüntüyü karartmaz. Yalnızca termal nişangahın içindeyken. 0 = kapalı."],
     _category,
-    [0, 1, 0, 2],
+    [0, 1, 0.5, 2],
+    false,
+    _apply
+] call CBA_settings_fnc_init;
+
+[
+    "RTI_ti_edge",
+    "SLIDER",
+    ["Kenar yumuşatma", "Görüntünün kenarlarını bulanıklaştırıp harmanlar, merkez net kalır (gerçek termal merceklerde kenar yumuşaklığı gibi; RadialBlur). Yalnızca termal nişangahın içindeyken. 0 = kapalı."],
+    _category,
+    [0, 1, 0.6, 2],
+    false,
+    _apply
+] call CBA_settings_fnc_init;
+
+[
+    "RTI_ti_grainSize",
+    "SLIDER",
+    ["Gürültü tanesi", "Gürültünün tane boyu. Küçük = ince kum; büyük = iri, lekeli doku (görüntüye benekli bir 'yüzey dokusu' katar). Yalnızca termal nişangahta."],
+    _category,
+    [1, 4, 2.2, 1],
+    false,
+    _apply
+] call CBA_settings_fnc_init;
+
+[
+    "RTI_ti_fineDetail",
+    "CHECKBOX",
+    ["İnce doku (deneysel)", "Motorun kendi termal yumuşatmasını (setTIParameter Blur) kapatır: nesnelerin termal dokusundaki küçük sıcak/soğuk farklar daha net çıkabilir. Kenar yumuşaklığı ayrıca yukarıdaki bulanıklık ayarlarıyla verilir. Etkisi oyunda doğrulanmadı."],
+    _category,
+    false,
     false,
     _apply
 ] call CBA_settings_fnc_init;
@@ -61,7 +91,7 @@ private _apply = {
     "LIST",
     ["İşleme çözünürlüğü (MaxResolution)", "Termal görüntünün işlendiği azami çözünürlük. 'Oyun' = otomatik. 4K'da bazı sistemlerde fark görülmeyebilir (testte görünür fark çıkmadı); performans maliyeti olabilir."],
     _category,
-    [[-1, 2048, 4096], ["Oyun (otomatik)", "2K (2048)", "4K (4096)"], 0],
+    [[-1, 2048, 4096], ["Oyun (otomatik)", "2K (2048)", "4K (4096)"], 2],
     false,
     _apply
 ] call CBA_settings_fnc_init;
@@ -71,7 +101,7 @@ private _apply = {
     "LIST",
     ["Termalde çimen ayrıntısı (arazi ızgarası)", "Termale girerken arazi ızgarasını bu değere çeker, çıkınca eski değere geri yükler. 3.125 = en yoğun çimen ve arazi ayrıntısı; 50 = çimen yok. Çimenin en uzak çizim mesafesi haritanın kendi ayarıdır (clutterDist), script ile uzatılamaz. Izgara değişimi geçişte kısa bir takılma yapabilir."],
     _category,
-    [[-1, 3.125, 6.25, 12.5, 25, 50], ["Dokunma", "3.125 (en ayrıntılı)", "6.25", "12.5", "25", "50 (çimen yok)"], 0],
+    [[-1, 3.125, 6.25, 12.5, 25, 50], ["Dokunma", "3.125 (en ayrıntılı)", "6.25", "12.5", "25", "50 (çimen yok)"], 5],
     false,
     {
         if (hasInterface && {!isNull player}) then {

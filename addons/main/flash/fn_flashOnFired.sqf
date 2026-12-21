@@ -27,6 +27,7 @@ private _intensity = [_unit, _weapon, _ammo] call RTI_fnc_flashIntensity;
 
 if (RTI_flash_style in [0, 2]) then {[_intensity] call RTI_fnc_flashFrame};
 if (RTI_flash_style in [1, 2]) then {[_intensity] call RTI_fnc_flashUnder};
+[_intensity] call RTI_fnc_flashSoft;
 [_intensity] call RTI_fnc_flashRecoil;
 
 if (RTI_core_debug) then {

@@ -2,7 +2,7 @@
     Fonksiyon: RTI_fnc_tiLook
     Çalışma yeri: İstemci (görüş modu / kamera görünümü olayı, zorlama tuşu, ayar değişimi)
 
-    Gerçek termal nişangah dokusu: sensör gürültüsü (FilmGrain) + hafif yumuşaklık (DynamicBlur) +
+    Gerçek termal nişangah dokusu: sensör gürültüsü (FilmGrain) + hafif yumuşaklık (DynamicBlur) + kenar yumuşatma (RadialBlur) +
     kontrast ve isteğe bağlı pastel (ColorCorrections).
     Yalnızca termal nişangahın İÇİNDEyken açık; nişangahtan çıkınca ya da termal kapanınca ANINDA kapanır.
     Kontrast orta griyi sabit tutar: siyahlar koyulaşır, beyazlar açılır; nişangah dışına taşmaz.
@@ -27,6 +27,8 @@ private _grain = (RTI_ti_noise max 0) min 1;
 private _blur = (RTI_ti_blur max 0) min 1;
 private _pastel = (RTI_ti_pastel max 0) min 1;
 private _contrast = (RTI_ti_contrast max 0) min 1;
+private _edge = (RTI_ti_edge max 0) min 1;
+private _gsize = (RTI_ti_grainSize max 1) min 4;
 // Ton: kontrast (orta gri merkezli germe) ve pastel (soldurma) tek ColorCorrections'ta.
 private _k = (1 + (0.8 * _contrast)) * (1 - (0.35 * _pastel));
 private _tone = _contrast max _pastel;
@@ -63,14 +65,16 @@ private _tone = _contrast max _pastel;
     };
 } forEach [
     // FilmGrain: [şiddet, keskinlik, tane boyu, koyu tonda şiddet, açık tonda şiddet, tek renk]
-    ["RTI_pp_grain", "FilmGrain", 2050, _grain, [0.04 + (0.26 * _grain), 1.25, 1.6, 0.9, 0.6, true]],
+    ["RTI_pp_grain", "FilmGrain", 2050, _grain, [0.04 + (0.26 * _grain), 1.25, _gsize, 0.9, 0.6, true]],
     // DynamicBlur: [bulanıklık]
     ["RTI_pp_blur", "DynamicBlur", 450, _blur, [0.6 * _blur]],
+    // Kenar yumuşatma: RadialBlur [gücX, gücY, net merkez X, net merkez Y]: merkez net, kenara doğru bulanıklık artar.
+    ["RTI_pp_edge", "RadialBlur", 470, _edge, [0.02 * _edge, 0.02 * _edge, 0.22, 0.22]],
     // Ton: kontrast siyahı koyulaştırıp beyazı açar (orta gri sabit); pastel açık griye karıştırıp soldurur.
     // Yalnızca termal nişangahta: nişangahtan çıkınca anında kapanır.
     ["RTI_pp_tone", "ColorCorrections", 1530, _tone, [1, _k, 0.06 * _pastel, [0.62, 0.62, 0.62, 0.4 * _pastel], [1, 1, 1, 1], [0.299, 0.587, 0.114, 0]]]
 ];
 
 if (RTI_core_debug) then {
-    diag_log format ["[RTI][LOOK] acik=%1 yeniden=%6 gurultu=%2 bulaniklik=%3 pastel=%4 kontrast=%5", _on, _grain, _blur, _pastel, _contrast, _rebuild];
+    diag_log format ["[RTI][LOOK] acik=%1 yeniden=%6 gurultu=%2 bulaniklik=%3 pastel=%4 kontrast=%5 kenar=%7 tane=%8", _on, _grain, _blur, _pastel, _contrast, _rebuild, _edge, _gsize];
 };

@@ -38,6 +38,24 @@ private _category = ["RTI - Gerçekçi Termal", "Namlu alevi"];
 ] call CBA_settings_fnc_init;
 
 [
+    "RTI_flash_soft",
+    "SLIDER",
+    ["Yumuşak parlama (arkadan)", "Bandın arkasında tüm görüntü bir an aydınlanıp yumuşakça söner (eski yumuşak namlu alevi). Biçimden bağımsız çalışır. 0 = kapalı."],
+    _category,
+    [0, 2, 1, 2],
+    false
+] call CBA_settings_fnc_init;
+
+[
+    "RTI_flash_softDecay",
+    "SLIDER",
+    ["Yumuşak parlama: sönme süresi (sn)", "Parlamanın ne kadar sürede tamamen sönecegi. Uzun = daha yumuşak."],
+    _category,
+    [0.05, 1, 0.3, 2],
+    false
+] call CBA_settings_fnc_init;
+
+[
     "RTI_flash_cover",
     "SLIDER",
     ["Bant kaplaması", "Bandın yüksekliği. 1 = ekranın ~%35-75'i (şiddete göre). 1.5 = neredeyse yarım ekranın tamamı, 2 = tüm ekran."],
@@ -69,6 +87,6 @@ private _category = ["RTI - Gerçekçi Termal", "Namlu alevi"];
     "SLIDER",
     ["Geri tepme bulanıklığı", "Atışta ~50 ms dikey ağırlıklı bulanıklık, ~100 ms'de söner (RadialBlur). 1 = 0.13 sürümünün ~2.5 katı. Termalde ekranı karartırsa 0 yap."],
     _category,
-    [0, 3, 1, 2],
+    [0, 3, 2.2, 2],
     false
 ] call CBA_settings_fnc_init;

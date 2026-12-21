@@ -13,6 +13,8 @@ class flash
     class flashFrame {};
     // Tek karelik parlama: tum goruntu (post-process carpim, nisangah maskesinin ALTINDA kalir)
     class flashUnder {};
+    // Yumusak parlama: tum goruntu aninda aydinlanir, yumusakca soner (bandin arkasinda)
+    class flashSoft {};
     // Geri tepme bulanikligi (RadialBlur)
     class flashRecoil {};
 };

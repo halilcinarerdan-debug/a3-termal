@@ -1,4 +1,4 @@
-# RTI - Gerçekçi Termal (1.0.7)
+# RTI - Gerçekçi Termal (1.0.8)
 
 Arma 3 için küçük bir termal eklentisi. Oyunun kendi termal görüntüsü yakın mesafede zaten çok iyi; bu mod onu
 değiştirmeye çalışmaz. Yalnızca oyunda **çalıştığı doğrulanan** küçük dokunuşları ekler:
@@ -34,17 +34,22 @@ Sürüm değiştirirken eski PBO'yu sil, oyunu kapatıp aç. Yüklü sürümü g
 | Bant kaplaması | 1 | 1 = ekranın ~%35–75'i, 2 = tüm ekran |
 | Süre (kare) | 1 | Yüksek FPS'te görmekte zorlanırsan 2–3 |
 | Şiddet çarpanı | 1 | Kalibre ve susturucu zaten hesaba katılır |
-| Geri tepme bulanıklığı | 1 | 0–3. Termalde ekranı karartırsa 0 |
+| Geri tepme bulanıklığı | 2.2 | 0–3. Termalde ekranı karartırsa 0 |
+| Yumuşak parlama (arkadan) | 1 | Bandın arkasında tüm görüntü aydınlanıp yumuşakça söner. 0 = kapalı |
+| Yumuşak parlama: sönme süresi | 0.3 sn | Uzun = daha yumuşak |
 
 **Termal görüntü**
 | Ayar | Varsayılan | Not |
 |------|-----------|-----|
-| Sensör gürültüsü | 0.5 | FilmGrain, yalnızca termal nişangahta. 0 = kapalı |
-| Kontrast | 0.4 | Siyah koyulaşır, beyaz açılır (orta gri sabit); yalnızca termal nişangahta. 0 = oyunun kontrastı |
-| Pastel (soluk görüntü) | 0 | Düşük kontrast, griye kalkık siyahlar; karartmaz. 0 = kapalı |
-| Bulanıklık | 0.5 | DynamicBlur (1 = 0.6), yalnızca termal nişangahta. Ekran kararırsa düşür |
-| İşleme çözünürlüğü | Oyun | 2K / 4K; testte görünür fark çıkmadı |
-| Termalde çimen ayrıntısı | Dokunma | 3.125 = en yoğun çimen, 50 = çimen yok |
+| Sensör gürültüsü | 1 | FilmGrain, yalnızca termal nişangahta. 0 = kapalı |
+| Kontrast | 1 | Siyah koyulaşır, beyaz açılır (orta gri sabit); yalnızca termal nişangahta. 0 = oyunun kontrastı |
+| Pastel (soluk görüntü) | 0.5 | Düşük kontrast, griye kalkık siyahlar; karartmaz. 0 = kapalı |
+| Bulanıklık | 0.6 | DynamicBlur (1 = 0.6), yalnızca termal nişangahta. Ekran kararırsa düşür |
+| Kenar yumuşatma | 0.6 | RadialBlur: merkez net, kenarlar bulanık ve harmanlı |
+| Gürültü tanesi | 2.2 | 1 = ince kum, 4 = iri benekli doku |
+| İnce doku (deneysel) | Kapalı | Motorun kendi termal yumuşatmasını (Blur) kapatır |
+| İşleme çözünürlüğü | 4K | 2K / 4K; testte görünür fark çıkmadı |
+| Termalde çimen ayrıntısı | 50 (çimen yok) | 3.125 = en yoğun çimen, 50 = çimen yok |
 | Termalden çıkınca arazi ızgarası (yedek) | 12.5 | Oyun mevcut değeri okutamazsa kullanılır |
 | A3TI yüklüyken de uygula | Kapalı | A3TI yüklüyse gürültü, bulanıklık ve çözünürlük uygulanmaz |
 
