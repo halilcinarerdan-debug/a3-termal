@@ -19,9 +19,9 @@ class CfgPatches
         weapons[] = {};
         requiredVersion = 2.08;
         requiredAddons[] = {"cba_main"};
-        version = 0.5;
-        versionStr = "0.5.1";
-        versionAr[] = {0,5,1};
+        version = 0.6;
+        versionStr = "0.6.0";
+        versionAr[] = {0,6,0};
     };
 };
 
@@ -48,6 +48,9 @@ class CfgFunctions
 
         // 5. Ortam: hava sicakligi / mevsim / saat / sis / yagmur -> termal kontrast
         #include "env\CfgFunctions.hpp"
+
+        // 6. Motorun termal parametreleri (setTIParameter): aralik / histogram / gurultu / bulaniklik
+        #include "tiparam\CfgFunctions.hpp"
     };
 };
 

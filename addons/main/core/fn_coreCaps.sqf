@@ -29,6 +29,27 @@ RTI_cap_setVehicleTIPars = ["setvehicletipars"] call _has;
 RTI_cap_getVehicleTIPars = ["getvehicletipars"] call _has;
 RTI_cap_setAperture = ["setaperture"] call _has;
 
+// Motorun termal parametreleri: setTIParameter / getTIParameters. Imza oyundan okunur (tekli dizi mi, ikili mi) ki sozdizimi tahmin edilmesin.
+RTI_tiSig = _info select {(_x find "settiparameter") >= 0};
+RTI_cap_setTIParameter = RTI_tiSig isNotEqualTo [];
+RTI_cap_getTIParameters = ["gettiparameters"] call _has;
+
+RTI_setTIParam = {};
+if (RTI_cap_setTIParameter) then {
+    RTI_setTIParam = if (((RTI_tiSig select 0) select [0, 2]) isEqualTo "b:") then {
+        compile "params ['_n', '_v']; _n setTIParameter _v;"
+    } else {
+        compile "params ['_n', '_v']; setTIParameter [_n, _v];"
+    };
+};
+
+// Donus bicimi belgesiz: HashMap ise [ad, deger] ciftlerine cevrilir, degilse oldugu gibi (beklenen: [[ad, deger], ...]).
+RTI_getTIParams = if (RTI_cap_getTIParameters) then {
+    compile "private _r = getTIParameters; if (_r isEqualType createHashMap) then {(keys _r) apply {[_x, _r get _x]}} else {_r}"
+} else {
+    {[]}
+};
+
 // A3TI (A3 Thermal Improvement) yuklu mu? CfgPatches sinif adini bilmiyoruz: adinda "a3ti" gecen herhangi bir sinif.
 RTI_a3tiPatches = (configProperties [configFile >> "CfgPatches", "(toLower (configName _x)) find 'a3ti' >= 0", true]) apply {configName _x};
 RTI_cap_a3ti = (count RTI_a3tiPatches) > 0;
@@ -63,3 +84,4 @@ diag_log format [
 ];
 
 diag_log format ["[RTI] A3TI tespiti: %1 | eslesen CfgPatches: %2", RTI_cap_a3ti, RTI_a3tiPatches];
+diag_log format ["[RTI] setTIParameter=%1 (imza %2) getTIParameters=%3", RTI_cap_setTIParameter, RTI_tiSig, RTI_cap_getTIParameters];

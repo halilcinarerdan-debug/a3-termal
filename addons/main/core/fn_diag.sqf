@@ -49,7 +49,7 @@ format [
 // Oyunun gerçekten bildirdiği termal/görüş ile ilgili komutlar (imzalarıyla)
 private _si = (supportInfo "") select {
     private _l = toLower _x;
-    ((_l find "tipar") >= 0) || {(_l find "thermal") >= 0} || {(_l find "visionmode") >= 0} || {(_l find "aperture") >= 0}
+    ((_l find "tipar") >= 0) || {(_l find "thermal") >= 0} || {(_l find "visionmode") >= 0} || {(_l find "aperture") >= 0} || {(_l find "tiparam") >= 0}
 };
 format ["ilgili komutlar (%1): %2", count _si, _si joinString " ; "] call _log;
 
@@ -99,6 +99,15 @@ format [
     missionNamespace getVariable ["RTI_surf_k", "?"],
     missionNamespace getVariable ["RTI_sensor_surface", "?"],
     missionNamespace getVariable ["RTI_sensor_floor", "?"]
+] call _log;
+
+// Motorun termal parametreleri (setTIParameter)
+format [
+    "termal motor | setTIParameter=%1 imza=%2 | simdiki getTIParameters=%3 | oturum basi=%4",
+    missionNamespace getVariable ["RTI_cap_setTIParameter", "?"],
+    missionNamespace getVariable ["RTI_tiSig", "?"],
+    call RTI_getTIParams,
+    missionNamespace getVariable ["RTI_ti_defaults", "?"]
 ] call _log;
 
 // A3TI uyumluluğu

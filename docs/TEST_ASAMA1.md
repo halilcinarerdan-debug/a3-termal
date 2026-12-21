@@ -51,6 +51,22 @@ Oyuncuya termal bir optik ver (RHS veya CUP termal nişangah / vanilla TWS) ve n
 
 PiP (render-target) mercekli bir optikse: normal ana ekran bozuluyorsa optik sınıfını "Efekt uygulanmayacak optikler"e yaz.
 
+## 2a00000000. MOTORUN TERMAL PARAMETRELERİ: "Arma 2 tarzı" (0.6.0)
+
+Hedef: arazideki ağaç / bina / kaya gereksiz parlamasın; her şey koyu, yalnız insanlar ve motorlar beyaz (Arma 2 FLIR görüntüsü gibi).
+Araç: `setTIParameter` (motorun KENDİ termal eşlemesi; post-process değil). Parametreler: `OutputRangeStart` (aralık başlangıcı),
+`OutputRangeWidth` (genişlik, oyun varsayılanı 0.8), `UpdateHistogram` (otomatik aralık), `FilmGrain`, `Blur`.
+Fikir: histogramı kapatıp (sabit aralık) başlangıcı yukarı kaydırmak; ortam sıcaklığındaki nesneler aralığın altında kalır, siyaha gider.
+**Doğrulanmadı**; BI hata kaydı T185536, 2.18'de aralık parametrelerinin beklendiği gibi davranmayabileceğini söylüyor. Zeus kamerasında da çalışmalı.
+
+1. `call RTI_fnc_diag;` -> "termal motor" satırını gönder (komut imzası ve oyunun parametre değerleri orada).
+2. Termalde (Zeus olabilir), ağaç/bina ve bir asker/araç görünürken:
+   `["start"] call RTI_fnc_tiLadder;`  sonra  `["width"] call RTI_fnc_tiLadder;`  (her biri ~45 sn; sonunda eski değerlere döner)
+   Bana yaz: hangi adımda ağaç/binalar koyulaşıyor, hangi adımda asker/araç da kararmaya başlıyor.
+3. Ya da doğrudan canlı ayar (Ctrl + Shift ile): Yukarı/Aşağı = başlangıç ±0.05, Sağ/Sol = genişlik ±0.05, H = histogram aç/kapat,
+   End = değerleri panoya kopyala. Arma 2 görüntüsüne en yakın noktada End'e basıp bana yapıştır.
+4. Kalıcı yapmak için: Addon Options > "Termal motor (setTIParameter)" sürgülerine o değerleri gir, "Termal motor ayarlarını uygula"yı aç.
+
 ## 2a0000000. HDR POZU (aperture) ölçümü (0.5.0)
 
 A3TI'nin dosya adlarından (`setAperture`, `adjustAperture`) termal parlaklığın post-process'in ALTINDA, oyunun HDR pozuyla (kamera açıklığı) sürülüyor

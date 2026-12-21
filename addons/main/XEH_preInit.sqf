@@ -27,3 +27,6 @@ call RTI_fnc_vehInit;
 
 // 4. Sıcak noktalar
 call RTI_fnc_spotInitSettings;
+
+// 5. Motorun termal parametreleri (setTIParameter)
+call RTI_fnc_tiInitSettings;
