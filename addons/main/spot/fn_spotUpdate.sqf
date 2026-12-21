@@ -5,7 +5,7 @@
     Aracın sıcak noktalarındaki yerel parçacık kaynaklarını ısıya göre günceller.
     Her nokta için ısı -> 4 parlaklık kademesi (0 = kapalı). Her noktada iki katman:
       çekirdek (RTI_Glow_*): küçük ve parlak, motor / egzoz / namlu üstünde
-      hale (RTI_Halo_*): 2.4 kat büyük, soluk -> ısı kaynaktan uzaklaştıkça yumuşak söner
+      hale (RTI_Halo_*): 1.8 kat büyük, soluk -> ısı kaynaktan uzaklaştıkça yumuşak söner
     Kademe ya da boyut sınıfı değişince eski kaynaklar silinip yenileri bağlanır; değişmediyse hiçbir şey yapılmaz.
 
     Boyut: noktanın temel boyutu + uzaklık (her 600 m'de bir sınıf büyür); uzakta küçük

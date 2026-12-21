@@ -7,7 +7,7 @@
 //  boyut S / M / L (arac uzaklastikca buyuk sinif secilir).
 //  Sinif adi: RTI_Glow_<boyut><seviye>   ornek: RTI_Glow_M3
 //  Renk dizisi 0 -> A -> A -> 0: dogum / olumde ani belirme olmasin diye.
-//  RTI_Halo_*: ayni noktada 2.4 kat buyuk, 0.35 kat soluk ikinci katman -> isi kaynaktan
+//  RTI_Halo_*: ayni noktada 1.8 kat buyuk, 0.25 kat soluk ikinci katman -> isi kaynaktan
 //  uzaklastikca yumusak sonumlenir (cekirdek + hale).
 //  emissiveColor: parcacigin isik yaymasi (BI wiki: ~100 kat deger gerekir); termalde sicak
 //  cizilmenin en guclu adayi (RTI_fnc_testHeatSpot ile dogrulanacak).
@@ -37,9 +37,9 @@ class RTI_Glow_S1: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {0.6,0.6};
+    size[] = {0.4,0.4};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.10},{1,0.95,0.85,0.10},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{10,9,7.5,0},{10,9,7.5,0},{0,0,0,0}};
+    emissiveColor[] = {{0,0,0,0},{6,5.4,4.5,0},{6,5.4,4.5,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -78,9 +78,9 @@ class RTI_Glow_S2: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {0.6,0.6};
+    size[] = {0.4,0.4};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.22},{1,0.95,0.85,0.22},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{22,19.8,16.5,0},{22,19.8,16.5,0},{0,0,0,0}};
+    emissiveColor[] = {{0,0,0,0},{13.2,11.88,9.9,0},{13.2,11.88,9.9,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -119,9 +119,9 @@ class RTI_Glow_S3: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {0.6,0.6};
+    size[] = {0.4,0.4};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.40},{1,0.95,0.85,0.40},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{40,36,30,0},{40,36,30,0},{0,0,0,0}};
+    emissiveColor[] = {{0,0,0,0},{24,21.6,18,0},{24,21.6,18,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -160,9 +160,9 @@ class RTI_Glow_S4: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {0.6,0.6};
+    size[] = {0.4,0.4};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.65},{1,0.95,0.85,0.65},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{65,58.5,48.75,0},{65,58.5,48.75,0},{0,0,0,0}};
+    emissiveColor[] = {{0,0,0,0},{39,35.1,29.25,0},{39,35.1,29.25,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -201,9 +201,9 @@ class RTI_Glow_M1: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {1.3,1.3};
+    size[] = {0.9,0.9};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.10},{1,0.95,0.85,0.10},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{10,9,7.5,0},{10,9,7.5,0},{0,0,0,0}};
+    emissiveColor[] = {{0,0,0,0},{6,5.4,4.5,0},{6,5.4,4.5,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -242,9 +242,9 @@ class RTI_Glow_M2: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {1.3,1.3};
+    size[] = {0.9,0.9};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.22},{1,0.95,0.85,0.22},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{22,19.8,16.5,0},{22,19.8,16.5,0},{0,0,0,0}};
+    emissiveColor[] = {{0,0,0,0},{13.2,11.88,9.9,0},{13.2,11.88,9.9,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -283,9 +283,9 @@ class RTI_Glow_M3: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {1.3,1.3};
+    size[] = {0.9,0.9};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.40},{1,0.95,0.85,0.40},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{40,36,30,0},{40,36,30,0},{0,0,0,0}};
+    emissiveColor[] = {{0,0,0,0},{24,21.6,18,0},{24,21.6,18,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -324,9 +324,9 @@ class RTI_Glow_M4: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {1.3,1.3};
+    size[] = {0.9,0.9};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.65},{1,0.95,0.85,0.65},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{65,58.5,48.75,0},{65,58.5,48.75,0},{0,0,0,0}};
+    emissiveColor[] = {{0,0,0,0},{39,35.1,29.25,0},{39,35.1,29.25,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -365,9 +365,9 @@ class RTI_Glow_L1: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {2.6,2.6};
+    size[] = {1.8,1.8};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.10},{1,0.95,0.85,0.10},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{10,9,7.5,0},{10,9,7.5,0},{0,0,0,0}};
+    emissiveColor[] = {{0,0,0,0},{6,5.4,4.5,0},{6,5.4,4.5,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -406,9 +406,9 @@ class RTI_Glow_L2: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {2.6,2.6};
+    size[] = {1.8,1.8};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.22},{1,0.95,0.85,0.22},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{22,19.8,16.5,0},{22,19.8,16.5,0},{0,0,0,0}};
+    emissiveColor[] = {{0,0,0,0},{13.2,11.88,9.9,0},{13.2,11.88,9.9,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -447,9 +447,9 @@ class RTI_Glow_L3: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {2.6,2.6};
+    size[] = {1.8,1.8};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.40},{1,0.95,0.85,0.40},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{40,36,30,0},{40,36,30,0},{0,0,0,0}};
+    emissiveColor[] = {{0,0,0,0},{24,21.6,18,0},{24,21.6,18,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -488,9 +488,9 @@ class RTI_Glow_L4: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {2.6,2.6};
+    size[] = {1.8,1.8};
     color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.65},{1,0.95,0.85,0.65},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{65,58.5,48.75,0},{65,58.5,48.75,0},{0,0,0,0}};
+    emissiveColor[] = {{0,0,0,0},{39,35.1,29.25,0},{39,35.1,29.25,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -529,9 +529,9 @@ class RTI_Halo_S1: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {1.44,1.44};
-    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.035},{1,0.95,0.85,0.035},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{3.5,3.15,2.625,0},{3.5,3.15,2.625,0},{0,0,0,0}};
+    size[] = {0.72,0.72};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.025},{1,0.95,0.85,0.025},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{1.5,1.35,1.125,0},{1.5,1.35,1.125,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -570,9 +570,9 @@ class RTI_Halo_S2: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {1.44,1.44};
-    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.077},{1,0.95,0.85,0.077},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{7.7,6.93,5.775,0},{7.7,6.93,5.775,0},{0,0,0,0}};
+    size[] = {0.72,0.72};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.055},{1,0.95,0.85,0.055},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{3.3,2.97,2.475,0},{3.3,2.97,2.475,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -611,9 +611,9 @@ class RTI_Halo_S3: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {1.44,1.44};
-    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.140},{1,0.95,0.85,0.140},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{14,12.6,10.5,0},{14,12.6,10.5,0},{0,0,0,0}};
+    size[] = {0.72,0.72};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.100},{1,0.95,0.85,0.100},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{6,5.4,4.5,0},{6,5.4,4.5,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -652,9 +652,9 @@ class RTI_Halo_S4: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {1.44,1.44};
-    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.227},{1,0.95,0.85,0.227},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{22.7,20.43,17.025,0},{22.7,20.43,17.025,0},{0,0,0,0}};
+    size[] = {0.72,0.72};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.163},{1,0.95,0.85,0.163},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{9.78,8.802,7.335,0},{9.78,8.802,7.335,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -693,9 +693,9 @@ class RTI_Halo_M1: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {3.12,3.12};
-    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.035},{1,0.95,0.85,0.035},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{3.5,3.15,2.625,0},{3.5,3.15,2.625,0},{0,0,0,0}};
+    size[] = {1.62,1.62};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.025},{1,0.95,0.85,0.025},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{1.5,1.35,1.125,0},{1.5,1.35,1.125,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -734,9 +734,9 @@ class RTI_Halo_M2: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {3.12,3.12};
-    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.077},{1,0.95,0.85,0.077},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{7.7,6.93,5.775,0},{7.7,6.93,5.775,0},{0,0,0,0}};
+    size[] = {1.62,1.62};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.055},{1,0.95,0.85,0.055},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{3.3,2.97,2.475,0},{3.3,2.97,2.475,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -775,9 +775,9 @@ class RTI_Halo_M3: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {3.12,3.12};
-    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.140},{1,0.95,0.85,0.140},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{14,12.6,10.5,0},{14,12.6,10.5,0},{0,0,0,0}};
+    size[] = {1.62,1.62};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.100},{1,0.95,0.85,0.100},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{6,5.4,4.5,0},{6,5.4,4.5,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -816,9 +816,9 @@ class RTI_Halo_M4: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {3.12,3.12};
-    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.227},{1,0.95,0.85,0.227},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{22.7,20.43,17.025,0},{22.7,20.43,17.025,0},{0,0,0,0}};
+    size[] = {1.62,1.62};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.163},{1,0.95,0.85,0.163},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{9.78,8.802,7.335,0},{9.78,8.802,7.335,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -857,9 +857,9 @@ class RTI_Halo_L1: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {6.24,6.24};
-    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.035},{1,0.95,0.85,0.035},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{3.5,3.15,2.625,0},{3.5,3.15,2.625,0},{0,0,0,0}};
+    size[] = {3.24,3.24};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.025},{1,0.95,0.85,0.025},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{1.5,1.35,1.125,0},{1.5,1.35,1.125,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -898,9 +898,9 @@ class RTI_Halo_L2: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {6.24,6.24};
-    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.077},{1,0.95,0.85,0.077},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{7.7,6.93,5.775,0},{7.7,6.93,5.775,0},{0,0,0,0}};
+    size[] = {3.24,3.24};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.055},{1,0.95,0.85,0.055},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{3.3,2.97,2.475,0},{3.3,2.97,2.475,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -939,9 +939,9 @@ class RTI_Halo_L3: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {6.24,6.24};
-    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.140},{1,0.95,0.85,0.140},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{14,12.6,10.5,0},{14,12.6,10.5,0},{0,0,0,0}};
+    size[] = {3.24,3.24};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.100},{1,0.95,0.85,0.100},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{6,5.4,4.5,0},{6,5.4,4.5,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;
@@ -980,9 +980,9 @@ class RTI_Halo_L4: Default
     weight = 0;
     volume = 0;
     rubbing = 0;
-    size[] = {6.24,6.24};
-    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.227},{1,0.95,0.85,0.227},{1,0.95,0.85,0}};
-    emissiveColor[] = {{0,0,0,0},{22.7,20.43,17.025,0},{22.7,20.43,17.025,0},{0,0,0,0}};
+    size[] = {3.24,3.24};
+    color[] = {{1,0.95,0.85,0},{1,0.95,0.85,0.163},{1,0.95,0.85,0.163},{1,0.95,0.85,0}};
+    emissiveColor[] = {{0,0,0,0},{9.78,8.802,7.335,0},{9.78,8.802,7.335,0},{0,0,0,0}};
     animationSpeed[] = {1};
     randomDirectionPeriod = 0;
     randomDirectionIntensity = 0;

@@ -13,9 +13,9 @@ private _category = ["RTI - Gerçekçi Termal", "İnsan vücut ısısı"];
 [
     "RTI_human_enabled",
     "CHECKBOX",
-    ["İnsan vücut ısısı modeli", "Oyunun askere verdiği termal çarpanları (setVehicleTIPars: canlılık, hareket, metabolizma) gerçeğe göre sürer: koşan / efor sarf eden asker birkaç dakikada ısınır, dinlenince yavaş soğur; ölen askerin cildi saatler içinde ortam sıcaklığına iner. Isının vücuttaki DAĞILIMI üniforma termal dokusundan gelir, buradan değişmez. Kapatınca oyunun değerleri geri gelir."],
+    ["İnsan vücut ısısı modeli", "Oyunun askere verdiği termal çarpanları (setVehicleTIPars: canlılık, hareket, metabolizma) gerçeğe göre sürer: koşan / efor sarf eden asker birkaç dakikada ısınır, dinlenince yavaş soğur; ölen askerin cildi saatler içinde ortam sıcaklığına iner. Isının vücuttaki DAĞILIMI üniforma termal dokusundan gelir, buradan değişmez. Kapatınca oyunun değerleri geri gelir. DENEYSEL: ilk testte görünür fark yaratmadı (oyun askerin değerini kendisi yeniden yazıyor ya da komut piyadede etkisiz olabilir), bu yüzden varsayılan kapalı."],
     _category,
-    true,
+    false,
     false,
     {
         if (!_this) then {

@@ -13,7 +13,7 @@ Cikti ASCII'dir (Mikero rapify icin).
 """
 import os
 
-SIZES = [("S", 0.6), ("M", 1.3), ("L", 2.6)]
+SIZES = [("S", 0.4), ("M", 0.9), ("L", 1.8)]
 ALPHAS = [0.10, 0.22, 0.40, 0.65]
 
 HEADER = """\
@@ -26,7 +26,7 @@ HEADER = """\
 //  boyut S / M / L (arac uzaklastikca buyuk sinif secilir).
 //  Sinif adi: RTI_Glow_<boyut><seviye>   ornek: RTI_Glow_M3
 //  Renk dizisi 0 -> A -> A -> 0: dogum / olumde ani belirme olmasin diye.
-//  RTI_Halo_*: ayni noktada 2.4 kat buyuk, 0.35 kat soluk ikinci katman -> isi kaynaktan
+//  RTI_Halo_*: ayni noktada 1.8 kat buyuk, 0.25 kat soluk ikinci katman -> isi kaynaktan
 //  uzaklastikca yumusak sonumlenir (cekirdek + hale).
 //  emissiveColor: parcacigin isik yaymasi (BI wiki: ~100 kat deger gerekir); termalde sicak
 //  cizilmenin en guclu adayi (RTI_fnc_testHeatSpot ile dogrulanacak).
@@ -79,7 +79,7 @@ class {name}: Default
 """
 
 def emis(a):
-    e = 100 * a
+    e = 60 * a
     return dict(e=f"{e:g}", e2=f"{e*0.9:g}", e3=f"{e*0.75:g}")
 
 out = HEADER
@@ -88,8 +88,8 @@ for tag, sz in SIZES:
         out += CLASS.format(name=f"RTI_Glow_{tag}{level}", sz=f"{sz:g}", a=f"{a:.2f}", **emis(a))
 for tag, sz in SIZES:
     for level, a in enumerate(ALPHAS, start=1):
-        ah = round(a * 0.35, 3)
-        out += CLASS.format(name=f"RTI_Halo_{tag}{level}", sz=f"{sz*2.4:g}", a=f"{ah:.3f}", **emis(ah))
+        ah = round(a * 0.25, 3)
+        out += CLASS.format(name=f"RTI_Halo_{tag}{level}", sz=f"{round(sz*1.8, 2):g}", a=f"{ah:.3f}", **emis(ah))
 
 path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "addons", "main", "spot", "CfgCloudlets.hpp")
 with open(path, "w", newline="\n") as f:

@@ -38,7 +38,9 @@ private _moving = _speed > 4;
 private _engTarget = if (!_engineOn) then {0} else {[_idle, 1] select _moving};
 private _whlTarget = if (_engineOn && {_moving}) then {(round ((0.25 + (0.75 * _fraction)) * 5)) / 5} else {0};
 
-// Durum yoksa oluştur (motor açıksa sıcak başlar, kapalıysa soğuk); hedef değiştiyse güncelle.
+// Durum yoksa oluştur: araç her zaman SOĞUK başlar (motor açık olsa da) ve ısınma süresine uyar. Gerçekte soğuk motor
+// dakikalar içinde ısınır; Zeus'ta mürettebatlı konan tankın birkaç saniyede bembeyaz olması buradan geliyordu (0.8.0).
+// Hedef değiştiyse güncelle.
 private _update = {
     params ["_var", "_target", "_tauUp", "_tauDown", "_initial"];
 
@@ -58,5 +60,5 @@ private _update = {
     };
 };
 
-["RTI_eng", _engTarget, _engUp, _tauDownEng, _engTarget] call _update;
+["RTI_eng", _engTarget, _engUp, _tauDownEng, 0] call _update;
 ["RTI_whl", _whlTarget, _whlUp, _tauDownWhl, 0] call _update;
