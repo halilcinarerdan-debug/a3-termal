@@ -37,6 +37,16 @@ private _apply = {
 ] call CBA_settings_fnc_init;
 
 [
+    "RTI_ti_pastel",
+    "SLIDER",
+    ["Pastel (soluk görüntü)", "Kameradan çekilmiş termal ekran gibi soluk, yumuşak görüntü: kontrast düşer, siyahlar griye kalkar, beyazlar yumuşar. Görüntüyü karartmaz. Yalnızca termal nişangahın içindeyken. 0 = kapalı."],
+    _category,
+    [0, 1, 0, 2],
+    false,
+    _apply
+] call CBA_settings_fnc_init;
+
+[
     "RTI_ti_maxRes",
     "LIST",
     ["İşleme çözünürlüğü (MaxResolution)", "Termal görüntünün işlendiği azami çözünürlük. 'Oyun' = otomatik. 4K'da bazı sistemlerde fark görülmeyebilir (testte görünür fark çıkmadı); performans maliyeti olabilir."],

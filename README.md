@@ -1,4 +1,4 @@
-# RTI - Gerçekçi Termal (1.0.4)
+# RTI - Gerçekçi Termal (1.0.5)
 
 Arma 3 için küçük bir termal eklentisi. Oyunun kendi termal görüntüsü yakın mesafede zaten çok iyi; bu mod onu
 değiştirmeye çalışmaz. Yalnızca oyunda **çalıştığı doğrulanan** küçük dokunuşları ekler:
@@ -6,7 +6,7 @@ değiştirmeye çalışmaz. Yalnızca oyunda **çalıştığı doğrulanan** kü
 - **Kendi namlu alevim:** termaldeyken ateş edince sensör bir kare doyar. Görüntünün üstünden ya da altından
   rastgele bir bant beyaza taşar ve hemen kaybolur.
 - **Geri tepme bulanıklığı:** atışta çok kısa, dikey ağırlıklı bulanıklık.
-- **Termal nişangah dokusu:** sensör gürültüsü ve hafif bulanıklık, yalnızca nişangahın içindeyken.
+- **Termal nişangah dokusu:** sensör gürültüsü, hafif bulanıklık ve isteğe bağlı pastel (soluk) görünüm; yalnızca nişangahın içindeyken.
 - **İşleme çözünürlüğü:** isteğe bağlı 2K / 4K (MaxResolution).
 - **Termalde çimen ayrıntısı:** termale girince arazi ızgarası ayarlanır, çıkınca geri yüklenir.
 
@@ -40,6 +40,7 @@ Sürüm değiştirirken eski PBO'yu sil, oyunu kapatıp aç. Yüklü sürümü g
 | Ayar | Varsayılan | Not |
 |------|-----------|-----|
 | Sensör gürültüsü | 0.5 | FilmGrain, yalnızca termal nişangahta. 0 = kapalı |
+| Pastel (soluk görüntü) | 0 | Düşük kontrast, griye kalkık siyahlar; karartmaz. 0 = kapalı |
 | Bulanıklık | 0.4 | DynamicBlur (çok küçük değer), yalnızca termal nişangahta. Ekran kararırsa 0 |
 | İşleme çözünürlüğü | Oyun | 2K / 4K; testte görünür fark çıkmadı |
 | Termalde çimen ayrıntısı | Dokunma | 3.125 = en yoğun çimen, 50 = çimen yok |
