@@ -35,4 +35,7 @@ class core
 
     // HDR pozu (setAperture) merdiveni: termaldeki asil parlaklik bu katmandan gelebilir: call RTI_fnc_apertureLadder;
     class apertureLadder {};
+
+    // DENEY: giysi / govde malzemesini termal malzememizle degistir (giysi serin, yuz sicak): ["cool"] call RTI_fnc_tiMatTest;
+    class tiMatTest {};
 };

@@ -270,6 +270,21 @@ sür (20 sn) → dur → ateş et (varsa silah) → motoru kapat**. Satırlardak
 
 Komut yoksa (`yetenek | setVehicleTIPars=false`) bu bölüm atlanır.
 
+## 0.9.0 DENEY: giysi serin, yüz sıcak (malzeme değişimi)
+
+Amaç: askerin giysi malzemesini yalnızca termaldeyken kendi termal malzememizle değiştirmek (setObjectMaterial).
+Kafa / yüz ayrı model olduğu için değişmez -> giysi kararıp yüz parlak kalırsa "Thermals Enhanced" görünümü yapılabilir.
+
+Termalde bir askere bak (imleç askerde), konsol (Local Exec):
+```sqf
+["hot", 20] call RTI_fnc_tiMatTest;    // KONTROL: giysi bembeyaz olmalı
+["cool", 20] call RTI_fnc_tiMatTest;   // giysi koyulaşmalı, yüz parlak kalmalı
+["warm", 20] call RTI_fnc_tiMatTest;   // ara
+```
+20 sn sonra malzemeler kendiliğinden geri alınır. Gönder: her üçünde ne gördün (ekran görüntüsü en iyisi) ve RPT'deki
+`[RTI][MAT]` satırı (seçim adları, özgün malzemeler). Normal görüşte asker tuhaf görünebilir; bu test için önemsiz.
+Aynısını bir tanka da dene (imleç tankta): gövde parçaları ayrı ayrı değişiyor mu?
+
 ## 0.8.0 HIZLI TEST (araç Zeus/nişangah tutarlılığı, insan ısısı)
 
 1. **Araç:** motoru hiç çalışmamış, hiç hareket etmemiş tank. Termal nişangahtan ve Zeus termalinden bak: ikisi AYNI olmalı
