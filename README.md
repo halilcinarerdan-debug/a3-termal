@@ -6,7 +6,7 @@ değiştirmeye çalışmaz. Yalnızca oyunda **çalıştığı doğrulanan** kü
 - **Kendi namlu alevim:** termaldeyken ateş edince sensör bir kare doyar. Görüntünün üstünden ya da altından
   rastgele bir bant beyaza taşar ve hemen kaybolur.
 - **Geri tepme bulanıklığı:** atışta çok kısa, dikey ağırlıklı bulanıklık.
-- **Sıcak hedef vurgusu:** insan ve araçlar çevreye göre daha parlak, ılık çevre (zemin, kaya, ağaç) daha koyu.
+- **Sıcak hedef vurgusu:** termal kontrastı gerer; insan ve araçlar daha parlak, ılık çevre (zemin, kaya, ağaç) daha koyu.
 - **İşleme çözünürlüğü:** isteğe bağlı 2K / 4K (MaxResolution).
 - **Termalde çimen ayrıntısı:** termale girince arazi ızgarası ayarlanır, çıkınca geri yüklenir.
 
@@ -39,7 +39,7 @@ Sürüm değiştirirken eski PBO'yu sil, oyunu kapatıp aç. Yüklü sürümü g
 **Termal görüntü**
 | Ayar | Varsayılan | Not |
 |------|-----------|-----|
-| Sıcak hedef vurgusu | 0.25 | 0 = oyunun görüntüsü. En sıcaklar aynı parlaklıkta kalır, çevre kısılır |
+| Sıcak hedef vurgusu | 0.6 | 0–1. Kontrast germe: siyah ucu siyaha, beyaz ucu en parlağa. 0 = oyunun görüntüsü |
 | İşleme çözünürlüğü | Oyun | 2K / 4K; testte görünür fark çıkmadı |
 | Termalde çimen ayrıntısı | Dokunma | 3.125 = en yoğun çimen, 50 = çimen yok |
 | Termalden çıkınca arazi ızgarası (yedek) | 12.5 | Oyun mevcut değeri okutamazsa kullanılır |
@@ -61,6 +61,8 @@ aktif say (CBA > Tuş Atamaları'ndan değiştirilebilir).
 - **Başkalarının namlu alevi (parçacık):** termalde göründüğü doğrulanamadı. Kaldırıldı.
 - **Bant nişangahın altında:** ekran öğeleri her zaman 3B sahnenin ve optik modelinin üstünde çizilir. Maskenin
   altında kalan seçenek "Tüm görüntü" biçimidir (bant şekli yok, bütün görüntü parlar).
+- **Çevreyi siyaha kırpmak:** oyun `OutputRangeWidth` değerini 0 ile 1 arasında tutuyor. Bu yüzden vurgu ılık
+  çevreyi tamamen siyaha gömemiyor, yalnızca kontrastı geriyor (1.0.1).
 - **Çimen mesafesi:** en uzak çizim mesafesi haritanın kendi ayarıdır (`clutterDist`); script yalnızca yoğunluğu ve
   arazi ayrıntısını (arazi ızgarası) değiştirebilir.
 
@@ -79,6 +81,6 @@ addons/main/
 1. Termal nişangahla ateş et: üstten ya da alttan büyük bir bant bir kare görünmeli. Biçimi "Tüm görüntü" yap:
    bant yerine görüntü bir kare parlamalı, siyah nişangah kenarı siyah kalmalı.
 2. Geri tepme bulanıklığı: atışta görüntü dikey bir an çekilmeli. Ekran kararıyorsa ayarı 0 yap ve bildir.
-3. Sıcak hedef vurgusu 0 ↔ 0.25 ↔ 0.5: insan ve araç aynı parlaklıkta kalıp çevre koyulaşmalı.
+3. Sıcak hedef vurgusu 0 ↔ 0.6 ↔ 1: hata penceresi çıkmamalı; çevre koyulaşıp sıcak hedefler parlamalı.
 4. Termalde çimen ayrıntısı = 3.125: termale girince çimen yoğunlaşmalı, çıkınca eski hâline dönmeli.
 5. Sorun olursa `call RTI_fnc_diag;` çalıştır, panoya kopyalanan raporu gönder.

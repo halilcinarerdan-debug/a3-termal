@@ -20,9 +20,9 @@ private _apply = {
 [
     "RTI_ti_emphasis",
     "SLIDER",
-    ["Sıcak hedef vurgusu", "İnsan ve araçlar çevreye göre daha parlak görünür, genel parlaklık aynı oranda kısılır: ılık zemin / kaya / ağaç koyulaşır, en sıcaklar beyaz kalır. 0 = oyunun kendi görüntüsü. 0.25 önerilen; insan da kararıyorsa azalt, çevre hâlâ parlaksa artır."],
+    ["Sıcak hedef vurgusu", "Termal görüntünün kontrastını gerer: siyah ucu tam siyaha, beyaz ucu en parlağa çeker. Ilık zemin / kaya / ağaç koyulaşır, insan ve araçlar daha parlak görünür. 0 = oyunun kendi görüntüsü, 1 = en güçlü (oyunun izin verdiği sınır)."],
     _category,
-    [0, 0.6, 0.25, 2],
+    [0, 1, 0.6, 2],
     false,
     _apply
 ] call CBA_settings_fnc_init;
