@@ -12,5 +12,9 @@ class flash
     class flashTargets {};
     class flashSpawn {};
     class flashScreen {};
+
+    // Tek karelik sensor doygunlugu (ust / alt bant) ve geri tepme bulanikligi
+    class flashFrame {};
+    class flashRecoil {};
     class flashClear {};
 };

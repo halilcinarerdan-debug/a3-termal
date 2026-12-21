@@ -4,7 +4,7 @@
 
     İki yol:
       A) Atıcı bu makinedeki oyuncuysa (yaya ya da araç silahı) ve termaldeyse:
-         ekran flaşı (PP, sensörün kısa doygunluğu) + namlu ucunda kısa ömürlü sıcak parçacık (gaz bulutu).
+         tek karelik sensör doygunluğu (üst / alt bant) + geri tepme bulanıklığı; isteğe bağlı namlu ucunda parçacık.
       B) Termalde olan BAŞKA oyunculara CBA hedef olayı: namlu ucunda kısa ömürlü sıcak
          parçacık. Kimse termalde değilse hiçbir şey yapılmaz.
 
@@ -36,7 +36,15 @@ private _own = hasInterface && {!isNull player} && {(_unit isEqualTo player) || 
 if (_own && {call RTI_fnc_inThermal}) then {
     _intensity = [_unit, _weapon, _ammo] call RTI_fnc_flashIntensity;
 
-    if (RTI_flash_own) then {[_intensity] call RTI_fnc_flashScreen};
+    if (RTI_flash_own) then {
+        if (RTI_flash_style == 0) then {
+            [_intensity] call RTI_fnc_flashFrame;
+        } else {
+            [_intensity] call RTI_fnc_flashScreen;
+        };
+    };
+
+    [_intensity] call RTI_fnc_flashRecoil;
 
     // Namlu ucunda sıcak gaz bulutu (dünyada): kendi atışımda da namlunun önü parlasın.
     if (RTI_flash_ownParticle && {!isNull _projectile}) then {

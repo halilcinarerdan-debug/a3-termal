@@ -1,0 +1,66 @@
+/*
+    Fonksiyon: RTI_fnc_flashFrame
+    Çalışma yeri: İstemci
+
+    Kendi atışımda TEK KARELİK sensör doygunluğu: gerçek termal kameralarda namlu alevi sensörü bir an doyurur;
+    görüntünün üstünden ya da altından bir bant beyaza (siyah sıcakta siyaha) taşar ve hemen kaybolur.
+    Yumuşak sönme YOK: bant 1 kare (ayar: 1-3 kare) görünür, sonra silinir.
+
+      - Yön: rastgele üst ya da alt (gerçek görüntüde alt yarının beyazlaması gibi)
+      - Yükseklik: ekranın %20-55'i, şiddetle (kalibre / susturucu) büyür
+      - Kenar: kenardan içeri doğru solan 12 şerit (sert bir dikdörtgen değil)
+      - Hafif yatay kayma: her atış biraz farklı
+
+    Ekran öğesi (HUD) olarak çizilir: post-process değildir, termal görüntünün üstünde kesin görünür.
+
+    Parametreler:
+        0: NUMBER - şiddet 0..1 (RTI_fnc_flashIntensity)
+
+    Dönüş: yok
+*/
+
+params [["_intensity", 0.5, [0]]];
+
+if !(missionNamespace getVariable ["RTI_ppAllowed", true]) exitWith {};
+
+private _disp = findDisplay 46;
+if (isNull _disp) exitWith {};
+
+private _gain = RTI_flash_ownGain;
+private _peak = (((0.55 + (0.4 * _intensity)) * _gain) min 0.97) max 0;
+if (_peak <= 0.02) exitWith {};
+
+// Beyaz sıcak (0): beyaz bant. Siyah sıcak (1): siyah bant.
+private _tone = parseNumber ((call RTI_fnc_sensorPolarity) isNotEqualTo 1);
+
+private _top = (random 1) < 0.5;
+private _height = safeZoneH * (0.2 + (random 0.2) + (0.15 * _intensity));
+private _strips = 12;
+private _stripH = _height / _strips;
+private _shift = (random 0.04) - 0.02;
+
+private _ctrls = [];
+
+for "_i" from 0 to (_strips - 1) do {
+    // Kenarda en parlak, içeri doğru hızla söner.
+    private _a = _peak * ((1 - (_i / _strips)) ^ 1.6);
+    private _y = if (_top) then {safeZoneY + (_i * _stripH)} else {(safeZoneY + safeZoneH) - ((_i + 1) * _stripH)};
+
+    private _c = _disp ctrlCreate ["RscText", -1];
+    _c ctrlSetPosition [safeZoneX + (_shift * safeZoneW), _y, safeZoneW * 1.05, _stripH + 0.002];
+    _c ctrlSetBackgroundColor [_tone, _tone, _tone, _a];
+    _c ctrlSetText "";
+    _c ctrlCommit 0;
+    _ctrls pushBack _c;
+};
+
+// N kare sonra sil (execNextFrame zinciri).
+private _frames = (round RTI_flash_frames) max 1;
+
+private _delete = {
+    params ["_ctrls", "_left", "_self"];
+    if (_left <= 0) exitWith {{ctrlDelete _x} forEach _ctrls};
+    [_self, [_ctrls, _left - 1, _self]] call CBA_fnc_execNextFrame;
+};
+
+[_delete, [_ctrls, _frames, _delete]] call CBA_fnc_execNextFrame;

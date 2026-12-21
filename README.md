@@ -17,6 +17,18 @@ A3TI yüklüyse RTI'nin **ekran işlemesi (sensör) varsayılan KAPALI** (ayar: 
 A3TI'nin CfgPatches adı bilinmediğinden tespit "a3ti" içeren herhangi bir sınıfa bakar (`call RTI_fnc_diag` eşleşenleri yazar).
 A3TI yüklüyken diğer RTI modüllerinin (araç ısısı, flaş) nasıl davrandığı henüz **test edilmedi**.
 
+## 0.13.0: sade sürüm - namlu alevi, geri tepme, oyunun kendi termali
+
+Oyunun termali yakında zaten ayrıntılı; uzak ayrıntı motorun uzak modellerinde (LOD) kayboluyor ve script ile
+düzeltilemiyor (MaxResolution 4096 fark yaratmadı). Bu yüzden mod artık yalnızca küçük, kendi ekranına ait ayrıntılar ekler:
+
+- **Namlu alevi (tek kare):** atışta görüntünün üstünden ya da altından (rastgele) bir bant tek kare beyaza taşar
+  (sensör doygunluğu), yumuşak sönme yok. Ayar: biçim (tek kare / yumuşak), süre 1-3 kare, şiddet.
+- **Geri tepme bulanıklığı:** ~40 ms dikey ağırlıklı radyal bulanıklık, ~80 ms'de söner.
+- Film grain: oyunun kendi termal gürültüsü olduğu gibi kalır.
+- Doğrulanmamış her şey varsayılan KAPALI (araç ısı modeli, lekeler, sabah kalibrasyonu, ısı halesi, giysi / vücut
+  modülleri, namlu parçacığı); kod duruyor, ayarlardan açılabilir.
+
 ## 0.8.0: araç tutarlılığı ve insan ısısı
 
 - **Araç:** termal parametresi artık görüş modundan bağımsız yazılır (nişangah ile Zeus aynı görünür). Güneş tabanı 0.15'e indi:

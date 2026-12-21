@@ -5,7 +5,7 @@ author = "RTI"
 
 [version]
 major = 0
-minor = 12
+minor = 13
 patch = 0
 git_hash = 0
 
