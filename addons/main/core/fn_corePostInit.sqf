@@ -15,8 +15,27 @@
 // farklı karelerde değişiyor; olay yanlış anda yakalanınca efekt açılmıyordu (1.0.3).
 RTI_thermalState = false;
 RTI_lookNext = 0;
+RTI_lookSig = [];
 [{
     private _on = call RTI_fnc_inThermal;
+    // Nişangahtayken oyunun efektleri düşürdüğü anlar: ateş modu (F), silah / namlu / şarjör değişimi, görüş modu /
+    // FLIR paleti, araç / koltuk, menü (Esc) ya da harita. Bunlardan biri değişince efektler sıfırdan kurulur.
+    if (_on) then {
+        private _sig = [
+            currentWeapon player, currentMuzzle player, currentWeaponMode player, currentMagazine player,
+            currentVisionMode [player], vehicle player, cameraView, visibleMap, !isNull (findDisplay 49), isGamePaused
+        ];
+        if (_sig isNotEqualTo RTI_lookSig) then {
+            private _first = RTI_lookSig isEqualTo [];
+            RTI_lookSig = _sig;
+            if (!_first && {RTI_thermalState}) then {
+                RTI_lookNext = diag_tickTime + 0.5;
+                [true, true] call RTI_fnc_tiLook;
+            };
+        };
+    } else {
+        RTI_lookSig = [];
+    };
     if (_on isEqualTo RTI_thermalState) exitWith {
         // Nişangah içindeyken yarım saniyede bir efektleri yeniden açık tut: oyun optik / görüş modu değişiminde
         // efekti kapatırsa geri gelsin.

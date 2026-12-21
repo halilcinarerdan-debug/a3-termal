@@ -37,6 +37,16 @@ private _apply = {
 ] call CBA_settings_fnc_init;
 
 [
+    "RTI_ti_contrast",
+    "SLIDER",
+    ["Kontrast", "Siyah ile beyaz arasındaki farkı artırır: koyu tonlar koyulaşır, sıcaklar açılır, orta gri aynı kalır. Yalnızca termal nişangahın içindeyken (çıkınca anında kapanır). 0 = oyunun kontrastı."],
+    _category,
+    [0, 1, 0.4, 2],
+    false,
+    _apply
+] call CBA_settings_fnc_init;
+
+[
     "RTI_ti_pastel",
     "SLIDER",
     ["Pastel (soluk görüntü)", "Kameradan çekilmiş termal ekran gibi soluk, yumuşak görüntü: kontrast düşer, siyahlar griye kalkar, beyazlar yumuşar. Görüntüyü karartmaz. Yalnızca termal nişangahın içindeyken. 0 = kapalı."],

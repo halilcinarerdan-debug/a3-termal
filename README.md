@@ -1,4 +1,4 @@
-# RTI - Gerçekçi Termal (1.0.6)
+# RTI - Gerçekçi Termal (1.0.7)
 
 Arma 3 için küçük bir termal eklentisi. Oyunun kendi termal görüntüsü yakın mesafede zaten çok iyi; bu mod onu
 değiştirmeye çalışmaz. Yalnızca oyunda **çalıştığı doğrulanan** küçük dokunuşları ekler:
@@ -40,6 +40,7 @@ Sürüm değiştirirken eski PBO'yu sil, oyunu kapatıp aç. Yüklü sürümü g
 | Ayar | Varsayılan | Not |
 |------|-----------|-----|
 | Sensör gürültüsü | 0.5 | FilmGrain, yalnızca termal nişangahta. 0 = kapalı |
+| Kontrast | 0.4 | Siyah koyulaşır, beyaz açılır (orta gri sabit); yalnızca termal nişangahta. 0 = oyunun kontrastı |
 | Pastel (soluk görüntü) | 0 | Düşük kontrast, griye kalkık siyahlar; karartmaz. 0 = kapalı |
 | Bulanıklık | 0.5 | DynamicBlur (1 = 0.6), yalnızca termal nişangahta. Ekran kararırsa düşür |
 | İşleme çözünürlüğü | Oyun | 2K / 4K; testte görünür fark çıkmadı |
@@ -61,7 +62,8 @@ aktif say (CBA > Tuş Atamaları'ndan değiştirilebilir).
 - **İnsan vücudu / giysi malzemesi:** görünür bir etkisi olmadı; oyunun kendi dokusu yakında zaten ayrıntılı.
 - **Post-process bulanıklık (DynamicBlur):** 0.4 değerinde termal ekranı karartmıştı. 1.0.3'te yalnızca çok küçük
   değerle (en çok 0.6) ve nişangahın içinde kullanılıyor.
-- **Kontrast / parlaklık değiştirmek (ColorCorrections):** 1.0.2'de denendi, görüntüyü karartıyordu. Kaldırıldı.
+- **Kontrast (ColorCorrections):** 1.0.2'de nişangahtan çıkınca da sürüyordu (görüş modu nişangah dışında da
+  termal kalıyor). 1.0.7'de yalnızca nişangahın içinde, orta gri sabit tutularak geri geldi.
 - **Başkalarının namlu alevi (parçacık):** termalde göründüğü doğrulanamadı. Kaldırıldı.
 - **Bant nişangahın altında:** ekran öğeleri her zaman 3B sahnenin ve optik modelinin üstünde çizilir. Maskenin
   altında kalan seçenek "Tüm görüntü" biçimidir (bant şekli yok, bütün görüntü parlar).
@@ -84,7 +86,9 @@ addons/main/
 
 1. Termal nişangahla ateş et: üstten ya da alttan büyük bir bant bir kare görünmeli. Biçimi "Tüm görüntü" yap:
    bant yerine görüntü bir kare parlamalı, siyah nişangah kenarı siyah kalmalı.
-2. Geri tepme bulanıklığı: atışta görüntü dikey bir an çekilmeli. Ekran kararıyorsa ayarı 0 yap ve bildir.
+2. Nişangahtayken F ile ateş modunu değiştir, şarjör değiştir, Esc menüsünü açıp kapat: gürültü / bulanıklık
+   kaybolmamalı.
+   Geri tepme bulanıklığı: atışta görüntü dikey bir an çekilmeli. Ekran kararıyorsa ayarı 0 yap ve bildir.
 3. Termal nişangaha gir: görüntü tanecikli ve hafif yumuşak olmalı, kararmamalı. Nişangahtan çıkınca efekt hemen
    kaybolmalı. Kararma olursa "Bulanıklık" ayarını 0 yap ve `call RTI_fnc_diag;` raporunu gönder.
 4. Termalde çimen ayrıntısı = 3.125: termale girince çimen yoğunlaşmalı, çıkınca eski hâline dönmeli.

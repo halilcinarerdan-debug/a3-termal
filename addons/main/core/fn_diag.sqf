@@ -28,7 +28,7 @@ private _lines = [
         ((missionNamespace getVariable ["RTI_pp_blur", -1]) >= 0) && {ppEffectEnabled RTI_pp_blur},
         cameraView],
     format ["termal goruntu | gurultu=%1/bulaniklik=%7 cozunurluk=%2 cimen=%3 (yedek %4, simdi %5, saklanan %6)",
-        format ["%1 pastel=%2", RTI_ti_noise, RTI_ti_pastel], RTI_ti_maxRes, RTI_ti_grass, RTI_ti_grassRestore,
+        format ["%1 pastel=%2 kontrast=%3", RTI_ti_noise, RTI_ti_pastel, RTI_ti_contrast], RTI_ti_maxRes, RTI_ti_grass, RTI_ti_grassRestore,
         call RTI_getTerrainGrid, missionNamespace getVariable ["RTI_ti_gridSaved", -1], RTI_ti_blur],
     format ["TI parametreleri | simdi: %1", call RTI_getTIParams],
     format ["TI parametreleri | oyunun baslangic: %1", missionNamespace getVariable ["RTI_ti_defaults", "?"]],
