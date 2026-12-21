@@ -1,4 +1,4 @@
-# RTI - Gerçekçi Termal (1.0.8)
+# RTI - Gerçekçi Termal (1.1.0)
 
 Arma 3 için küçük bir termal eklentisi. Oyunun kendi termal görüntüsü yakın mesafede zaten çok iyi; bu mod onu
 değiştirmeye çalışmaz. Yalnızca oyunda **çalıştığı doğrulanan** küçük dokunuşları ekler:
@@ -6,7 +6,9 @@ değiştirmeye çalışmaz. Yalnızca oyunda **çalıştığı doğrulanan** kü
 - **Kendi namlu alevim:** termaldeyken ateş edince sensör bir kare doyar. Görüntünün üstünden ya da altından
   rastgele bir bant beyaza taşar ve hemen kaybolur.
 - **Geri tepme bulanıklığı:** atışta çok kısa, dikey ağırlıklı bulanıklık.
-- **Termal nişangah dokusu:** sensör gürültüsü, hafif bulanıklık ve isteğe bağlı pastel (soluk) görünüm; yalnızca nişangahın içindeyken.
+- **Termal nişangah dokusu:** gürültü, bulanıklık, kenar yumuşatma, kontrast, pastel ve dinamik odak; yalnızca nişangahın
+  içindeyken. 4 slot: genel, araç optik 1, araç optik 2, hava aracı (sınıf adıyla).
+- **Nişan göstergesi:** retikülün altında hedefe göre renk değiştiren minicik nokta.
 - **İşleme çözünürlüğü:** isteğe bağlı 2K / 4K (MaxResolution).
 - **Termalde çimen ayrıntısı:** termale girince arazi ızgarası ayarlanır, çıkınca geri yüklenir.
 
@@ -38,20 +40,39 @@ Sürüm değiştirirken eski PBO'yu sil, oyunu kapatıp aç. Yüklü sürümü g
 | Yumuşak parlama (arkadan) | 1 | Bandın arkasında tüm görüntü aydınlanıp yumuşakça söner. 0 = kapalı |
 | Yumuşak parlama: sönme süresi | 0.3 sn | Uzun = daha yumuşak |
 
-**Termal görüntü**
+**Termal görüntü (genel)**
 | Ayar | Varsayılan | Not |
 |------|-----------|-----|
-| Sensör gürültüsü | 1 | FilmGrain, yalnızca termal nişangahta. 0 = kapalı |
-| Kontrast | 1 | Siyah koyulaşır, beyaz açılır (orta gri sabit); yalnızca termal nişangahta. 0 = oyunun kontrastı |
-| Pastel (soluk görüntü) | 0.5 | Düşük kontrast, griye kalkık siyahlar; karartmaz. 0 = kapalı |
-| Bulanıklık | 0.6 | DynamicBlur (1 = 0.6), yalnızca termal nişangahta. Ekran kararırsa düşür |
-| Kenar yumuşatma | 0.6 | RadialBlur: merkez net, kenarlar bulanık ve harmanlı |
-| Gürültü tanesi | 2.2 | 1 = ince kum, 4 = iri benekli doku |
 | İnce doku (deneysel) | Kapalı | Motorun kendi termal yumuşatmasını (Blur) kapatır |
 | İşleme çözünürlüğü | 4K | 2K / 4K; testte görünür fark çıkmadı |
-| Termalde çimen ayrıntısı | 50 (çimen yok) | 3.125 = en yoğun çimen, 50 = çimen yok |
+| Termalde çimen ayrıntısı | 50 (çimen yok) | 3.125 = en yoğun çimen |
 | Termalden çıkınca arazi ızgarası (yedek) | 12.5 | Oyun mevcut değeri okutamazsa kullanılır |
-| A3TI yüklüyken de uygula | Kapalı | A3TI yüklüyse gürültü, bulanıklık ve çözünürlük uygulanmaz |
+| A3TI yüklüyken de uygula | Kapalı | A3TI yüklüyse doku, çözünürlük ve ince doku uygulanmaz |
+
+**4 slot (her biri ayrı ayarlanır)**
+
+Hangi slotun kullanılacağı sınıf adına göre seçilir (sıra: 4 > 2 > 3 > 1). Sınıf adı listesi araç sınıfı (üst
+sınıflar dahil, ör. `Tank`, `APC_Tracked_02_base_F`), silah, optik ya da dürbün sınıfı olabilir.
+
+| Slot | Ne için | Varsayılan |
+|------|---------|-----------|
+| 1 Genel | Listede olmayan her şey. Kapatırsan tanımsızlarda efekt yok | gürültü 1, tane 2.2, bulanıklık 0.6, kenar 0.6, kontrast 1, pastel 0.5, odak 0.5 |
+| 2 Araç optik 1 | Listelenen sınıflar | slot 1 gibi, odak 0.7 |
+| 3 Araç optik 2 | Listelenen sınıflar | slot 1 gibi, odak 0.7 |
+| 4 Hava aracı | Listelenenler ya da "Tüm hava araçları" | gürültü 0.6, tane 2, bulanıklık 0.4, kenar 0.4, kontrast 0.8, pastel 0.3, odak 0.6 |
+
+Her slotta: aktif, sınıf adları (2–4), sensör gürültüsü, gürültü tanesi, bulanıklık, kenar yumuşatma (dört kenar),
+kontrast, pastel, **dinamik odak** (nişan alınan mesafe değişince görüntü bir an bulanıklaşır, odak yetişince
+netleşir).
+
+**Nişan göstergesi**
+| Ayar | Varsayılan | Not |
+|------|-----------|-----|
+| Nişan göstergesi | Hedef (kırmızı / yeşil) | Retikülün altında minicik nokta: canlı / araç üstündeyken yeşil. "Kontrast": hedefe göre ters renk (siyah / beyaz) |
+| Nokta boyu | 4 piksel | |
+| Nokta konumu | 0.06 | Merkezden aşağı; 0 = tam merkez |
+
+Optiklerin retikülü modelin parçası; rengi script ile değiştirilemiyor. Gösterge bu yüzden ayrı bir nokta.
 
 **Genel:** palet kutbu (beyaz / siyah sıcak, alevin yönü), PiP optik istisnası, ayrıntılı günlük.
 
@@ -84,7 +105,7 @@ addons/main/
   config.cpp, XEH_preInit.sqf, XEH_postInit.sqf
   core/     yetenek tespiti, palet kutbu, Zeus zorlaması, PiP istisnası, teşhis
   flash/    kendi namlu alevim (bant / tüm görüntü), geri tepme bulanıklığı
-  tiparam/  gürültü + bulanıklık, MaxResolution, termalde çimen
+  tiparam/  4 slot doku efektleri, dinamik odak, nişan göstergesi, MaxResolution, termalde çimen
 ```
 
 ## Test
@@ -97,4 +118,7 @@ addons/main/
 3. Termal nişangaha gir: görüntü tanecikli ve hafif yumuşak olmalı, kararmamalı. Nişangahtan çıkınca efekt hemen
    kaybolmalı. Kararma olursa "Bulanıklık" ayarını 0 yap ve `call RTI_fnc_diag;` raporunu gönder.
 4. Termalde çimen ayrıntısı = 3.125: termale girince çimen yoğunlaşmalı, çıkınca eski hâline dönmeli.
-5. Sorun olursa `call RTI_fnc_diag;` çalıştır, panoya kopyalanan raporu gönder.
+5. Nişan göstergesi: bir askere nişan al, nokta yeşile dönmeli; zemine al, kırmızı olmalı.
+6. Dinamik odak: yakın bir daldan uzak tarlaya çevir, görüntü bir an bulanıklaşıp netleşmeli.
+7. Bir aracın sınıf adını slot 2'ye yaz, araca bin: o slotun ayarları uygulanmalı (`call RTI_fnc_diag;` "slot" satırı).
+8. Sorun olursa `call RTI_fnc_diag;` çalıştır, panoya kopyalanan raporu gönder.

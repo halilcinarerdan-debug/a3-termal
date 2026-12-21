@@ -23,7 +23,7 @@ if (RTI_cap_a3ti && {!RTI_ti_withA3TI}) then {_res = _r0};
 
 // İnce doku: motorun kendi termal yumuşatması (Blur, oyunda 1) kapatılır; kapalıysa oyunun değerine döner.
 private _b0 = ["Blur", 1] call RTI_fnc_tiGetDefault;
-private _tiBlur = if (RTI_ti_fineDetail && {!(RTI_cap_a3ti && {!RTI_ti_withA3TI})}) then {0} else {_b0};
+private _tiBlur = [_b0, 0] select (RTI_ti_fineDetail && {!(RTI_cap_a3ti && {!RTI_ti_withA3TI})});
 ["Blur", _tiBlur] call RTI_setTIParam;
 
 diag_log format ["[RTI][TI] MaxResolution %1 Blur %2 | simdi: %3", _res, _tiBlur, call RTI_getTIParams];

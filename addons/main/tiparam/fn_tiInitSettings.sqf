@@ -3,9 +3,13 @@
     Çalışma yeri: TÜM makineler (XEH_preInit.sqf çağırır)
 
     Termal görüntü ayarları (hepsi kişisel tercih):
-      - Sensör gürültüsü ve bulanıklık: gerçek termal nişangah dokusu (yalnızca nişangah içindeyken).
-      - İşleme çözünürlüğü (MaxResolution): isteğe bağlı 2K / 4K.
-      - Termalde çimen ayrıntısı (arazi ızgarası).
+      - Genel: ince doku, işleme çözünürlüğü (2K / 4K), termalde çimen, A3TI.
+      - Nişan göstergesi: hedefin üstündeyken renk değiştiren küçük nokta.
+      - 4 SLOT: her slotun kendi doku ayarları (gürültü, bulanıklık, kenar, kontrast, pastel, dinamik odak).
+          Slot 1 Genel     : tanımsız her şey (slotu kapatırsan tanımsızlarda efekt yok)
+          Slot 2 Araç optik 1, Slot 3 Araç optik 2 : listelenen sınıf adları
+          Slot 4 Hava aracı : listelenen sınıf adları ya da (seçiliyse) tüm hava araçları
+        Sınıf adı listesi araç sınıfı (üst sınıflar dahil, isKindOf) ya da silah / optik / dürbün sınıfı olabilir.
 
     Parametreler: yok
     Dönüş: yok
@@ -13,68 +17,9 @@
 
 private _category = ["RTI - Gerçekçi Termal", "Termal görüntü"];
 private _apply = {
+    RTI_slotSig = [];
     if (hasInterface && {!isNil "RTI_ti_defaults"}) then {call RTI_fnc_tiApply};
 };
-
-[
-    "RTI_ti_noise",
-    "SLIDER",
-    ["Sensör gürültüsü", "Gerçek termal nişangahlardaki tanecikli görüntü (FilmGrain). Yalnızca termal nişangahın içindeyken. 0 = kapalı."],
-    _category,
-    [0, 1, 1, 2],
-    false,
-    _apply
-] call CBA_settings_fnc_init;
-
-[
-    "RTI_ti_blur",
-    "SLIDER",
-    ["Bulanıklık", "Gerçek termal sensörün yumuşak görüntüsü (DynamicBlur; 1 = 0.6). Yalnızca termal nişangahın içindeyken. Ekran kararırsa düşür. 0 = kapalı."],
-    _category,
-    [0, 1, 0.6, 2],
-    false,
-    _apply
-] call CBA_settings_fnc_init;
-
-[
-    "RTI_ti_contrast",
-    "SLIDER",
-    ["Kontrast", "Siyah ile beyaz arasındaki farkı artırır: koyu tonlar koyulaşır, sıcaklar açılır, orta gri aynı kalır. Yalnızca termal nişangahın içindeyken (çıkınca anında kapanır). 0 = oyunun kontrastı."],
-    _category,
-    [0, 1, 1, 2],
-    false,
-    _apply
-] call CBA_settings_fnc_init;
-
-[
-    "RTI_ti_pastel",
-    "SLIDER",
-    ["Pastel (soluk görüntü)", "Kameradan çekilmiş termal ekran gibi soluk, yumuşak görüntü: kontrast düşer, siyahlar griye kalkar, beyazlar yumuşar. Görüntüyü karartmaz. Yalnızca termal nişangahın içindeyken. 0 = kapalı."],
-    _category,
-    [0, 1, 0.5, 2],
-    false,
-    _apply
-] call CBA_settings_fnc_init;
-
-[
-    "RTI_ti_edge",
-    "SLIDER",
-    ["Kenar yumuşatma", "Görüntünün kenarlarını bulanıklaştırıp harmanlar, merkez net kalır (gerçek termal merceklerde kenar yumuşaklığı gibi; RadialBlur). Yalnızca termal nişangahın içindeyken. 0 = kapalı."],
-    _category,
-    [0, 1, 0.6, 2],
-    false,
-    _apply
-] call CBA_settings_fnc_init;
-
-[
-    "RTI_ti_grainSize",
-    "SLIDER",
-    ["Gürültü tanesi", "Gürültünün tane boyu. Küçük = ince kum; büyük = iri, lekeli doku (görüntüye benekli bir 'yüzey dokusu' katar). Yalnızca termal nişangahta."],
-    _category,
-    [1, 4, 2.2, 1],
-    false,
-    _apply
-] call CBA_settings_fnc_init;
 
 [
     "RTI_ti_fineDetail",
@@ -129,3 +74,65 @@ private _apply = {
     false,
     _apply
 ] call CBA_settings_fnc_init;
+
+// ---------------------------------------------------------------------------------------------------------------
+// Nişan göstergesi
+// ---------------------------------------------------------------------------------------------------------------
+private _catAim = ["RTI - Gerçekçi Termal", "Nişan göstergesi"];
+
+[
+    "RTI_aim_mode",
+    "LIST",
+    ["Nişan göstergesi", "Optiklerin artı işareti (retikül) modelin parçası; rengi script ile değiştirilemiyor. Onun yerine retikülün hemen altına minicik bir nokta konur. Hedef: nişan alınan yerde canlı / araç varsa yeşil, yoksa kırmızı. Kontrast: nişan alınan yere göre ters renk (sıcak hedefte koyu, zeminde açık), gerçek termal nişangahlardaki otomatik retikül rengi gibi."],
+    _catAim,
+    [[0, 1, 2], ["Kapalı", "Hedef (kırmızı / yeşil)", "Kontrast (siyah / beyaz)"], 1],
+    false
+] call CBA_settings_fnc_init;
+
+[
+    "RTI_aim_size",
+    "SLIDER",
+    ["Nokta boyu (piksel)", "Noktanın ekrandaki boyu."],
+    _catAim,
+    [2, 12, 4, 0],
+    false
+] call CBA_settings_fnc_init;
+
+[
+    "RTI_aim_offset",
+    "SLIDER",
+    ["Nokta konumu (merkezden aşağı)", "0 = tam merkez (retikülün ortası). Odağı bozmasın diye varsayılan biraz aşağıda."],
+    _catAim,
+    [0, 0.3, 0.06, 3],
+    false
+] call CBA_settings_fnc_init;
+
+// ---------------------------------------------------------------------------------------------------------------
+// 4 slot: [no, başlık, sınıf listesi var mı, varsayılanlar [aktif, gürültü, tane, bulanıklık, kenar, kontrast, pastel, odak]]
+// ---------------------------------------------------------------------------------------------------------------
+{
+    _x params ["_n", "_title", "_hasList", "_def"];
+    _def params ["_dOn", "_dNoise", "_dGrain", "_dBlur", "_dEdge", "_dContrast", "_dPastel", "_dFocus"];
+    private _cat = ["RTI - Gerçekçi Termal", _title];
+    private _p = format ["RTI_s%1_", _n];
+
+    [_p + "on", "CHECKBOX", ["Bu slot aktif", "Kapalıysa bu slota düşen optiklerde gürültü / bulanıklık / ton uygulanmaz (oyunun kendi termali)."], _cat, _dOn, false, _apply] call CBA_settings_fnc_init;
+    if (_hasList) then {
+        [_p + "classes", "EDITBOX", ["Sınıf adları", "Virgülle ayrılmış sınıf adları: araç (üst sınıf da olur, ör. Tank, APC_Tracked_02_base_F), silah, optik ya da dürbün. Boş = bu slota hiçbir şey düşmez."], _cat, "", false, _apply] call CBA_settings_fnc_init;
+    };
+    if (_n == 4) then {
+        [_p + "allAir", "CHECKBOX", ["Tüm hava araçları", "Listede olmasa da her hava aracı (Air) bu slotu kullanır."], _cat, true, false, _apply] call CBA_settings_fnc_init;
+    };
+    [_p + "noise", "SLIDER", ["Sensör gürültüsü", "Tanecikli görüntü (FilmGrain). 0 = kapalı."], _cat, [0, 1, _dNoise, 2], false, _apply] call CBA_settings_fnc_init;
+    [_p + "grain", "SLIDER", ["Gürültü tanesi", "1 = ince kum, 4 = iri benekli doku."], _cat, [1, 4, _dGrain, 1], false, _apply] call CBA_settings_fnc_init;
+    [_p + "blur", "SLIDER", ["Bulanıklık", "Sensörün yumuşak görüntüsü (DynamicBlur; 1 = 0.6). Ekran kararırsa düşür."], _cat, [0, 1, _dBlur, 2], false, _apply] call CBA_settings_fnc_init;
+    [_p + "edge", "SLIDER", ["Kenar yumuşatma", "Merkez net, dört kenar (üst, alt, sağ, sol) bulanık ve harmanlı (RadialBlur)."], _cat, [0, 1, _dEdge, 2], false, _apply] call CBA_settings_fnc_init;
+    [_p + "contrast", "SLIDER", ["Kontrast", "Siyah koyulaşır, beyaz açılır, orta gri sabit."], _cat, [0, 1, _dContrast, 2], false, _apply] call CBA_settings_fnc_init;
+    [_p + "pastel", "SLIDER", ["Pastel (soluk görüntü)", "Açık griye karıştırır, siyahları kaldırır."], _cat, [0, 1, _dPastel, 2], false, _apply] call CBA_settings_fnc_init;
+    [_p + "focus", "SLIDER", ["Dinamik odak", "Nişan alınan yerin mesafesi değişince (yakın daldan uzak tarlaya geçiş gibi) görüntü bir an bulanıklaşır, odak mesafeye yetişince netleşir. Mesafe ölçen optiklerin otomatik odağı gibi. 0 = kapalı."], _cat, [0, 1, _dFocus, 2], false, _apply] call CBA_settings_fnc_init;
+} forEach [
+    [1, "Slot 1: Genel (tanımsızlar)", false, [true, 1, 2.2, 0.6, 0.6, 1, 0.5, 0.5]],
+    [2, "Slot 2: Araç optik 1", true, [true, 1, 2.2, 0.6, 0.6, 1, 0.5, 0.7]],
+    [3, "Slot 3: Araç optik 2", true, [true, 1, 2.2, 0.6, 0.6, 1, 0.5, 0.7]],
+    [4, "Slot 4: Hava aracı", true, [true, 0.6, 2, 0.4, 0.4, 0.8, 0.3, 0.6]]
+];

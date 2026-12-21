@@ -2,7 +2,8 @@
     Fonksiyon: RTI_fnc_corePostInit
     Çalışma yeri: İstemci (XEH_postInit.sqf çağırır)
 
-    - Her kare: termal nişangaha girince / çıkınca gürültü + bulanıklığı ve çimen (arazi ızgarası) ayarını açar / geri alır.
+    - Her kare: termal nişangaha girince / çıkınca doku efektlerini (aktif slot), nişan göstergesini ve çimen
+      (arazi ızgarası) ayarını açar / geri alır; nişangahtayken nişan ışını (~20 Hz) ve dinamik odak (her kare).
     - Zorlama tuşu (Zeus): varsayılan Shift + Ctrl + T. Zeus kamerasında "N" ile açılan termal, oyuncu biriminin
       görüş modunu değiştirmez; bu tuşla RTI termali aktif sayar (namlu alevi, çimen ayarı).
 
@@ -16,6 +17,10 @@
 RTI_thermalState = false;
 RTI_lookNext = 0;
 RTI_lookSig = [];
+RTI_aimNext = 0;
+RTI_look_focus = 0;
+RTI_aimDist = 4000;
+RTI_aimTarget = false;
 [{
     private _on = call RTI_fnc_inThermal;
     // Nişangahtayken oyunun efektleri düşürdüğü anlar: ateş modu (F), silah / namlu / şarjör değişimi, görüş modu /
@@ -37,17 +42,27 @@ RTI_lookSig = [];
         RTI_lookSig = [];
     };
     if (_on isEqualTo RTI_thermalState) exitWith {
+        if (!_on) exitWith {};
         // Nişangah içindeyken yarım saniyede bir efektleri yeniden açık tut: oyun optik / görüş modu değişiminde
         // efekti kapatırsa geri gelsin.
-        if (_on && {diag_tickTime > RTI_lookNext}) then {
+        if (diag_tickTime > RTI_lookNext) then {
             RTI_lookNext = diag_tickTime + 0.5;
             [true] call RTI_fnc_tiLook;
         };
+        // Nişan ışını (mesafe + hedef) ~20 Hz, dinamik odak her kare.
+        if (diag_tickTime > RTI_aimNext) then {
+            RTI_aimNext = diag_tickTime + 0.05;
+            [true] call RTI_fnc_tiAim;
+        };
+        call RTI_fnc_tiFocus;
     };
     RTI_thermalState = _on;
     RTI_lookNext = diag_tickTime + 0.5;
+    RTI_aimNext = 0;
+    RTI_focusL = nil;
     [_on] call RTI_fnc_tiClutter;
     [_on] call RTI_fnc_tiLook;
+    [_on] call RTI_fnc_tiAim;
 }, 0] call CBA_fnc_addPerFrameHandler;
 
 [
