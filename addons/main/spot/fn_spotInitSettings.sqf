@@ -17,9 +17,9 @@ RTI_spot_cache = createHashMap;
 [
     "RTI_spot_enabled",
     "CHECKBOX",
-    ["Araç sıcak noktaları (deneysel)", "Motor, egzoz ve namlu üzerine, ısıya göre parlaklığı değişen yumuşak kenarlı bir ısı lekesi bırakır (merkezden uzaklaştıkça söner). Termal dokuya dokunmaz; yalnızca termaldeyken yerel parçacık üretir. Parçacığın TI'de sıcak çizilmesine bağlıdır (call RTI_fnc_testHeatSpot)."],
+    ["Araç sıcak noktaları (deneysel)", "Motor, egzoz ve namlu üzerine, ısıya göre parlaklığı değişen yumuşak kenarlı bir ısı lekesi bırakır (merkezden uzaklaştıkça söner). Termal dokuya dokunmaz; yalnızca termaldeyken yerel parçacık üretir. Parçacığın TI'de sıcak çizilmesine bağlıdır (call RTI_fnc_testHeatSpot). Varsayılan KAPALI (deneysel)."],
     _category,
-    true,
+    false,
     true,
     {
         if !(_this) then {call RTI_fnc_spotClearAll};

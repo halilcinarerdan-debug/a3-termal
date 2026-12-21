@@ -18,9 +18,9 @@ RTI_veh_parMapArr = [0, 1, 2];
 [
     "RTI_veh_enabled",
     "CHECKBOX",
-    ["Araç ısı modeli aktif (deneysel)", "Motor / tekerlek-palet / namlu ısısını zamana yayılı ısınma-soğuma modeliyle setVehicleTIPars'a yazar. Oyun sürümünde komut yoksa otomatik devre dışı kalır."],
+    ["Araç ısı modeli aktif (deneysel)", "Motor / tekerlek-palet / namlu ısısını zamana yayılı ısınma-soğuma modeliyle setVehicleTIPars'a yazar. Oyun sürümünde komut yoksa otomatik devre dışı kalır. Varsayılan KAPALI: oyunun kendi araç ısı simülasyonu (bölgesel, aracın termal haritasından) yakında zaten ayrıntılı; dışarıdan zorlanan tek değer onu kabalaştırıyordu."],
     _category,
-    true,
+    false,
     true
 ] call CBA_settings_fnc_init;
 

@@ -31,6 +31,14 @@ if ((missionNamespace getVariable ["RTI_ti_haloLast", -2]) isNotEqualTo RTI_ti_h
     diag_log format ["[RTI][TI] isi halesi (Blur) = %1", _blur];
 };
 
+// İşleme çözünürlüğü (MaxResolution): yalnızca değişince.
+if ((missionNamespace getVariable ["RTI_ti_maxResLast", -2]) isNotEqualTo RTI_ti_maxRes) then {
+    RTI_ti_maxResLast = RTI_ti_maxRes;
+    private _res = if (RTI_ti_maxRes < 0) then {["MaxResolution", -1] call RTI_fnc_tiGetDefault} else {RTI_ti_maxRes};
+    ["MaxResolution", _res] call RTI_setTIParam;
+    diag_log format ["[RTI][TI] MaxResolution = %1 | simdi: %2", _res, call RTI_getTIParams];
+};
+
 // Termal dışında son uygulanan değer kalır (normal görüşe etkisi yok); girince en geç 2 sn'de güncellenir.
 if !(call RTI_fnc_inThermal) exitWith {};
 

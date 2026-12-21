@@ -62,6 +62,16 @@ private _apply = {
 ] call CBA_settings_fnc_init;
 
 [
+    "RTI_ti_maxRes",
+    "LIST",
+    ["Termal işleme çözünürlüğü (MaxResolution)", "Termal görüntünün işlendiği azami çözünürlük (oyun varsayılanı -1 = otomatik). Düşük çözünürlükte işlenip büyütülürse uzaktaki ayrıntı (asker, araç bölgeleri) tek bir lekeye karışır. Yüksek değer uzak netliği artırabilir, performans maliyeti olabilir. Davranışı oyunda doğrulanmadı."],
+    _category,
+    [[-1, 1024, 2048, 4096], ["Dokunma (oyun)", "1024", "2048", "4096"], 0],
+    false,
+    {RTI_ti_maxResLast = -2}
+] call CBA_settings_fnc_init;
+
+[
     "RTI_ti_start",
     "SLIDER",
     ["Aralık başlangıcı (OutputRangeStart)", "Sıcaklık -> gri eşlemesinin alt ucu. Yükseltmek ılık nesneleri (ağaç, bina, zemin) siyaha iter; yalnız sıcaklar parlak kalır. -1 = dokunma."],
