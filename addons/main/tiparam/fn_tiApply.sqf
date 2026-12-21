@@ -5,7 +5,7 @@
     Motorun termal parametreleri (setTIParameter):
       - MaxResolution: "Oyun" seçiliyse oturum başında okunan değere döner.
       - OutputRangeStart / OutputRangeWidth: oyunun kendi değerinde tutulur. 1.0.1'de vurgu bunlarla yapılıyordu,
-        otomatik histogram açıkken görünür etkisi olmadı; vurgu artık RTI_fnc_tiEmphasis (ekran efekti).
+        otomatik histogram açıkken görünür etkisi olmadı.
     Termal açık / kapalı fark etmez: bu değerler yalnızca termal görüntüyü etkiler.
 
     Parametreler: yok
@@ -23,5 +23,5 @@ if (RTI_cap_a3ti && {!RTI_ti_withA3TI}) then {_res = _r0};
 
 diag_log format ["[RTI][TI] MaxResolution %1 | simdi: %2", _res, call RTI_getTIParams];
 
-// Ayar değişince vurgu efektini de güncelle.
-[call RTI_fnc_inThermal] call RTI_fnc_tiEmphasis;
+// Ayar değişince doku efektini de güncelle.
+[call RTI_fnc_inThermal] call RTI_fnc_tiLook;

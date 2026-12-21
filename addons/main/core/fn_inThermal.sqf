@@ -3,7 +3,7 @@
     Çalışma yeri: İstemci
 
     Bu istemcide şu an termal görüntü var mı?
-      - Oyuncunun (ya da bindiği aracın koltuğunun) görüş modu 2 (termal), YA DA
+      - Oyuncu nişangah / nişancı görünümünde (cameraView "GUNNER") VE görüş modu 2 (termal), YA DA
       - Zorlama açık (Shift + Ctrl + T: Zeus kamerası / test), YA DA
       - Zeus kamerasının kendi görüş modu termal (komut kameraya uygulanabiliyorsa; belgesiz).
 
@@ -13,6 +13,7 @@
 
 if (isNull player) exitWith {false};
 
-(currentVisionMode player == 2)
+// Görüş modu nişangahtan çıkınca da 2 kalıyor (silahın modu); bu yüzden nişangah görünümü de şart.
+((currentVisionMode player == 2) && {cameraView == "GUNNER"})
 || {missionNamespace getVariable ["RTI_forced", false]}
 || {!isNull curatorCamera && {(currentVisionMode curatorCamera) == 2}}

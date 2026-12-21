@@ -1,4 +1,4 @@
-# RTI - Gerçekçi Termal (1.0)
+# RTI - Gerçekçi Termal (1.0.3)
 
 Arma 3 için küçük bir termal eklentisi. Oyunun kendi termal görüntüsü yakın mesafede zaten çok iyi; bu mod onu
 değiştirmeye çalışmaz. Yalnızca oyunda **çalıştığı doğrulanan** küçük dokunuşları ekler:
@@ -6,7 +6,7 @@ değiştirmeye çalışmaz. Yalnızca oyunda **çalıştığı doğrulanan** kü
 - **Kendi namlu alevim:** termaldeyken ateş edince sensör bir kare doyar. Görüntünün üstünden ya da altından
   rastgele bir bant beyaza taşar ve hemen kaybolur.
 - **Geri tepme bulanıklığı:** atışta çok kısa, dikey ağırlıklı bulanıklık.
-- **Sıcak hedef vurgusu:** termal kontrastı gerer; insan ve araçlar daha parlak, ılık çevre (zemin, kaya, ağaç) daha koyu.
+- **Termal nişangah dokusu:** sensör gürültüsü ve hafif bulanıklık, yalnızca nişangahın içindeyken.
 - **İşleme çözünürlüğü:** isteğe bağlı 2K / 4K (MaxResolution).
 - **Termalde çimen ayrıntısı:** termale girince arazi ızgarası ayarlanır, çıkınca geri yüklenir.
 
@@ -39,11 +39,12 @@ Sürüm değiştirirken eski PBO'yu sil, oyunu kapatıp aç. Yüklü sürümü g
 **Termal görüntü**
 | Ayar | Varsayılan | Not |
 |------|-----------|-----|
-| Sıcak hedef vurgusu | 0.6 | 0–1. Termaldeyken kontrast germe + parlaklığı kısma (ekran efekti). 0 = kapalı |
+| Sensör gürültüsü | 0.5 | FilmGrain, yalnızca termal nişangahta. 0 = kapalı |
+| Bulanıklık | 0.4 | DynamicBlur (çok küçük değer), yalnızca termal nişangahta. Ekran kararırsa 0 |
 | İşleme çözünürlüğü | Oyun | 2K / 4K; testte görünür fark çıkmadı |
 | Termalde çimen ayrıntısı | Dokunma | 3.125 = en yoğun çimen, 50 = çimen yok |
 | Termalden çıkınca arazi ızgarası (yedek) | 12.5 | Oyun mevcut değeri okutamazsa kullanılır |
-| A3TI yüklüyken de uygula | Kapalı | A3TI yüklüyse vurgu ve çözünürlük uygulanmaz |
+| A3TI yüklüyken de uygula | Kapalı | A3TI yüklüyse gürültü, bulanıklık ve çözünürlük uygulanmaz |
 
 **Genel:** palet kutbu (beyaz / siyah sıcak, alevin yönü), PiP optik istisnası, ayrıntılı günlük.
 
@@ -57,12 +58,14 @@ aktif say (CBA > Tuş Atamaları'ndan değiştirilebilir).
 - **Araç ısısı (setVehicleTIPars):** değer 0.1'de araç tamamen beyaz oluyor, ama oyun kendi değerini sürekli geri
   yazıyor. Dışarıdan zorlamak kaba kaldığı için kaldırıldı; aracın kendi termal haritası kullanılıyor.
 - **İnsan vücudu / giysi malzemesi:** görünür bir etkisi olmadı; oyunun kendi dokusu yakında zaten ayrıntılı.
-- **Post-process bulanıklık (DynamicBlur):** termal ekranı karartıyor. Kullanılmıyor.
+- **Post-process bulanıklık (DynamicBlur):** 0.4 değerinde termal ekranı karartmıştı. 1.0.3'te yalnızca çok küçük
+  değerle (en çok 0.25) ve nişangahın içinde kullanılıyor.
+- **Kontrast / parlaklık değiştirmek (ColorCorrections):** 1.0.2'de denendi, görüntüyü karartıyordu. Kaldırıldı.
 - **Başkalarının namlu alevi (parçacık):** termalde göründüğü doğrulanamadı. Kaldırıldı.
 - **Bant nişangahın altında:** ekran öğeleri her zaman 3B sahnenin ve optik modelinin üstünde çizilir. Maskenin
   altında kalan seçenek "Tüm görüntü" biçimidir (bant şekli yok, bütün görüntü parlar).
 - **Motorun çıkış seviyeleri (OutputRangeStart / Width):** genişlik 0–1 arasında olmak zorunda ve otomatik histogram
-  açıkken görünür etkisi olmadı (1.0.1). Vurgu 1.0.2'den beri ekran efektiyle (ColorCorrections) yapılıyor.
+  açıkken görünür etkisi olmadı (1.0.1).
 - **Çimen mesafesi:** en uzak çizim mesafesi haritanın kendi ayarıdır (`clutterDist`); script yalnızca yoğunluğu ve
   arazi ayrıntısını (arazi ızgarası) değiştirebilir.
 
@@ -73,7 +76,7 @@ addons/main/
   config.cpp, XEH_preInit.sqf, XEH_postInit.sqf
   core/     yetenek tespiti, palet kutbu, Zeus zorlaması, PiP istisnası, teşhis
   flash/    kendi namlu alevim (bant / tüm görüntü), geri tepme bulanıklığı
-  tiparam/  sıcak hedef vurgusu, MaxResolution, termalde çimen
+  tiparam/  gürültü + bulanıklık, MaxResolution, termalde çimen
 ```
 
 ## Test
@@ -81,7 +84,7 @@ addons/main/
 1. Termal nişangahla ateş et: üstten ya da alttan büyük bir bant bir kare görünmeli. Biçimi "Tüm görüntü" yap:
    bant yerine görüntü bir kare parlamalı, siyah nişangah kenarı siyah kalmalı.
 2. Geri tepme bulanıklığı: atışta görüntü dikey bir an çekilmeli. Ekran kararıyorsa ayarı 0 yap ve bildir.
-3. Termaldeyken sıcak hedef vurgusunu 0 ↔ 0.6 ↔ 1 arasında değiştir: anında çevre koyulaşıp sıcak hedefler öne çıkmalı.
-   Ekran tamamen kararırsa 0 yap ve `call RTI_fnc_diag;` raporunu gönder.
+3. Termal nişangaha gir: görüntü tanecikli ve hafif yumuşak olmalı, kararmamalı. Nişangahtan çıkınca efekt hemen
+   kaybolmalı. Kararma olursa "Bulanıklık" ayarını 0 yap ve `call RTI_fnc_diag;` raporunu gönder.
 4. Termalde çimen ayrıntısı = 3.125: termale girince çimen yoğunlaşmalı, çıkınca eski hâline dönmeli.
 5. Sorun olursa `call RTI_fnc_diag;` çalıştır, panoya kopyalanan raporu gönder.

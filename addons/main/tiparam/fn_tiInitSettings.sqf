@@ -3,8 +3,7 @@
     Çalışma yeri: TÜM makineler (XEH_preInit.sqf çağırır)
 
     Termal görüntü ayarları (hepsi kişisel tercih):
-      - Sıcak hedef vurgusu: motorun çıkış seviyelerini (OutputRangeStart / OutputRangeWidth) ayarlayarak ılık çevreyi
-        koyulaştırır, en sıcaklar (insan, motor, namlu) aynı parlaklıkta kalır.
+      - Sensör gürültüsü ve bulanıklık: gerçek termal nişangah dokusu (yalnızca nişangah içindeyken).
       - İşleme çözünürlüğü (MaxResolution): isteğe bağlı 2K / 4K.
       - Termalde çimen ayrıntısı (arazi ızgarası).
 
@@ -18,11 +17,21 @@ private _apply = {
 };
 
 [
-    "RTI_ti_emphasis",
+    "RTI_ti_noise",
     "SLIDER",
-    ["Sıcak hedef vurgusu", "Termaldeyken kontrastı gerer ve genel parlaklığı kısar: ılık zemin / kaya / ağaç koyulaşır, insan ve araçlar daha parlak görünür. 0 = oyunun kendi görüntüsü (efekt kapalı), 1 = en güçlü. Değişiklik termaldeyken anında görünür."],
+    ["Sensör gürültüsü", "Gerçek termal nişangahlardaki tanecikli görüntü (FilmGrain). Yalnızca termal nişangahın içindeyken. 0 = kapalı."],
     _category,
-    [0, 1, 0.6, 2],
+    [0, 1, 0.5, 2],
+    false,
+    _apply
+] call CBA_settings_fnc_init;
+
+[
+    "RTI_ti_blur",
+    "SLIDER",
+    ["Bulanıklık", "Gerçek termal sensörün yumuşak görüntüsü (DynamicBlur, çok küçük değer). Yalnızca termal nişangahın içindeyken. Ekran kararırsa 0 yap. 0 = kapalı."],
+    _category,
+    [0, 1, 0.4, 2],
     false,
     _apply
 ] call CBA_settings_fnc_init;
@@ -64,7 +73,7 @@ private _apply = {
 [
     "RTI_ti_withA3TI",
     "CHECKBOX",
-    ["A3TI yüklüyken de uygula", "A3TI (A3 Thermal Improvement) kendi termal görüntüsünü ayarlıyor; çakışmasın diye o yüklüyken sıcak hedef vurgusu ve çözünürlük varsayılan olarak uygulanmaz. Namlu alevi bundan etkilenmez."],
+    ["A3TI yüklüyken de uygula", "A3TI (A3 Thermal Improvement) kendi termal görüntüsünü ayarlıyor; çakışmasın diye o yüklüyken gürültü, bulanıklık ve çözünürlük varsayılan olarak uygulanmaz. Namlu alevi bundan etkilenmez."],
     _category,
     false,
     false,

@@ -7,8 +7,8 @@ class tiparam
 
     // Motorun termal parametreleri (setTIParameter): sicak hedef vurgusu + isleme cozunurlugu
     class tiApply {};
-    // Sicak hedef vurgusu: termalde ColorCorrections kontrast germe
-    class tiEmphasis {};
+    // Termal nisangah dokusu: gurultu + hafif bulaniklik (yalnizca nisangah icinde)
+    class tiLook {};
     class tiGetDefault {};
 
     // Termalde cimen (arazi izgarasi): girince uygula, cikinca geri yukle

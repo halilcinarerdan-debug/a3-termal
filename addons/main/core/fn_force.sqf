@@ -14,7 +14,7 @@
 params [["_on", true, [true]]];
 
 RTI_forced = _on;
-private _active = _on || {(currentVisionMode player) == 2};
+private _active = call RTI_fnc_inThermal;
 [_active] call RTI_fnc_tiClutter;
-[_active] call RTI_fnc_tiEmphasis;
+[_active] call RTI_fnc_tiLook;
 systemChat (["[RTI] Termal zorlama kapali.", "[RTI] Termal ZORLA aktif (Shift+Ctrl+T ile birak)."] select _on);
