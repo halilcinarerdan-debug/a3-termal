@@ -4,17 +4,15 @@ class flash
 
     class flashInitSettings {};
     class flashInit {};
-    class flashPostInit {};
 
-    // Atis -> flas
+    // Atis -> kendi namlu alevim (yalnizca termalde)
     class flashOnFired {};
     class flashIntensity {};
-    class flashTargets {};
-    class flashSpawn {};
-    class flashScreen {};
 
-    // Tek karelik sensor doygunlugu (ust / alt bant) ve geri tepme bulanikligi
+    // Tek karelik sensor doygunlugu: ust / alt bant (ekran ogesi, nisangahin USTUNDE)
     class flashFrame {};
+    // Tek karelik parlama: tum goruntu (post-process carpim, nisangah maskesinin ALTINDA kalir)
+    class flashUnder {};
+    // Geri tepme bulanikligi (RadialBlur)
     class flashRecoil {};
-    class flashClear {};
 };

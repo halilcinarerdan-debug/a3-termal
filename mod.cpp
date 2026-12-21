@@ -1,3 +1,3 @@
 name = "RTI - Gercekci Termal";
 author = "RTI";
-description = "Arma 3 termal goruntuleme gerceklik modu (RHS / CUP / vanilla optikleri). Gerektirir: CBA_A3.";
+description = "Arma 3 termal: tek karelik namlu alevi, geri tepme bulanikligi, sicak hedef vurgusu. Gerektirir: CBA_A3.";

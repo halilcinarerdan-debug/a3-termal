@@ -5,13 +5,10 @@ class tiparam
     class tiInitSettings {};
     class tiPostInit {};
 
-    // Motorun termal parametreleri (setTIParameter): uygula / canli ayar / olcum merdiveni
+    // Motorun termal parametreleri (setTIParameter): sicak hedef vurgusu + isleme cozunurlugu
     class tiApply {};
-    class tiGet {};
-    class tiAdjust {};
-    class tiLadder {};
-
-    // Gercek gunes verisine gore otomatik sabah / aksam kirpmasi
-    class tiAuto {};
     class tiGetDefault {};
+
+    // Termalde cimen (arazi izgarasi): girince uygula, cikinca geri yukle
+    class tiClutter {};
 };
