@@ -38,4 +38,10 @@ class core
 
     // DENEY: giysi / govde malzemesini termal malzememizle degistir (giysi serin, yuz sicak): ["cool"] call RTI_fnc_tiMatTest;
     class tiMatTest {};
+
+    // Test araclarinin hedefi: Zeus'ta secili nesne, yoksa imlec (Zeus'ta cursorObject bos doner)
+    class target {};
+
+    // OLCUM: secili araca setVehicleTIPars degerlerini adim adim yaz: [0] call RTI_fnc_tiParsLadder;
+    class tiParsLadder {};
 };

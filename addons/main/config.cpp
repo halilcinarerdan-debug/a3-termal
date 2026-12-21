@@ -20,8 +20,8 @@ class CfgPatches
         requiredVersion = 2.08;
         requiredAddons[] = {"A3_Data_F", "cba_main"};
         version = 0.10;
-        versionStr = "0.10.0";
-        versionAr[] = {0,10,0};
+        versionStr = "0.10.1";
+        versionAr[] = {0,10,1};
     };
 };
 

@@ -143,25 +143,37 @@ private _scan = missionNamespace getVariable ["RTI_thermalOptics", []];
 format ["taranan termal optik sayisi: %1 (ayrinti: RPT '[RTI][SCOPE]')", count _scan] call _log;
 
 // İnsan: getVehicleTIPars piyadede de değer döndürüyor mu? (wiki yalnızca "piyade SİLAHLARINDA çalışmaz" diyor)
+private _tgt = call RTI_fnc_target;
+
 format [
-    "insan TI parametreleri | oyuncu=%1 | imlecteki=%2",
+    "insan TI parametreleri | oyuncu=%1 | hedefteki=%2",
     [player] call RTI_getTIPars,
-    if (cursorObject isKindOf "CAManBase") then {[cursorObject] call RTI_getTIPars} else {"imlec bir askerde degil"}
+    if (_tgt isKindOf "CAManBase") then {[_tgt] call RTI_getTIPars} else {"hedef bir asker degil (Zeus: tikla-sec)"}
 ] call _log;
 
 format [
     "insan modeli | aktif=%1 dinlenme metab=%2 | imlecteki: oyun tabani=%3 efor=%4 son yazilan=%5 olum zamani=%6 | isi halesi (Blur ayari)=%7",
     missionNamespace getVariable ["RTI_human_enabled", "?"],
     missionNamespace getVariable ["RTI_human_restMet", "?"],
-    cursorObject getVariable ["RTI_humBase", "-"],
-    cursorObject getVariable ["RTI_humE", "-"],
-    cursorObject getVariable ["RTI_humLast", "-"],
-    cursorObject getVariable ["RTI_deathT", "-"],
+    _tgt getVariable ["RTI_humBase", "-"],
+    _tgt getVariable ["RTI_humE", "-"],
+    _tgt getVariable ["RTI_humLast", "-"],
+    _tgt getVariable ["RTI_deathT", "-"],
     missionNamespace getVariable ["RTI_ti_halo", "?"]
 ] call _log;
 
+format [
+    "giysi malzemesi | aktif=%1 termal (inThermal)=%2 | izlenen asker=%3 | hedef: %4 durum=%5 malzemeler=%6",
+    missionNamespace getVariable ["RTI_mat_enabled", "?"],
+    call RTI_fnc_inThermal,
+    count (missionNamespace getVariable ["RTI_mat_units", []]),
+    typeOf _tgt,
+    _tgt getVariable ["RTI_matState", "-"],
+    getObjectMaterials _tgt
+] call _log;
+
 // Araç
-private _veh =if ((vehicle player) isNotEqualTo player) then {vehicle player} else {cursorObject};
+private _veh = if ((vehicle player) isNotEqualTo player) then {vehicle player} else {_tgt};
 if (!isNull _veh && {!(_veh isKindOf "CAManBase")}) then {
     format [
         "arac=%1 | motor=%2 | hiz=%3 | getVehicleTIPars=%4 ([aliveFactor, movementFactor, metabolismFactor])",

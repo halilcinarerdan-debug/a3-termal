@@ -28,7 +28,7 @@ if (!_on) exitWith {
 if (_handle >= 0) exitWith {};
 
 RTI_spot_dbgEH = addMissionEventHandler ["Draw3D", {
-    private _veh = cursorObject;
+    private _veh = call RTI_fnc_target;
 
     if (isNull _veh || {_veh isKindOf "CAManBase"}) then {
         private _list = player nearEntities [["LandVehicle", "Air", "Ship"], 60];

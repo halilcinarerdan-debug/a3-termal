@@ -19,7 +19,7 @@
 params [["_veh", objNull, [objNull]], ["_seconds", 120, [0]]];
 
 if (isNull _veh) then {
-    _veh = if ((vehicle player) isNotEqualTo player) then {vehicle player} else {cursorObject};
+    _veh = call RTI_fnc_target;
 };
 
 if (isNull _veh || {_veh isKindOf "CAManBase"}) exitWith {

@@ -18,14 +18,16 @@
         0: STRING - "cool" / "warm" / "hot"
         1: NUMBER - süre (sn), varsayılan 20
         2: NUMBER - seçim indeksi, -1 = hepsi (varsayılan)
-        3: OBJECT - hedef, varsayılan cursorObject
+        3: OBJECT - hedef, varsayılan RTI_fnc_target (Zeus: seçili nesne, yoksa imleç)
 
     Dönüş: yok
 */
 
-params [["_variant", "cool", [""]], ["_seconds", 20, [0]], ["_index", -1, [0]], ["_obj", cursorObject, [objNull]]];
+params [["_variant", "cool", [""]], ["_seconds", 20, [0]], ["_index", -1, [0]], ["_obj", objNull, [objNull]]];
 
-if (isNull _obj) exitWith {systemChat "[RTI] tiMatTest: imleç bir askerde / araçta değil."};
+if (isNull _obj) then {_obj = call RTI_fnc_target};
+
+if (isNull _obj) exitWith {systemChat "[RTI] tiMatTest: hedef yok (Zeus: askeri tıklayıp seç; nişangah: imleci askere tut)."};
 
 private _sel = getArray (configOf _obj >> "hiddenSelections");
 private _orig = getObjectMaterials _obj;
