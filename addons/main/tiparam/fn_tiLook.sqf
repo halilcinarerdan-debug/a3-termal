@@ -7,8 +7,8 @@
     Yalnızca termal nişangahın İÇİNDEyken açık; nişangahtan çıkınca ya da termal kapanınca ANINDA kapanır.
     Görüntü asla karartılmaz (1.0.2'deki kararma kaldırıldı); pastel yalnızca soldurur.
 
-    Not: DynamicBlur 0.4 civarında termal ekranı karartmıştı (0.4.x). Burada çok küçük değerler kullanılır
-    (ayar 1 = 0.25). Kararma görürsen "Bulanıklık" ayarını 0 yap.
+    Not: DynamicBlur 0.4 civarında termal ekranı karartmıştı (0.4.x; o zaman başka efektlerle birlikteydi).
+    1.0.4'te 0.1 fark edilmedi; ayar 1 = 0.6. Kararma görürsen "Bulanıklık" ayarını düşür.
 
     Parametreler:
         0: BOOL - true termal nişangahta, false değil
@@ -28,7 +28,13 @@ private _pastel = (RTI_ti_pastel max 0) min 1;
     _x params ["_var", "_type", "_prio", "_amount", "_adjust"];
     private _handle = missionNamespace getVariable [_var, -1];
     if (!_on || {_amount <= 0}) then {
-        if (_handle >= 0) then {_handle ppEffectEnable false};
+        // Kapat VE yok et: bir sonraki girişte sıfırdan oluşturulur (kapatılıp yeniden açılan DynamicBlur'ün ikinci
+        // girişte görünmediği gözlendi, 1.0.4).
+        if (_handle >= 0) then {
+            _handle ppEffectEnable false;
+            ppEffectDestroy _handle;
+            missionNamespace setVariable [_var, -1];
+        };
     } else {
         if (_handle < 0) then {
             for "_i" from 0 to 20 do {
@@ -47,10 +53,10 @@ private _pastel = (RTI_ti_pastel max 0) min 1;
     // FilmGrain: [şiddet, keskinlik, tane boyu, koyu tonda şiddet, açık tonda şiddet, tek renk]
     ["RTI_pp_grain", "FilmGrain", 2050, _grain, [0.04 + (0.26 * _grain), 1.25, 1.6, 0.9, 0.6, true]],
     // DynamicBlur: [bulanıklık]
-    ["RTI_pp_blur", "DynamicBlur", 450, _blur, [0.25 * _blur]],
-    // Pastel: kontrast düşer, siyahlar griye kalkar, beyazlar yumuşar (kameradan çekilmiş ekran gibi soluk görüntü).
-    // Yalnızca AÇAR: ofset pozitif, kontrast < 1; görüntüyü karartmaz.
-    ["RTI_pp_pastel", "ColorCorrections", 1530, _pastel, [1, 1 - (0.45 * _pastel), 0.05 * _pastel, [0, 0, 0, 0], [1, 1, 1, 1], [0.299, 0.587, 0.114, 0]]]
+    ["RTI_pp_blur", "DynamicBlur", 450, _blur, [0.6 * _blur]],
+    // Pastel: görüntü açık griye doğru karıştırılır + kontrast düşer: siyahlar griye kalkar, beyazlar yumuşar
+    // (kameradan çekilmiş ekran gibi soluk görüntü). Siyahları kaldırır, görüntüyü karartmaz.
+    ["RTI_pp_pastel", "ColorCorrections", 1530, _pastel, [1, 1 - (0.35 * _pastel), 0.06 * _pastel, [0.62, 0.62, 0.62, 0.4 * _pastel], [1, 1, 1, 1], [0.299, 0.587, 0.114, 0]]]
 ];
 
 if (RTI_core_debug) then {

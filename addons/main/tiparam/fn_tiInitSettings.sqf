@@ -29,9 +29,9 @@ private _apply = {
 [
     "RTI_ti_blur",
     "SLIDER",
-    ["Bulanıklık", "Gerçek termal sensörün yumuşak görüntüsü (DynamicBlur, çok küçük değer). Yalnızca termal nişangahın içindeyken. Ekran kararırsa 0 yap. 0 = kapalı."],
+    ["Bulanıklık", "Gerçek termal sensörün yumuşak görüntüsü (DynamicBlur; 1 = 0.6). Yalnızca termal nişangahın içindeyken. Ekran kararırsa düşür. 0 = kapalı."],
     _category,
-    [0, 1, 0.4, 2],
+    [0, 1, 0.5, 2],
     false,
     _apply
 ] call CBA_settings_fnc_init;
