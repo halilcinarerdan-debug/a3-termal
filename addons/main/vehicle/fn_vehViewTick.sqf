@@ -16,7 +16,7 @@
     Dönüş: yok
 */
 
-if (!RTI_veh_enabled) exitWith {};
+if (!RTI_veh_enabled) exitWith {RTI_veh_applyList = []};
 
 // Oyunun araç termal parametresi (setVehicleTIPars) görüş modundan BAĞIMSIZ yazılır: nesnede kalır, termal hangi
 // kameradan açılırsa açılsın (nişangah, Zeus, araç optiği) aynı araç aynı görünür. Sıcak nokta lekeleri ise normal
@@ -49,6 +49,7 @@ private _order = [];
 _order sort true;
 
 private _seen = [];
+private _apply = [];
 
 {
     _x params ["_dist", "_index"];
@@ -77,13 +78,10 @@ private _seen = [];
             _pars set [_map select 1, (round (_whl * _sc * 1000)) / 1000];
             _pars set [_map select 2, (round (_wpn * _sc * 1000)) / 1000];
 
-            // Aynı değeri her saniye yeniden yazma (oyun kendi değerini geri yazarsa diye 10 sn'de bir yine de yazılır).
-            (_veh getVariable ["RTI_parsLast", [[], -99]]) params ["_lastPars", "_lastT"];
-
-            if ((_lastPars isNotEqualTo _pars) || {(diag_tickTime - _lastT) > 10}) then {
-                [_veh, _pars] call RTI_setTIPars;
-                _veh setVariable ["RTI_parsLast", [_pars, diag_tickTime]];
-            };
+            // Oyun aracın termal değerini kendi simülasyonunda sürekli geri yazıyor (gözlem 0.11.0: tek seferlik yazım
+            // uzaklaşınca / hareket edince kayboluyor). Bu yüzden değer burada yalnızca HESAPLANIR; her karede
+            // RTI_fnc_vehApplyFrame yazar.
+            _apply pushBack [_veh, _pars];
         };
 
         if (_thermal && {RTI_spot_enabled} && {(count _seen) < RTI_spot_maxVehicles} && {alive _veh}) then {
@@ -92,6 +90,9 @@ private _seen = [];
         };
     };
 } forEach _order;
+
+// Her karede yazılacak liste (en yakın 30 araç).
+RTI_veh_applyList = _apply select [0, 30];
 
 // Menzilden çıkan, sıcak nokta limitine takılan ya da yok olan araçların noktalarını kaldır.
 {

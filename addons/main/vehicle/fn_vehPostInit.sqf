@@ -22,7 +22,16 @@ if (!RTI_cap_setVehicleTIPars) then {
 }, 3] call CBA_fnc_addPerFrameHandler;
 
 if (hasInterface) then {
+    RTI_veh_applyList = [];
+
     [{
         call RTI_fnc_vehViewTick;
     }, 1] call CBA_fnc_addPerFrameHandler;
+
+    // Hesaplanan değerler her karede yazılır (oyun kendi değerini geri yazıyor).
+    if (RTI_cap_setVehicleTIPars) then {
+        [{
+            call RTI_fnc_vehApplyFrame;
+        }, 0] call CBA_fnc_addPerFrameHandler;
+    };
 };

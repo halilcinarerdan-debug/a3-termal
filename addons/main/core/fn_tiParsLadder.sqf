@@ -42,7 +42,12 @@ diag_log format ["[RTI][PARS] %1 indeks %2 baslangic %3", typeOf _veh, _index, _
         systemChat format ["[RTI] adim %1/7: setVehicleTIPars %2 -> okunan %3", _forEachIndex + 1, _pars, getVehicleTIPars _veh];
         diag_log format ["[RTI][PARS] %1 -> %2", _pars, getVehicleTIPars _veh];
 
-        uiSleep 4;
+        // Oyun değeri geri yazıyor: adım boyunca sürekli yaz.
+        private _t = diag_tickTime;
+        while {(diag_tickTime - _t) < 4 && {!isNull _veh}} do {
+            _veh setVehicleTIPars _pars;
+            uiSleep 0.01;
+        };
     } forEach [0, 0.01, 0.02, 0.03, 0.05, 0.07, 0.1];
 
     _veh setVehicleTIPars [0, 0, 0];

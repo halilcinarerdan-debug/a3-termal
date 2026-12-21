@@ -18,4 +18,5 @@ class vehicle
 
     // Goruntuleyen taraf (termaldeki oyuncu)
     class vehViewTick {};
+    class vehApplyFrame {};
 };
