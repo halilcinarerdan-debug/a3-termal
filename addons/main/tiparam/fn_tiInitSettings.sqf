@@ -20,7 +20,7 @@ private _apply = {
 [
     "RTI_ti_emphasis",
     "SLIDER",
-    ["Sıcak hedef vurgusu", "Termal görüntünün kontrastını gerer: siyah ucu tam siyaha, beyaz ucu en parlağa çeker. Ilık zemin / kaya / ağaç koyulaşır, insan ve araçlar daha parlak görünür. 0 = oyunun kendi görüntüsü, 1 = en güçlü (oyunun izin verdiği sınır)."],
+    ["Sıcak hedef vurgusu", "Termaldeyken kontrastı gerer ve genel parlaklığı kısar: ılık zemin / kaya / ağaç koyulaşır, insan ve araçlar daha parlak görünür. 0 = oyunun kendi görüntüsü (efekt kapalı), 1 = en güçlü. Değişiklik termaldeyken anında görünür."],
     _category,
     [0, 1, 0.6, 2],
     false,

@@ -2,7 +2,7 @@
     Fonksiyon: RTI_fnc_corePostInit
     Çalışma yeri: İstemci (XEH_postInit.sqf çağırır)
 
-    - CBA "visionMode" oyuncu olayı: termale girince / çıkınca çimen (arazi ızgarası) ayarını uygular / geri alır.
+    - CBA "visionMode" oyuncu olayı: termale girince / çıkınca sıcak hedef vurgusunu ve çimen (arazi ızgarası) ayarını açar / geri alır.
     - Zorlama tuşu (Zeus): varsayılan Shift + Ctrl + T. Zeus kamerasında "N" ile açılan termal, oyuncu biriminin
       görüş modunu değiştirmez; bu tuşla RTI termali aktif sayar (namlu alevi, çimen ayarı).
 
@@ -12,7 +12,9 @@
 
 ["visionMode", {
     params ["", "_mode"];
-    [_mode == 2 || {missionNamespace getVariable ["RTI_forced", false]}] call RTI_fnc_tiClutter;
+    private _on = _mode == 2 || {missionNamespace getVariable ["RTI_forced", false]};
+    [_on] call RTI_fnc_tiClutter;
+    [_on] call RTI_fnc_tiEmphasis;
 }, true] call CBA_fnc_addPlayerEventHandler;
 
 [

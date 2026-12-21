@@ -20,6 +20,7 @@ private _lines = [
     format ["namlu alevi | aktif=%1 kendi=%2 bicim=%3 kaplama=%4 kare=%5 siddet=%6 geri tepme=%7 | PiP istisnasi=%8",
         RTI_flash_enabled, RTI_flash_own, RTI_flash_style, RTI_flash_cover, RTI_flash_frames,
         RTI_flash_ownGain, RTI_flash_recoilBlur, [player] call RTI_fnc_excluded],
+    format ["vurgu efekti | handle=%1 acik=%2", missionNamespace getVariable ["RTI_pp_emph", -1], (missionNamespace getVariable ["RTI_pp_emph", -1]) >= 0 && {ppEffectEnabled (missionNamespace getVariable ["RTI_pp_emph", -1])}],
     format ["termal goruntu | vurgu=%1 cozunurluk=%2 cimen=%3 (yedek %4, simdi %5, saklanan %6)",
         RTI_ti_emphasis, RTI_ti_maxRes, RTI_ti_grass, RTI_ti_grassRestore,
         call RTI_getTerrainGrid, missionNamespace getVariable ["RTI_ti_gridSaved", -1]],

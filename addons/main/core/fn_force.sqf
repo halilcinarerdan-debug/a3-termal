@@ -14,5 +14,7 @@
 params [["_on", true, [true]]];
 
 RTI_forced = _on;
-[_on || {(currentVisionMode player) == 2}] call RTI_fnc_tiClutter;
+private _active = _on || {(currentVisionMode player) == 2};
+[_active] call RTI_fnc_tiClutter;
+[_active] call RTI_fnc_tiEmphasis;
 systemChat (["[RTI] Termal zorlama kapali.", "[RTI] Termal ZORLA aktif (Shift+Ctrl+T ile birak)."] select _on);
