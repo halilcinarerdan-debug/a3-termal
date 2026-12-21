@@ -56,10 +56,18 @@ for "_i" from 0 to (_strips - 1) do {
 // N kare sonra sil (execNextFrame zinciri).
 private _frames = (round RTI_flash_frames) max 1;
 
+// Kontroller kaydedilemez: CBA'nın kare kuyruğu (missionNamespace) yerine uiNamespace'te tutulur, kuyruğa yalnız
+// anahtar gider (oyun tam o anda kaydederse "does not support serialization" hatası çıkmasın).
+private _key = format ["RTI_flash_ctrls_%1", diag_frameNo];
+uiNamespace setVariable [_key, (uiNamespace getVariable [_key, []]) + _ctrls];
+
 private _delete = {
-    params ["_ctrls", "_left", "_self"];
-    if (_left <= 0) exitWith {{ctrlDelete _x} forEach _ctrls};
-    [_self, [_ctrls, _left - 1, _self]] call CBA_fnc_execNextFrame;
+    params ["_key", "_left", "_self"];
+    if (_left <= 0) exitWith {
+        {ctrlDelete _x} forEach (uiNamespace getVariable [_key, []]);
+        uiNamespace setVariable [_key, nil];
+    };
+    [_self, [_key, _left - 1, _self]] call CBA_fnc_execNextFrame;
 };
 
-[_delete, [_ctrls, _frames, _delete]] call CBA_fnc_execNextFrame;
+[_delete, [_key, _frames, _delete]] call CBA_fnc_execNextFrame;

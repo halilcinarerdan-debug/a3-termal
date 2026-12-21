@@ -14,10 +14,11 @@
 
 params [["_on", false, [false]]];
 
-private _ctrl = missionNamespace getVariable ["RTI_aim_ctrl", controlNull];
+// Kontroller kaydedilemez: missionNamespace yerine uiNamespace (1.1.2 "does not support serialization" hatası).
+private _ctrl = uiNamespace getVariable ["RTI_aim_ctrl", controlNull];
 if (!_on || {RTI_aim_mode == 0 && {RTI_look_focus <= 0}}) exitWith {
     if (!isNull _ctrl) then {ctrlDelete _ctrl};
-    RTI_aim_ctrl = controlNull;
+    uiNamespace setVariable ["RTI_aim_ctrl", controlNull];
 };
 
 private _start = AGLToASL (positionCameraToWorld [0, 0, 0]);
@@ -39,7 +40,7 @@ RTI_aimTarget = _target;
 
 if (RTI_aim_mode == 0) exitWith {
     if (!isNull _ctrl) then {ctrlDelete _ctrl};
-    RTI_aim_ctrl = controlNull;
+    uiNamespace setVariable ["RTI_aim_ctrl", controlNull];
 };
 
 if (isNull _ctrl) then {
@@ -47,7 +48,7 @@ if (isNull _ctrl) then {
     if (isNull _disp) exitWith {};
     _ctrl = _disp ctrlCreate ["RscText", -1];
     _ctrl ctrlSetText "";
-    RTI_aim_ctrl = _ctrl;
+    uiNamespace setVariable ["RTI_aim_ctrl", _ctrl];
 };
 if (isNull _ctrl) exitWith {};
 
